@@ -9,7 +9,7 @@ Python Front End for the MAME emulation system
 Author Gareth Finch
 
 This is a front-end for MAME written in Python and using the wx graphical toolkit.  It is cross-platform and has
-been tested in Windows (8, 10, 11), Ubuntu Linux, WSL2-Ubuntu, and macOS.
+been tested in Windows (10, 11), Ubuntu Linux, WSL2-Ubuntu, and macOS.
 Minimum requirements are;
  python 3.10 or later (64 bit) - tested with 3.10 to 3.14; the Windows build uses 3.14
  wxPython 4.2.2 or later
@@ -182,9 +182,9 @@ from custom_scrolled_panel import CustomScrolledPanel
 from custom_drop_down import ModernDropdown, EVT_DROPDOWN_SELECTION
 
 # Define Constants here
-__version__ = '3.12.0'
+__version__ = '3.12.1'
 __author__ = 'Gareth Finch'
-__copyright__ = u'(c)Gareth Finch 2014 - 2026'
+__copyright__ = u'(c)Gareth Finch 2014 - 2027'
 __credits__ = ['']
 __license__ = 'pfeMAME Licence (free, non-commercial) - see the license folder'
 __maintainer__ = 'Gareth Finch'
