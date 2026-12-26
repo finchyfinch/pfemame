@@ -6,7 +6,7 @@
 """
 The data side of the preferences window (preferences.py), kept free of wx so that it can be tested on its own.
 
-  * The tables of preferences: those kept in pfemame.ini and the MAME options kept in mame.ini / ROM INI files.
+  * The table of preferences kept in pfemame.ini (the MAME options are in mame_options.py).
   * Reading and building ROM specific INI files.
 
 A ROM INI file written by pfeMAME looks like this (sections other than the game preferences are only there when
@@ -26,6 +26,7 @@ they have something in them, the slot and manual sections only for systems):
     # SLOT DEVICES
     exp melodik
     exp:melodik:exp fuller #(SUB)(PARENT=exp:melodik)
+    isa1 ""                         <- MAME's default device taken out
     # END OF SLOT DEVICES
     #
     #
@@ -38,11 +39,7 @@ they have something in them, the slot and manual sections only for systems):
 
 from typing import NamedTuple
 
-
-class MameOption(NamedTuple):
-    attr: str       # Preferences attribute (the name the notebook panels send values for)
-    ini_key: str    # Option name in mame.ini / ROM INI files
-    is_bool: bool   # Stored as 1 / 0 in the INI file, held as 'True' / 'False' in the window
+from mame_options import MAME_OPTIONS, OBSOLETE_OPTIONS, MameOption
 
 
 class PfeMameOption(NamedTuple):
@@ -108,32 +105,6 @@ PFEMAME_DEFAULTS = {
 }
 
 
-# MAME options shown in the preferences window
-MAME_OPTIONS = (
-    MameOption('pref_cheat', 'cheat', True),
-    MameOption('pref_window', 'window', True),
-    MameOption('pref_artwork_crop', 'artwork_crop', True),
-    MameOption('pref_skip_game_info', 'skip_gameinfo', True),
-    MameOption('pref_auto_frame_skip', 'autoframeskip', True),
-    MameOption('pref_video', 'video', False),
-    MameOption('pref_osd_key', 'uimodekey', False),
-    MameOption('pref_use_mouse', 'mouse', True),
-    MameOption('pref_use_joystick', 'joystick', True),
-    MameOption('pref_use_lightgun', 'lightgun', True),
-    MameOption('pref_logfile', 'log', True),
-    MameOption('pref_verbose', 'verbose', True),
-    MameOption('pref_offscreen_reload', 'offscreen_reload', True),
-    MameOption('pref_sound_samplerate', 'samplerate', False),
-    MameOption('pref_sound_samples', 'samples', True),
-    MameOption('pref_sound_volume', 'volume', False),
-    MameOption('pref_sound_subsystem', 'sound', False),
-    MameOption('pref_sound_latency', 'audio_latency', False),
-    MameOption('pref_bgfx_backend', 'bgfx_backend', False),
-    MameOption('pref_bgfx_screenchains', 'bgfx_screen_chains', False),
-    MameOption('pref_bgfx_shadowmask', 'bgfx_shadow_mask', False),
-    MameOption('pref_bios', 'bios', False),
-)
-
 # pfeMAME's own preferences.  Tile View's brightness is not here: Tile View saves it itself.
 PFEMAME_OPTIONS = (
     PfeMameOption('pref_joystick_selected', 'joystickselected'),
@@ -196,33 +167,18 @@ SETTABLE = frozenset([option.attr for option in MAME_OPTIONS] + [option.attr for
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-def mame_ini_value(raw: str, is_bool: bool) -> str:
-    """A value as read from a MAME INI file, in the form the window holds it ('True' / 'False' for booleans)."""
-    if is_bool:
-        return 'True' if raw == '1' else 'False'
-    return raw
+def mame_value(option: MameOption, raw: str | None) -> str:
+    """
+    A value as read from a MAME INI file, in the form the window holds it ('True' / 'False' for booleans).  Without
+    one (or with one that MAME would not accept) it is MAME's default.
+    """
+    if not raw or raw in _REPLACED.get(option.ini_key, ()):
+        return option.held_default
+    return str(raw == '1') if option.is_bool else raw
 
 
-def mame_defaults(platform: str) -> list[tuple[str, tuple[str, ...], str]]:
-    """(attribute, values that are not valid, value to use instead) for MAME options that need a valid value."""
-    windows = platform == 'windows'
-    return [
-        ('pref_video', ('',), 'd3d' if windows else 'soft'),
-        ('pref_sound_samplerate', ('0', ''), '48000'),
-        ('pref_sound_samples', ('',), 'True'),
-        ('pref_sound_volume', ('',), '0'),
-        ('pref_sound_subsystem', ('0', ''), 'dsound' if windows else 'sdl'),
-        ('pref_sound_latency', ('', '0'), '1'),
-    ]
-
-
-def apply_mame_defaults(values: dict[str, str], platform: str) -> dict[str, str]:
-    """Return a copy of {attribute: value} with invalid MAME option values replaced by valid defaults."""
-    fixed = dict(values)
-    for attr, invalid, default in mame_defaults(platform):
-        if attr in fixed and fixed[attr] in invalid:
-            fixed[attr] = default
-    return fixed
+# Values of older versions of MAME.  0.289 has no dsound and uses 'auto' instead.
+_REPLACED = {'samplerate': ('0',), 'sound': ('0', 'dsound')}
 
 
 def int_in_range(text: str, low: int, high: int) -> bool:
@@ -268,6 +224,31 @@ def _section(lines: list[str], start: str, end: str) -> tuple[int, int] | None:
         return None
 
 
+def rom_ini_values(content: list[str]) -> dict[str, str]:
+    """{option: value} for every setting in a ROM INI file except the slots.  MAME uses the last if there are several."""
+    lines = [line.rstrip('\r\n').strip() for line in content]
+    slots = _section(lines, SLOTS_START, SLOTS_END) or (0, -1)
+    values = {}
+    for index, line in enumerate(lines):
+        if not line or line.startswith('#') or slots[0] <= index <= slots[1]:
+            continue
+        key, *rest = line.split(None, 1)
+        value = rest[0].strip() if rest else ''
+        if len(value) >= 2 and value[0] == value[-1] == '"':
+            value = value[1:-1]
+        values[key] = value
+    return values
+
+
+def is_managed(line: str) -> bool:
+    """True for a line of an INI file that sets an option of the preferences window (or one MAME no longer has)."""
+    words = line.split(None, 1)
+    return bool(words) and words[0] in _MANAGED
+
+
+_MANAGED = {option.ini_key for option in MAME_OPTIONS} | set(OBSOLETE_OPTIONS)
+
+
 def unmanaged_lines(content: list[str], replaces_slots_and_manual: bool) -> list[str]:
     """
     The setting lines of an existing ROM INI file that pfeMAME doesn't write itself, so they can be kept.
@@ -277,7 +258,6 @@ def unmanaged_lines(content: list[str], replaces_slots_and_manual: bool) -> list
     anything else those sections are not shown in the window, so their lines are kept like any other setting.
     """
     lines = [line.rstrip('\r\n').strip() for line in content]
-    managed = {option.ini_key for option in MAME_OPTIONS}
     skip = set()
     if replaces_slots_and_manual:
         for start, end in ((SLOTS_START, SLOTS_END), (MANUAL_START, MANUAL_END)):
@@ -289,14 +269,18 @@ def unmanaged_lines(content: list[str], replaces_slots_and_manual: bool) -> list
     for index, line in enumerate(lines):
         if index in skip or not line or line.startswith('#'):
             continue
-        if line.split()[0] in managed:
+        if is_managed(line):
             continue
         kept.append(line)
     return kept
 
 
 def format_slot_line(slot_name: str, option: str, parent: str) -> str:
-    """One slot line of the ROM INI file (sub-slots carry their full path plus a note of the parent)."""
+    """
+    One slot line of the ROM INI file (sub-slots carry their full path plus a note of the parent).  An option of ''
+    takes out the device MAME would put there.
+    """
+    option = option or '""'
     if slot_name.startswith(':'):
         return f'{parent}{slot_name} {option} #(SUB)(PARENT={parent})'
     return f'{slot_name} {option}'
@@ -325,9 +309,10 @@ def build_rom_ini(content: list[str],
     :param global_values: {attribute: value} of the same options in mame.ini.  Only options that differ are written,
                           so that a later change to mame.ini still applies to this ROM.
     :param is_a_system:   True if the window has a Slots tab (the slot and manual sections are written)
-    :param slot_rows:     [(slot name, option name, parent)] from the Slots tab.  None if the Slots tab hasn't been
+    :param slot_rows:     [(slot name, option name ('' = no device), parent)] from the Slots tab.  None if the Slots tab hasn't been
                           changed: the file's own slot section is kept.
-    :param manual_text:   the Manual Configuration text.  None if it hasn't been changed: the file's own is kept.
+    :param manual_text:   the Manual Configuration text.  None if it hasn't been changed: the file's own is kept,
+                          without the options that are in the window by now.
     """
     output = [HEADER_LINE, '#', f'# {title}'.rstrip(), '#', PREFERENCES_MARKER]
 
@@ -337,7 +322,7 @@ def build_rom_ini(content: list[str],
             continue
         if option.is_bool:
             value = int(value in ('True', 1))
-        output.append(f'{option.ini_key} {value}')
+        output.append(f'{option.ini_key} {value}' if value != '' else f'{option.ini_key} ""')
 
     other = unmanaged_lines(content, replaces_slots_and_manual=is_a_system)
     if other:
@@ -347,9 +332,11 @@ def build_rom_ini(content: list[str],
         if slot_rows is None:
             slot_lines = _section_lines(content, SLOTS_START, SLOTS_END)
         else:
-            slot_lines = [format_slot_line(*row) for row in slot_rows if row[0] and row[1]]
+            slot_lines = [format_slot_line(*row) for row in slot_rows if row[0]]
         if manual_text is None:
             manual_lines = _section_lines(content, MANUAL_START, MANUAL_END)
+            if manual_lines is not None:
+                manual_lines = [line for line in manual_lines if not is_managed(line)]
         else:
             manual_lines = [line.strip() for line in manual_text.splitlines()]
 

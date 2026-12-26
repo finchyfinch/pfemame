@@ -79,7 +79,8 @@ def program_image_name(rom_file_name: str, program: str, own_folder_engines: set
     """
     if rom_file_name == LEGACY_VISUAL_PINBALL or rom_file_name in own_folder_engines:
         return program
-    return os.path.splitext(program)[0]
+    # A program can have its folder in front of its name (see database_build.RomEntry)
+    return os.path.splitext(program)[0].replace('/', '_')
 
 
 # ----------------------------------------------------------------------------------------------------------------------

@@ -597,6 +597,8 @@ class RibbonBar(wx.Panel):
                 ("Section: Record / Playback", None, None, None),
                 ("record_rom_input.png", _("Record User Inputs"), "on_input_record", "Record"),
                 ("playback_rom_input.png", _("Playback User Inputs"), "on_input_playback", "Playback"),
+                ("play_with_options.png", _("Start with a saved state, record or play back inputs, or save a video"),
+                 "on_play_options", "Options"),
 
                 ("Section: Backups", None, None, None),
                 ("backup_all_settings.png", _("Backup All User Settings"), "on_backup", "Backup"),

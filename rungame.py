@@ -123,11 +123,20 @@ class GameConfig:
     input_playback_or_record: str = ''
     pb_r_filename: str = ''
     force_mame: bool = False
+    software_list: str = ''             # The list short_name is in
+    container: str = ''                 # The archive a program without a file of its own is in
+    extra_options: tuple[str, ...] = ()
 
     @property
     def is_system_program(self) -> bool:
-        # A "system" program has a program file name (software list) with an extension, which gives its media type
-        return bool(self.system_file_name) and bool(Path(self.system_file_name).suffix)
+        # A "system" program has a program file name (software list) with an extension, which gives its media type.  A
+        # title inside an archive is started by its short name.
+        return bool(self.system_file_name) and bool(self.container or Path(self.system_file_name).suffix)
+
+    @property
+    def software_name(self) -> str:
+        """What MAME calls the program: list:short name (the same short name can be in several of the system's lists)."""
+        return f'{self.software_list}:{self.short_name}' if self.software_list else self.short_name
 
 
 # ----------------------------- Helpers ---------------------------------------
@@ -237,7 +246,7 @@ class SystemIniManager:
         self.top_level_ini_path = base.with_suffix('.ini')
         self.top_level_ini_backup_path = base.with_name(f'{base.name}_backup.ini')
         self.rom_specific_ini_path = (rom_specific_ini_path or
-                                      self.folder_ini / f'{rom_file_name}_system_{system_file_name}.ini')
+                                      self.folder_ini / functions.program_ini_name(rom_file_name, system_file_name))
 
     def setup_system_ini(self) -> bool:
         """
@@ -508,6 +517,8 @@ class CommandBuilder:
         if self.cfg.input_playback_or_record:
             cmd.extend([self.cfg.input_playback_or_record, self.cfg.pb_r_filename])
 
+        cmd.extend(self.cfg.extra_options)
+
         # INI path
         cmd.extend(['-inipath', f'{self.cfg.folder_mame_ini};{self.settings.folder_ini}'])
 
@@ -544,13 +555,11 @@ class CommandBuilder:
             # strip comments
             if '#' in line:
                 line = line.split('#', 1)[0]
-            parts = [p for p in line.strip().split(' ') if p.strip()]
+            parts = line.split()
             if not parts:
                 continue
-            parts[0] = f'-{parts[0]}'
-            for token in parts:
-                if token.strip():
-                    cmd.append(token.strip())
+            # No device: an empty argument takes out the one MAME would put there
+            cmd.extend([f'-{parts[0]}', parts[1].strip('"') if len(parts) > 1 else ''])
 
     def build_mame_command_for_system(self, force_full_path: bool = False) -> tuple[list[str] | None, bool]:
         """
@@ -563,15 +572,28 @@ class CommandBuilder:
 
         # Get system file path (software list tree) - searched for in every rompath folder
         folder = Path(self.cfg.system_folder_name)
-        system_file_path = (self.settings.find(folder / program, folder / self.cfg.short_name / program)
-                            or self.settings.folders_systems / folder / program)
+        list_folder = folder / self.cfg.software_list
+        places = [folder / program, folder / self.cfg.short_name / program,
+                  list_folder / program, list_folder / self.cfg.short_name / program]
+        if '/' in program:              # Its folder is in front of the file name - see database_build.RomEntry
+            places.insert(0, Path(program))
+        system_file_path = self.settings.find(*places) or self.settings.folders_systems / folder / program
 
-        file_extension = Path(program).suffix
+        file_extension = '' if self.cfg.container else Path(program).suffix
 
         # Query media types
         match_found, media_type = functions.get_system_media_types(
             str(self.cfg.path_executable), self.cfg.rom_file_name, file_extension
-        )
+        ) if file_extension else (False, '')
+
+        if not match_found and self.cfg.short_name and not force_full_path:
+            # An archive holding the software: MAME finds the files, and the device they are for, by its short name
+            self.add_slot_devices_from_ini(cmd)
+            cmd.append(self.cfg.software_name)
+            msg = _('Running system using XML short name: {}').format(self.cfg.software_name)
+            MessagePublisher.log(msg)
+            MessagePublisher.update(f'{msg}\n')
+            return cmd, False
 
         if not match_found:
             MessagePublisher.popup(
@@ -600,8 +622,8 @@ class CommandBuilder:
             MessagePublisher.log(_('Running system using full path name (not XML short name)'))
         else:
             using_short = True
-            cmd.extend([f'-{media_type}', self.cfg.short_name])
-            msg = _('Running system using XML short name: {}').format(self.cfg.short_name)
+            cmd.extend([f'-{media_type}', self.cfg.software_name])
+            msg = _('Running system using XML short name: {}').format(self.cfg.software_name)
             MessagePublisher.log(msg)
             MessagePublisher.update(f'{msg}\n')
 
@@ -687,7 +709,11 @@ class RunGame(threading.Thread):
                  suppress_short_name: bool,
                  input_playback_or_record: str = '',
                  pb_r_filename: str = '',
-                 force_mame: bool = False):
+                 force_mame: bool = False,
+                 *,
+                 software_list: str = '',
+                 container: str = '',
+                 extra_options: tuple[str, ...] = ()):
 
         # Used to credit the run / play time to the ROM that was actually played (not whatever is selected in the
         # ROM list when the game ends)
@@ -708,7 +734,11 @@ class RunGame(threading.Thread):
             suppress_short_name=suppress_short_name,
             input_playback_or_record=input_playback_or_record,
             pb_r_filename=pb_r_filename,
-            force_mame=force_mame
+            # Only MAME can start a title by its short name
+            force_mame=force_mame or bool(container),
+            software_list=software_list,
+            container=container,
+            extra_options=tuple(extra_options)
         )
 
         self.settings = self._load_settings()
@@ -737,8 +767,7 @@ class RunGame(threading.Thread):
         path_mame_exe = str(self.config.path_executable)
 
         # rompath can list several folders ('roms;D:\\more roms'), relative to the MAME folder
-        rom_folders = [Path(folder) for folder in functions.split_mame_paths(
-            iniFile.get_from_mameini('rompath', str(path_to_mame_ini_file)), path_mame_exe)]
+        rom_folders = [Path(folder) for folder in functions.system_folders(str(path_to_mame_ini_file), path_mame_exe)]
         folders_roms = rom_folders[0] if rom_folders else Path('')
         folders_systems = folders_roms
 
@@ -879,7 +908,7 @@ class RunGame(threading.Thread):
         program's INI if the system has none.
         """
         rom, system = self.config.rom_file_name, self.config.system_file_name
-        program_ini = self.settings.rom_ini(f'{rom}_system_{system}.ini', self.config.path_executable)
+        program_ini = self.settings.rom_ini(functions.program_ini_name(rom, system), self.config.path_executable)
         if not program_ini:
             return None
         system_ini = self.settings.rom_ini(f'{rom}.ini', self.config.path_executable)

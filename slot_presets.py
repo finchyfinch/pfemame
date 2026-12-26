@@ -66,7 +66,10 @@ def delete(path: str, system: str, name: str) -> bool:
 
 
 def command_line(slots: dict, bios: str = '') -> str:
-    """The MAME command-line options for a slot setup, e.g. '-bios rev3 -isa3 fdc_xt -isa3:fdc_xt:fdc:0 35dd'."""
+    """
+    The MAME command-line options for a slot setup, e.g. '-bios rev3 -isa3 fdc_xt -isa3:fdc_xt:fdc:0 35dd'.  A slot
+    without a device is written as '-isa1 ""'.
+    """
     parts = [f'-bios {bios}'] if bios else []
-    parts += [f'-{path} {option}' for path, option in slots.items() if option]
+    parts += [f'-{path} {option}' if option else f'-{path} ""' for path, option in slots.items()]
     return ' '.join(parts)

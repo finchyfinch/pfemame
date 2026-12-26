@@ -60,6 +60,7 @@ class SlotRow:
     devname: str            # Selected device name ('' = empty)
     parent: str             # '' or 'isa3:fdc_xt'
     choices: list[SlotOption]
+    default: str = ''       # MAME's own choice ('' = it leaves the slot empty)
 
     @property
     def full_path(self) -> str:
@@ -72,6 +73,7 @@ class SlotModel:
         self.descriptions: dict[str, str] = {}
         self.machine_slots: dict[str, list[Slot]] = {}
         self.biossets: list[tuple[str, str, bool]] = []     # (name, description, is_default)
+        self.memory_sizes: list[tuple[str, bool]] = []      # (name, is_default)
         self.error = ''
 
         start = xml_text.find('<mame')
@@ -96,6 +98,8 @@ class SlotModel:
                         self.biossets = [(bios.get('name', ''), bios.get('description', ''),
                                           bios.get('default') == 'yes')
                                          for bios in machine.findall('biosset')]
+                        self.memory_sizes = [(size.get('name', ''), size.get('default') == 'yes')
+                                             for size in machine.findall('ramoption')]
 
         self.main_slots = {slot.name: slot for slot in self.machine_slots.get(rom_name, [])}
         self._selected: dict[str, str] = {}
@@ -138,7 +142,7 @@ class SlotModel:
         for slot in self.top_level_slots():
             chosen = self._choose(slot.name, slot, slot.default)
             rows.append(SlotRow(0, slot.name, chosen.name if chosen else '', chosen.devname if chosen else '', '',
-                                slot.options))
+                                slot.options, slot.default.name if slot.default else ''))
             if chosen:
                 self._expand(slot.name, chosen, 1, rows)
         return rows
@@ -167,7 +171,7 @@ class SlotModel:
             default = (main_entry.default if main_entry else None) or sub.default
             chosen = self._choose(full, sub, default)
             rows.append(SlotRow(level, sub.name, chosen.name if chosen else '', chosen.devname if chosen else '',
-                                prefix, sub.options))
+                                prefix, sub.options, default.name if default else ''))
             if chosen:
                 self._expand(full, chosen, level + 1, rows)
 
@@ -180,6 +184,7 @@ def parse_ini_slots(content: list[str]) -> dict[str, str] | None:
 
     Lines look like:   isa3 fdc_xt
                        isa3:fdc_xt:fdc:0 525dd #(SUB)(PARENT=isa3:fdc_xt)
+                       isa1 ""                         (MAME's default device taken out)
     """
     try:
         start = content.index('# SLOT DEVICES\n')
@@ -193,7 +198,7 @@ def parse_ini_slots(content: list[str]) -> dict[str, str] | None:
         if not line:
             continue
         parts = line.split()
-        selected[parts[0]] = parts[1] if len(parts) > 1 else ''
+        selected[parts[0]] = parts[1].strip('"') if len(parts) > 1 else ''
     return selected
 
 

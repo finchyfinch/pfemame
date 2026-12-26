@@ -22,11 +22,12 @@ import subprocess
 # Import my own modules
 import os
 
+import preferences_model
 import slot_model
 import slot_presets
 from custom_drop_down import ModernDropdown, EVT_DROPDOWN_SELECTION
 from functions import set_up_language, set_colors, get_application_colors, get_platform, get_font_info, build_one_button
-from functions import NO_CONSOLE, mame_working_dir, data_dir, find_rom_ini
+from functions import NO_CONSOLE, mame_working_dir, data_dir, find_rom_ini, program_ini_name
 from custom_text_ctrl import CustomTextCtrl
 
 _ = set_up_language()  # Set up the application language
@@ -85,6 +86,7 @@ class SlotRow:
     is_subslot: bool = False
     level: int = 0                      # 0 = system slot, 1+ = sub-slot depth
     slot_name: str = ''                 # 'isa3' or ':fdc:0'
+    default: str = ''                   # MAME's own choice for the slot
     choices: list = field(default_factory=list)   # slot_model.SlotOption list, in cb2 order (after the blank)
 
     @property
@@ -105,12 +107,14 @@ class PanelSlots(wx.Panel):
                  parent,
                  mode: str,
                  content: list[str],
+                 memory_size: str,
                  rom_file_name: str,
                  path_executable: str):
         wx.Panel.__init__(self, parent=parent)
 
         self.mode = mode
         self.content = content
+        self.memory_size = memory_size
         self.rom_file_name = rom_file_name
         self.path_executable = path_executable
 
@@ -163,6 +167,22 @@ class PanelSlots(wx.Panel):
         sizer_bios.Add(5, 1)
         sizer_bios.Add(wx.StaticText(self, -1, 'Bios', style=wx.ALIGN_LEFT), 0, wx.ALIGN_CENTRE_VERTICAL, 2)
 
+        # The amount of memory, for systems that come with several
+        self.cbMemory = None
+        if self.model.memory_sizes:
+            sizes = [name for name, _is_default in self.model.memory_sizes]
+            default = next((name for name, is_default in self.model.memory_sizes if is_default), sizes[0])
+            if self.memory_size and self.memory_size not in sizes:      # MAME says what is wrong with it
+                sizes.append(self.memory_size)
+            self.cbMemory = ModernDropdown(self, wx.ID_ANY, self.memory_size or default, choices=sizes,
+                                           size=wx.Size(110, 25))
+            self.default_memory_size = default
+            self.cbMemory.SetToolTip(_('Size of the RAM of this machine'))
+            self.cbMemory.Bind(EVT_DROPDOWN_SELECTION, self.on_control_changed)
+            sizer_bios.Add(self.cbMemory, 0, wx.ALIGN_CENTRE_VERTICAL | wx.LEFT, 20)
+            sizer_bios.Add(wx.StaticText(self, -1, _('Memory'), style=wx.ALIGN_LEFT), 0,
+                           wx.ALIGN_CENTRE_VERTICAL | wx.LEFT, 5)
+
         sizer_game_preferences.Add(sizer_bios, 0, wx.EXPAND)
         sizer_game_preferences.Add(wx.Size(1, 10))
 
@@ -177,13 +197,12 @@ class PanelSlots(wx.Panel):
             button = build_one_button(self,
                                     _('Clear All Selections'),
                                     self.on_reset_slots_to_empty,
-                                    _('This removes the device from every slot.  Note that MAME uses its own '
-                                      'default for any slot that is left empty here.')
+                                    _('This removes the device from every slot.')
                                     )
 
             sizer_slots_buttons.Add(button, 0, wx.ALL | wx.ALIGN_CENTRE_VERTICAL, 2)
             sizer_slots_buttons.Add(wx.Size(10, 1))
-            button.MoveAfterInTabOrder(self.cbBios)  # Created after the slot rows, but shown before them
+            button.MoveAfterInTabOrder(self.cbMemory or self.cbBios)  # Created after the slot rows, but shown before them
             previous_button = button
 
             button = build_one_button(self,
@@ -247,7 +266,9 @@ class PanelSlots(wx.Panel):
         try:
             start_index = self.content.index('# MANUAL DATA\n') + 1
             end_index = self.content.index('# END OF MANUAL DATA\n')
-            lines = (line.strip() for line in self.content[start_index:end_index])
+            # The options that have a control in this window by now are shown there
+            lines = (line.strip() for line in self.content[start_index:end_index]
+                     if not preferences_model.is_managed(line))
             return '\n'.join(lines).strip()
         except ValueError:
             # No manual data found in INI file
@@ -407,6 +428,7 @@ class PanelSlots(wx.Panel):
         row.level = model_row.level
         row.slot_name = model_row.slot_name
         row.choices = list(model_row.choices)
+        row.default = model_row.default
         row.cb1.SetValue(cb1_choices[0])
         if selected:
             row.cb2.SetValue(self.model.label(selected))
@@ -454,7 +476,8 @@ class PanelSlots(wx.Panel):
     # This will remove the device from every slot (and so all sub-slots)
     def on_reset_slots_to_empty(self, _event=-1):
         self.static_box_game_pref.SetLabel(_('Slots Configuration: Slots Empty'))
-        self._rebuild_rows([slot_model.SlotRow(0, slot.name, '', '', '', slot.options)
+        self._rebuild_rows([slot_model.SlotRow(0, slot.name, '', '', '', slot.options,
+                                               slot.default.name if slot.default else '')
                             for slot in self.model.top_level_slots()])
         self.on_control_changed()  # Proces window controls changed
 
@@ -524,7 +547,9 @@ class PanelSlots(wx.Panel):
             slot_presets.delete(self.presets_path(), self.rom_file_name, name)
 
     def on_copy_command_line(self, _event=None) -> None:
-        text = slot_presets.command_line(self.current_selection(), self.current_bios())
+        # Slots that MAME leaves empty by itself are left out
+        slots = {row.full_path: row.tc.GetLabel() for row in self.slot_rows if row.tc.GetLabel() or row.default}
+        text = slot_presets.command_line(slots, self.current_bios())
         if wx.TheClipboard.Open():
             wx.TheClipboard.SetData(wx.TextDataObject(text))
             wx.TheClipboard.Close()
@@ -660,12 +685,19 @@ class PanelSlots(wx.Panel):
             except ValueError:
                 bios_name = ''
 
-            # (slot name, option name, parent) for each row with a device - preferences_model.build_rom_ini writes them
-            slot_rows = [(row.slot_name, row.tc.GetLabel(), row.parent) for row in self.slot_rows if row.cb2.GetValue()]
+            # (slot name, option name, parent) for each row with a device, and each one whose default device was taken
+            # out - preferences_model.build_rom_ini writes them
+            slot_rows = [(row.slot_name, row.tc.GetLabel(), row.parent) for row in self.slot_rows
+                         if row.tc.GetLabel() or row.default]
             wx.CallAfter(pub.sendMessage, self.mode + '_set_variable', msg=['slot_rows', slot_rows])
             wx.CallAfter(pub.sendMessage, self.mode + '_set_variable', msg=['manual_config_control_value', self.manual_config_control.GetValue()])
             wx.CallAfter(pub.sendMessage, self.mode + '_force_layout', msg=['test'])
             wx.CallAfter(pub.sendMessage, self.mode + '_set_variable', msg=['pref_bios', str(bios_name)])
+            if self.cbMemory:
+                # MAME's own choice is not written, so that it can change with MAME
+                size = self.cbMemory.GetValue()
+                size = '' if size == self.default_memory_size else size
+                wx.CallAfter(pub.sendMessage, self.mode + '_set_variable', msg=['pref_ramsize', size])
             wx.CallAfter(pub.sendMessage, self.mode + '_update_ini')  # Force the INI files to be updated
 
 
@@ -682,7 +714,6 @@ class PanelSlotsLocal(wx.Frame):
         self.Bind(wx.EVT_CLOSE, self.on_close)
 
         import iniFile
-        import os
 
         system_file_name = ''
 
@@ -691,7 +722,7 @@ class PanelSlotsLocal(wx.Frame):
         path_executable = iniFile.read_ini_file('path', 'mame_executable')
 
         # inipath can list several folders - read the file MAME will use
-        file_name = f'{rom_file_name}.ini' if system_file_name == '' else f'{rom_file_name}_system_{system_file_name}.ini'
+        file_name = program_ini_name(rom_file_name, system_file_name)
         filepath = find_rom_ini(file_name, folder_ini, path_executable, path_to_mame_ini_file)
         try:
             with open(filepath, 'r') as fp:
@@ -702,6 +733,7 @@ class PanelSlotsLocal(wx.Frame):
         self.panel = PanelSlots(self,
                                 'game',
                                 content,
+                                preferences_model.rom_ini_values(content).get('ramsize', ''),
                                 rom_file_name,
                                 path_executable)
 

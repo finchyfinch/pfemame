@@ -98,7 +98,7 @@ def test_slot_presets(tmp_path):
     assert slot_presets.names(path, 'ibm5150') == ['Basic', 'Dual 3.5']
     assert slot_presets.get(path, 'ibm5150', 'Dual 3.5') == {'slots': slots, 'bios': 'rev3'}
     assert slot_presets.get(path, 'spectrum', 'Dual 3.5') is None
-    assert slot_presets.command_line(slots, 'rev3') == '-bios rev3 -isa3 fdc_xt -isa3:fdc_xt:fdc:0 35dd'
+    assert slot_presets.command_line(slots, 'rev3') == '-bios rev3 -isa3 fdc_xt -isa3:fdc_xt:fdc:0 35dd -isa5 ""'
     assert slot_presets.delete(path, 'ibm5150', 'Basic') and not slot_presets.delete(path, 'ibm5150', 'Basic')
     assert slot_presets.names(path, 'ibm5150') == ['Dual 3.5']
 

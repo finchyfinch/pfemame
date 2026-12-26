@@ -235,6 +235,12 @@ def test_wrong_file_and_missing_file(tmp_path, monkeypatch):
     assert report is None and 'nothing' in message
 
 
+def test_software_in_an_archive_is_not_compared(tmp_path, monkeypatch):
+    for program, container in (('arkos.zip', ''), ('arkos', 'spectrum_cass.zip')):
+        report, message = xmlinfo.analyse('mame', 'spectrum', 'arkos', program, [], 'spectrum_cass', container)
+        assert report is None and 'archive' in message
+
+
 def test_disk_only_software_is_not_compared(tmp_path, monkeypatch):
     folder = tmp_path / 'roms' / 'spectrum_cass'
     folder.mkdir(parents=True)

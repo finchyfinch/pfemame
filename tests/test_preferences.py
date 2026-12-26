@@ -3,12 +3,13 @@ import types
 
 import pytest
 
+import mame_options
 import preferences_model as model
 
 
 def rom_values(**changes):
     """{attribute: value} for every MAME option, as in a default mame.ini, with some changed."""
-    values = {option.attr: ('False' if option.is_bool else '') for option in model.MAME_OPTIONS}
+    values = {option.attr: ('False' if option.is_bool else '') for option in mame_options.MAME_OPTIONS}
     values.update(changes)
     return values
 
@@ -19,22 +20,75 @@ def lines_of(text: str) -> list[str]:
 
 # ------------------------------------------------------------------------------------------------------- the tables
 def test_every_preference_has_its_own_attribute_and_key():
-    attrs = [o.attr for o in model.MAME_OPTIONS] + [o.attr for o in model.PFEMAME_OPTIONS] + \
+    attrs = [o.attr for o in mame_options.MAME_OPTIONS] + [o.attr for o in model.PFEMAME_OPTIONS] + \
             [attr for attr, _name in model.COLOR_OPTIONS]
     assert len(attrs) == len(set(attrs))
-    assert len({o.ini_key for o in model.MAME_OPTIONS}) == len(model.MAME_OPTIONS)
+    assert len({o.ini_key for o in mame_options.MAME_OPTIONS}) == len(mame_options.MAME_OPTIONS)
     assert len({o.ini_key for o in model.PFEMAME_OPTIONS}) == len(model.PFEMAME_OPTIONS)
     assert 'brightness' not in {o.ini_key for o in model.PFEMAME_OPTIONS}     # Tile View saves that itself
     assert set(attrs) | {'slot_rows', 'manual_config_control_value'} == model.SETTABLE
 
 
+def option(key):
+    return next(o for o in mame_options.MAME_OPTIONS if o.ini_key == key)
+
+
 def test_mame_values_and_defaults():
-    assert model.mame_ini_value('1', True) == 'True'
-    assert model.mame_ini_value('', True) == 'False'
-    assert model.mame_ini_value('48000', False) == '48000'
-    fixed = model.apply_mame_defaults({'pref_sound_samplerate': '0', 'pref_video': '', 'pref_cheat': 'True'}, 'linux')
-    assert fixed == {'pref_sound_samplerate': '48000', 'pref_video': 'soft', 'pref_cheat': 'True'}
-    assert model.apply_mame_defaults({'pref_video': ''}, 'windows')['pref_video'] == 'd3d'
+    assert model.mame_value(option('cheat'), '1') == 'True'
+    assert model.mame_value(option('cheat'), '') == 'False'
+    # On in MAME unless an INI file says otherwise: not shown as off because mame.ini has no line for it
+    assert model.mame_value(option('throttle'), '') == 'True' and model.mame_value(option('throttle'), '0') == 'False'
+    assert model.mame_value(option('samplerate'), '0') == '48000' == model.mame_value(option('samplerate'), None)
+    assert model.mame_value(option('samplerate'), '44100') == '44100'
+    # MAME 0.289 has no dsound (it warns and uses auto), and no latency is a valid latency
+    assert model.mame_value(option('sound'), 'dsound') == 'auto' == model.mame_value(option('video'), '')
+    assert model.mame_value(option('audio_latency'), '0') == '0'
+
+
+def test_the_table_of_mame_options():
+    groups = {group for _title, groups in mame_options.PAGES for group in groups} | {mame_options.MACHINE_GROUP}
+    assert {o.group for o in mame_options.MAME_OPTIONS} == groups
+    assert set(mame_options.HEADINGS) == {groups[1] for _title, groups in mame_options.PAGES if len(groups) > 1}
+    for o in mame_options.MAME_OPTIONS:
+        assert not mame_options.value_problem(o, o.held_default), o.ini_key
+        if o.kind == mame_options.CHOICE:
+            for platform in ('windows', 'linux', 'mac'):
+                assert o.default in mame_options.choices(o.ini_key, platform), (o.ini_key, platform)
+        assert (o.kind in (mame_options.FOUND, mame_options.FOUND_MANY)) == (o.ini_key in mame_options.FOUND_FOLDERS)
+    assert 'dsound' not in mame_options.choices('sound', 'windows')
+
+
+@pytest.mark.parametrize('key, value, bad', [
+    ('speed', '2', False), ('speed', '0', True), ('speed', 'nan', True), ('volume', '-31', True), ('volume', '-30', False),
+    ('volume', '1.5', True), ('autoboot_command', 'LOAD ""\\n', False), ('autoboot_command', '"RUN"', True),
+    ('autoboot_command', 'a # b', True), ('ctrlr', '', False)])
+def test_values_mame_could_not_read(key, value, bad):
+    assert mame_options.value_problem(option(key), value) is bad
+
+
+def test_find_an_option():
+    def keys(words):
+        return [o.ini_key for o in mame_options.options_with(words)]
+    assert keys('turn VERTICAL left') == ['autorol']
+    assert keys('audio_latency') == ['audio_latency']       # By MAME's name for it
+    assert keys('') == [] == keys('bios')                   # Nothing typed; and the BIOS is on the Slots page
+    found = mame_options.options_with('schnell', lambda text: 'schnell' if text == 'Speed' else text)
+    assert [o.ini_key for o in found] == ['speed']          # In the language of the window
+
+
+def test_files_offered(tmp_path):
+    for name in ('ctrlr/xarcade.cfg', 'ctrlr/readme.txt', 'art/scanlines.png', 'language/German/strings.mo',
+                 'language/empty/x', 'plugins/hiscore/plugin.json', 'plugins/dummy/plugin.json',
+                 'plugins/json/plugin.json', 'plugins/broken/plugin.json'):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('{"plugin": {"type": "%s"}}' % ('library' if 'json/' in name else 'plugin')
+                        if 'broken' not in name else '{', encoding='utf-8')
+    missing = str(tmp_path / 'missing')
+    assert mame_options.found_choices('ctrlr', [missing, str(tmp_path / 'ctrlr')]) == ['', 'xarcade']
+    assert mame_options.found_choices('effect', [str(tmp_path / 'art')]) == ['none', 'scanlines']
+    assert mame_options.found_choices('language', [str(tmp_path / 'language')]) == ['', 'German']
+    assert mame_options.found_choices('plugin', [str(tmp_path / 'plugins')]) == ['hiscore']
 
 
 @pytest.mark.parametrize('text, ok', [('5', True), (' -30 ', True), ('0', True), ('', False), ('--5', False),
@@ -56,16 +110,16 @@ def test_only_options_that_differ_from_mame_ini_are_written():
     lines = model.build_rom_ini([], 'pacman ', rom_values(pref_cheat='True', pref_sound_volume='-10'),
                                 rom_values(pref_sound_volume='0'))
     assert lines == ['# File created by pfeMAME', '#', '# pacman', '#', '# Game preferences section',
-                     'cheat 1', 'volume -10', '#', '# END OF FILE']
+                     'volume -10', 'cheat 1', '#', '# END OF FILE']
 
 
 def test_hand_added_lines_are_kept_and_managed_ones_replaced():
     existing = lines_of('# File created by pfeMAME\n#\n# pacman\n#\n# Game preferences section\n'
-                        'cheat 1\nvolume -10\njoystick_deadzone 0.2\n\nctrlr mypad\n#\n# END OF FILE\n')
+                        'cheat 1\nvolume -10\njoystick_map auto\n\nskip_warnings 1\noffscreen_reload 1\n#\n# END OF FILE\n')
     lines = model.build_rom_ini(existing, 'pacman', rom_values(), rom_values())
     assert 'cheat 1' not in lines and 'volume -10' not in lines           # now the same as mame.ini
     start = lines.index(model.OTHER_START)
-    assert lines[start:start + 4] == [model.OTHER_START, 'joystick_deadzone 0.2', 'ctrlr mypad', model.OTHER_END]
+    assert lines[start:start + 4] == [model.OTHER_START, 'joystick_map auto', 'skip_warnings 1', model.OTHER_END]
     # Saving again keeps them once (the file is stable)
     again = model.build_rom_ini(lines_of('\n'.join(lines)), 'pacman', rom_values(), rom_values())
     assert again == lines
@@ -87,7 +141,7 @@ exp:melodik:exp fuller #(SUB)(PARENT=exp:melodik)
 
 #
 # MANUAL DATA
-ramsize 128K
+joystick_map 7778...4445
 # END OF MANUAL DATA
 #
 # END OF FILE
@@ -105,10 +159,10 @@ def test_system_slots_and_manual_data_are_kept_until_the_slots_tab_changes():
 def test_system_slots_and_manual_data_from_the_slots_tab():
     rows = [('exp', 'kempjoy', ''), (':exp', 'intf1', 'exp:kempjoy'), ('', 'ignored', ''), ('dock', '', '')]
     lines = model.build_rom_ini(SYSTEM_INI, 'spectrum', rom_values(), rom_values(), is_a_system=True,
-                                slot_rows=rows, manual_text='  ramsize 48K \n')
+                                slot_rows=rows, manual_text='  joystick_map auto \n')
     slots = lines[lines.index(model.SLOTS_START) + 1:lines.index(model.SLOTS_END)]
-    assert slots == ['exp kempjoy', 'exp:kempjoy:exp intf1 #(SUB)(PARENT=exp:kempjoy)']
-    assert lines[lines.index(model.MANUAL_START) + 1:lines.index(model.MANUAL_END)] == ['ramsize 48K']
+    assert slots == ['exp kempjoy', 'exp:kempjoy:exp intf1 #(SUB)(PARENT=exp:kempjoy)', 'dock ""']
+    assert lines[lines.index(model.MANUAL_START) + 1:lines.index(model.MANUAL_END)] == ['joystick_map auto']
 
 
 def test_a_new_system_ini_has_no_empty_slot_section():
@@ -120,7 +174,7 @@ def test_a_new_system_ini_has_no_empty_slot_section():
 def test_slot_sections_are_other_settings_for_a_rom_without_a_slots_tab():
     lines = model.build_rom_ini(SYSTEM_INI, 'spectrum', rom_values(), rom_values())
     other = lines[lines.index(model.OTHER_START) + 1:lines.index(model.OTHER_END)]
-    assert other == ['exp melodik', 'exp:melodik:exp fuller #(SUB)(PARENT=exp:melodik)', 'ramsize 128K']
+    assert other == ['exp melodik', 'exp:melodik:exp fuller #(SUB)(PARENT=exp:melodik)', 'joystick_map 7778...4445']
 
 
 def test_written_slots_are_read_back_by_the_slots_tab():
@@ -146,7 +200,7 @@ def prefs(wx_app, monkeypatch):
         setattr(panel, option.attr, option.default)
     for attr, _name in model.COLOR_OPTIONS:
         setattr(panel, attr, '(0, 0, 0, 255)')
-    for option in model.MAME_OPTIONS:
+    for option in mame_options.MAME_OPTIONS:
         setattr(panel, option.attr, 'False' if option.is_bool else '')
     for name in ('_preference_values', 'save_default_preferences', 'update_status_bar', 'update_log_file',
                  'set_variable', '_on_destroy', '_unsubscribe'):
@@ -159,7 +213,7 @@ def test_only_changed_preferences_are_saved(prefs, monkeypatch):
     import iniFile
     written = []
     monkeypatch.setattr(iniFile, 'set_ini_file_variables', lambda data: written.append(data) or True)
-    monkeypatch.setattr(iniFile, 'set_to_mameini_bulk', lambda data, path: written.append(data) or 0)
+    monkeypatch.setattr(iniFile, 'set_to_mameini_bulk', lambda data, path, remove: written.append(data) or 0)
 
     prefs.save_default_preferences(True)
     assert written == []                                   # nothing changed - nothing written
@@ -177,7 +231,7 @@ def test_a_mame_ini_failure_is_reported_once_and_in_the_status_bar(prefs, monkey
     import iniFile
     import preferences
     boxes = []
-    monkeypatch.setattr(iniFile, 'set_to_mameini_bulk', lambda data, path: -1)
+    monkeypatch.setattr(iniFile, 'set_to_mameini_bulk', lambda data, path, remove: -1)
     monkeypatch.setattr(preferences.wx, 'MessageBox', lambda *args, **kwargs: boxes.append(args))
     for volume in ('-1', '-2'):
         prefs.pref_sound_volume = volume
@@ -285,7 +339,7 @@ def test_real_default_preferences_dont_undo_other_settings(real_window):
 def test_real_rom_preferences_save_the_last_change_when_the_tab_closes(real_window):
     import preferences
     rom_ini = real_window.mame / 'ini' / 'pacman.ini'
-    rom_ini.write_text('cheat 1\njoystick_deadzone 0.2\n', encoding='utf-8')
+    rom_ini.write_text('cheat 1\njoystick_map auto\n', encoding='utf-8')
     panel = preferences.Preferences(real_window.frame, 'ROM Preferences', 'game', 'pacman', 'ini', real_window.exe, '')
     assert panel.pref_cheat == 'True'
     panel.reset_block()
@@ -295,7 +349,34 @@ def test_real_rom_preferences_save_the_last_change_when_the_tab_closes(real_wind
     lines = rom_ini.read_text(encoding='utf-8').splitlines()
     assert 'cheat 1' in lines and 'volume -5' in lines
     assert 'audio_latency 2' not in lines                                   # same as mame.ini
-    assert lines[lines.index('# OTHER SETTINGS') + 1] == 'joystick_deadzone 0.2'
+    assert lines[lines.index('# OTHER SETTINGS') + 1] == 'joystick_map auto'
+
+
+def test_finding_an_option_shows_its_page(real_window):
+    import preferences
+    panel = preferences.Preferences(real_window.frame, 'ROM Preferences', 'game', 'pacman', 'ini', real_window.exe, '')
+    page = {key: page for page in panel.option_pages for key in page.controls}
+    panel.option_search.SetValue('rewind')
+    assert [o.ini_key for o in panel.options_found] == ['rewind', 'rewind_capacity']
+    assert panel.notebook.GetCurrentPage() is page['rewind'] and panel.option_count.GetLabel() == '1 / 2'
+    panel.on_next_option(None)
+    panel.on_next_option(None)                                              # Round to the first again
+    assert panel.option_count.GetLabel() == '1 / 2'
+    panel.option_search.SetValue('nothing like this')
+    assert panel.options_found == [] and panel.option_count.GetLabel()
+    panel.option_search.SetValue('')
+    assert panel.option_count.GetLabel() == ''
+    panel.Destroy()
+
+
+def test_only_a_value_that_was_changed_is_checked(real_window):
+    import preferences
+    (real_window.mame / 'ini' / 'pacman.ini').write_text('speed 20\n', encoding='utf-8')
+    panel = preferences.Preferences(real_window.frame, 'ROM Preferences', 'game', 'pacman', 'ini', real_window.exe, '')
+    assert panel.pref_speed == '20' and panel.validation_problem() is None  # MAME takes it, so it is not in the way
+    panel.set_variable(['pref_autoboot_command', 'a # b'])
+    assert panel.validation_problem() is not None
+    panel.Destroy()
 
 
 def test_real_rom_preferences_without_mame(real_window):
@@ -305,3 +386,62 @@ def test_real_rom_preferences_without_mame(real_window):
     assert panel._subscriptions == []                                      # nothing left listening
     assert not hasattr(panel, 'sizer_main_vertical')                       # the message, not empty tabs
     panel.Destroy()
+
+
+# ----------------------------------------------------------------------------------- options that moved into the window
+MOVED_INI = lines_of('''# File created by pfeMAME
+#
+# spectrum
+#
+# Game preferences section
+speed 2.0
+#
+# SLOT DEVICES
+exp ""
+mouse serial
+# END OF SLOT DEVICES
+#
+#
+# MANUAL DATA
+ramsize 48K
+speed 1.5
+autoboot_command LOAD ""\\n
+joystick_map auto
+# END OF MANUAL DATA
+#
+# END OF FILE
+''')
+
+
+def test_options_typed_by_hand_before_they_had_a_control():
+    values = model.rom_ini_values(MOVED_INI)
+    assert values['ramsize'] == '48K' and values['autoboot_command'] == 'LOAD ""\\n'     # All of the line
+    assert values['speed'] == '1.5'                 # MAME uses the last
+    assert 'mouse' not in values                    # A slot that is named like an option
+    lines = model.build_rom_ini(MOVED_INI, 'spectrum', rom_values(pref_ramsize='48K', pref_speed='1.5'), rom_values(),
+                                is_a_system=True)
+    assert [line for line in lines if not line.startswith('#') and line] == [
+        'speed 1.5', 'ramsize 48K', 'exp ""', 'mouse serial', 'joystick_map auto']
+
+
+def test_an_option_can_be_emptied_for_one_rom():
+    lines = model.build_rom_ini([], 'pacman', rom_values(), rom_values(pref_ctrlr='xarcade'))
+    assert 'ctrlr ""' in lines
+    assert model.rom_ini_values(lines_of('\n'.join(lines)))['ctrlr'] == ''
+
+
+def test_a_slot_that_was_emptied_is_saved():
+    import slot_model
+    lines = model.build_rom_ini([], 'ibm5150', rom_values(), rom_values(), is_a_system=True,
+                                slot_rows=[('isa1', '', ''), ('isa2', 'com', ''), (':fdc:0', '', 'isa2:com')])
+    start = lines.index(model.SLOTS_START)
+    assert lines[start + 1:start + 4] == ['isa1 ""', 'isa2 com', 'isa2:com:fdc:0 "" #(SUB)(PARENT=isa2:com)']
+    assert slot_model.parse_ini_slots(lines_of('\n'.join(lines))) == {'isa1': '', 'isa2': 'com', 'isa2:com:fdc:0': ''}
+
+
+def test_obsolete_options_are_taken_out_of_mame_ini(tmp_path):
+    import iniFile
+    path = tmp_path / 'mame.ini'
+    path.write_text('# comment\noffscreen_reload 1\ncheat 0\n', encoding='utf-8')
+    assert iniFile.set_to_mameini_bulk([('True', 'cheat', True)], str(path), mame_options.OBSOLETE_OPTIONS) == 0
+    assert path.read_text(encoding='utf-8') == '# comment\ncheat     1\n'

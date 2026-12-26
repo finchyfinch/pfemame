@@ -572,17 +572,11 @@ def test_split_mame_paths(tmp_path, monkeypatch):
     assert mame_paths.split_mame_paths('', str(mame)) == []
 
 
-def test_rom_sets_as_archives_folders_and_chds(tmp_path):
-    (tmp_path / 'pacman.zip').write_bytes(b'x')
-    (tmp_path / 'mslug').mkdir()
-    (tmp_path / 'mslug' / '201-p1.p1').write_bytes(b'x')
-    (tmp_path / 'area51').mkdir()
-    (tmp_path / 'area51' / 'area51.chd').write_bytes(b'x')
-    (tmp_path / 'nes').mkdir()
-    (tmp_path / 'nes' / 'smb.zip').write_bytes(b'x')           # a software list folder, not a ROM set
-    assert mame_paths.find_rom_sets([str(tmp_path)]) == {'pacman', 'mslug', 'area51'}
-    assert mame_paths.rom_set_present([str(tmp_path)], 'mslug')
-    assert not mame_paths.rom_set_present([str(tmp_path)], 'nes')
+def test_program_ini_name():
+    assert mame_paths.program_ini_name('pacman', '') == 'pacman.ini'
+    assert mame_paths.program_ini_name('spectrum', 'game.tzx') == 'spectrum_system_game.tzx.ini'
+    # The second of two programs with one name has its folder in front
+    assert mame_paths.program_ini_name('spectrum', 'spectrum_flop/game.dsk') == 'spectrum_system_spectrum_flop_game.dsk.ini'
 
 
 def test_no_shell_passes_awkward_names_unchanged():

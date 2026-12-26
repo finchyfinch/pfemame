@@ -33,6 +33,9 @@ index_system_folder_name = 9
 index_path_media_name = 9 #  This is correct and this column is hidden
 index_year = 10
 index_manufacturer = 11
+# Not columns of the list
+index_software_list = 12
+index_container = 13
 
 # Define the number of columns in the main view list (note that some of these are hidden).  This value needs to be
 # updated if I change the amount of data that I want to store / display.

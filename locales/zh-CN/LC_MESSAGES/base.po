@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PFEMAME\n"
-"POT-Creation-Date: 2026-10-23 14:04\n"
-"PO-Revision-Date: 2026-10-23 14:04\n"
+"POT-Creation-Date: 2026-12-26 18:29\n"
+"PO-Revision-Date: 2026-12-26 18:29\n"
 "Last-Translator: GFINCH <pfemame@gmail.com>\n"
 "Language-Team: N/A\n"
 "Language: zh-CN\n"
@@ -25,7 +25,7 @@ msgid "License"
 msgstr "许可证"
 
 #: aboutbox.py:264 alternate_emulators.py:602 alternate_emulators.py:1641
-#: rominfo.py:277 xmlinfo.py:151 xmlinfo.py:369
+#: rominfo.py:277 xmlinfo.py:151 xmlinfo.py:374
 msgid "OK"
 msgstr "好的"
 
@@ -285,13 +285,13 @@ msgstr ""
 #: alternate_emulators.py:1257 alternate_emulators.py:1517
 #: alternate_emulators.py:708 alternate_emulators.py:918
 #: alternate_emulators.py:1250 alternate_emulators.py:1286 checkall.py:596
-#: filepaths.py:489 filepaths.py:1357 filepaths.py:1393 filepaths.py:411
-#: filepaths.py:1207 filepaths.py:1373 pfemame.py:2889 pfemame.py:5143
-#: pfemame.py:2541 pfemame.py:3984 pfemame.py:5080 pfemame.py:5122
-#: pfemame.py:5161 pfemame.py:5310 pfemame.py:2377 pfemame.py:2389
-#: pfemame.py:3031 pfemame.py:5069 pfemame.py:5096 pfemame.py:5278
-#: pfemame.py:5331 rominfo.py:227 rominfo.py:363 scrolledwindow.py:88
-#: xmlinfo.py:321 xmlinfo.py:417
+#: filepaths.py:490 filepaths.py:1373 filepaths.py:1409 filepaths.py:412
+#: filepaths.py:1223 filepaths.py:1389 pfemame.py:3059 pfemame.py:5402
+#: pfemame.py:2709 pfemame.py:4211 pfemame.py:5339 pfemame.py:5381
+#: pfemame.py:5420 pfemame.py:5587 pfemame.py:2541 pfemame.py:2553
+#: pfemame.py:5328 pfemame.py:5355 pfemame.py:5555 pfemame.py:5608
+#: pfemame.py:3219 rominfo.py:227 rominfo.py:363 scrolledwindow.py:88
+#: xmlinfo.py:326 xmlinfo.py:423
 msgid "ERROR"
 msgstr "错误"
 
@@ -358,7 +358,7 @@ msgid ""
 " ROMs, then press Delete to delete them."
 msgstr "单击列标题可按其排序。  按住Ctrl或Shift键单击选择多个ROM，然后按Delete键将其删除。"
 
-#: alternate_emulators.py:681 rom_grid.py:121
+#: alternate_emulators.py:681 rom_grid.py:124
 msgid "ROM Name"
 msgstr "ROM名称"
 
@@ -480,7 +480,7 @@ msgstr "TEST ROM 使用 XML 文件中保存的设置。  您想先保存您的�
 msgid "Default Settings Selection"
 msgstr "默认设置选择"
 
-#: alternate_emulators.py:1619 pfemame.py:1144
+#: alternate_emulators.py:1619 pfemame.py:1333
 msgid "ROM Info"
 msgstr "ROM信息"
 
@@ -605,7 +605,7 @@ msgstr "请稍等..."
 msgid "Cancelling..."
 msgstr "正在取消..."
 
-#: busy_window.py:89 image_picker_dialog.py:173 pfemame.py:1035
+#: busy_window.py:89 image_picker_dialog.py:173 pfemame.py:1220
 #: rom_picker_dialog.py:92 rom_source_dialog.py:63 rom_source_dialog.py:153
 msgid "Cancel"
 msgstr "取消"
@@ -620,7 +620,7 @@ msgstr "检查在完成前被停止，因此并非所有 ROM 都已检查。"
 msgid "No ROM sets match this filter."
 msgstr "没有符合此筛选条件的 ROM 集。"
 
-#: checkall.py:319 checkall.py:546 checkall.py:604 pfemame_ribbon_bar.py:623
+#: checkall.py:319 checkall.py:546 checkall.py:604 pfemame_ribbon_bar.py:625
 msgid "Check All ROMs"
 msgstr "检查所有 ROM"
 
@@ -761,7 +761,11 @@ msgstr "打开 mylist.db 文件时出错：{}"
 msgid "Error running MAME: {}"
 msgstr "运行 MAME 时出错：{}"
 
-#: filepaths.py:432
+#: custom_drop_down.py:41
+msgid "Select an option..."
+msgstr "请选择一个选项..."
+
+#: filepaths.py:433
 msgid ""
 "Instructions\n"
 "-------------------------------\n"
@@ -793,37 +797,37 @@ msgstr ""
 "\n"
 "您还可以选择窗口底部的“自动查找”选项。  它会要求您选择 ROM 等所在的根 MAME 文件夹，之后它将尝试确定所有文件夹位置并自动设置它们。"
 
-#: filepaths.py:132
+#: filepaths.py:133
 msgid "double click to set"
 msgstr "双击设置"
 
-#: filepaths.py:210
+#: filepaths.py:211
 msgid "Edit File Paths"
 msgstr "编辑文件路径"
 
-#: filepaths.py:494
+#: filepaths.py:495
 msgid ""
 "FILEPATHS ERROR: Not getting the right output from MAME.  Check that the "
 "path is defined correctly"
 msgstr "文件路径错误：未从 MAME 获得正确的输出。  检查路径定义是否正确"
 
-#: filepaths.py:646
+#: filepaths.py:648
 msgid "MAME version:  checking..."
 msgstr "MAME 版本：正在检查..."
 
-#: filepaths.py:885
+#: filepaths.py:902
 msgid "Clear path"
 msgstr "畅通无阻的道路"
 
-#: filepaths.py:1034
+#: filepaths.py:1054
 msgid "Drop one file or folder at a time."
 msgstr "一次删除一个文件或文件夹。"
 
-#: filepaths.py:1074
+#: filepaths.py:1090
 msgid "Different mame.ini"
 msgstr "不同的mame.ini"
 
-#: filepaths.py:1104
+#: filepaths.py:1120
 msgid ""
 "Are you sure you want to automatically look for all file & folder paths?  "
 "This will use the mame -createconfig command which will overwrite any "
@@ -831,68 +835,68 @@ msgid ""
 msgstr ""
 "您确定要自动查找所有文件和文件夹路径吗？  这将使用 mame -createconfig 命令，该命令将覆盖任何现有的 mame.ini 设置。"
 
-#: filepaths.py:1107
+#: filepaths.py:1123
 msgid "Auto Find file & folder paths"
 msgstr "自动查找文件和文件夹路径"
 
-#: filepaths.py:1233 filepaths.py:1232
+#: filepaths.py:1249 filepaths.py:1248
 msgid "Auto Find complete"
 msgstr "自动查找完成"
 
-#: filepaths.py:1294
+#: filepaths.py:1310
 msgid "Check the paths, then APPLY to save them or REVERT to undo."
 msgstr "检查路径，然后“应用”(APPLY) 保存它们或“恢复”(REVERT) 撤消。"
 
-#: filepaths.py:1400
+#: filepaths.py:1416
 msgid "Done"
 msgstr "完毕"
 
-#: filepaths.py:1404
+#: filepaths.py:1420
 msgid "Are you sure you want to clear all file & folder paths?"
 msgstr "您确定要清除所有文件和文件夹路径吗？"
 
-#: filepaths.py:1405
+#: filepaths.py:1421
 msgid "Clear all file paths"
 msgstr "清除所有文件路径"
 
-#: filepaths.py:333
+#: filepaths.py:334
 msgid "APPLY"
 msgstr "应用"
 
-#: filepaths.py:333
+#: filepaths.py:334
 msgid "Apply the file path changes"
 msgstr "应用文件路径更改"
 
-#: filepaths.py:334
+#: filepaths.py:335
 msgid "REVERT"
 msgstr "恢复"
 
-#: filepaths.py:334
+#: filepaths.py:335
 msgid ""
 "Discard any unsaved changes and reload the file paths from the INI files."
 msgstr "放弃所有未保存的更改并从 INI 文件重新加载文件路径。"
 
-#: filepaths.py:336
+#: filepaths.py:337
 msgid "CLEAR ALL"
 msgstr "全部清除"
 
-#: filepaths.py:336
+#: filepaths.py:337
 msgid "Clear all file & folder path input fields."
 msgstr "清除所有文件和文件夹路径输入字段。"
 
-#: filepaths.py:337
+#: filepaths.py:338
 msgid "AUTO FIND"
 msgstr "自动查找"
 
-#: filepaths.py:337
+#: filepaths.py:338
 msgid "Search for all file & folder paths automatically."
 msgstr "自动搜索所有文件和文件夹路径。"
 
-#: filepaths.py:338
+#: filepaths.py:339
 msgid "MAKE INI"
 msgstr "制作INI"
 
-#: filepaths.py:338
+#: filepaths.py:339
 msgid ""
 "Create the mame.ini file using the MAME executable - in the folder of the "
 "MAME INI File row if it is set, otherwise in the MAME folder on Windows and "
@@ -901,7 +905,7 @@ msgstr ""
 "使用 MAME 可执行文件创建 mame.ini 文件 - 在 MAME INI 文件行的文件夹中（如果已设置），否则在 Windows 和 macOS"
 " 上的 MAME 文件夹中，或在 Linux 上的 ~/.mame 中。"
 
-#: filepaths.py:525
+#: filepaths.py:526
 msgid ""
 "The path to the mame.ini file is empty, so nothing has been saved.  Set the "
 "MAME INI File row (or use AUTO FIND or MAKE INI) and then apply again."
@@ -909,251 +913,255 @@ msgstr ""
 "mame.ini 文件的路径为空，因此未保存任何内容。  设置 MAME INI 文件行（或使用 AUTO FIND 或 MAKE "
 "INI），然后再次应用。"
 
-#: filepaths.py:527 filepaths.py:549
+#: filepaths.py:528 filepaths.py:550
 msgid "ERROR writing to mame.ini file"
 msgstr "写入 mame.ini 文件时出错"
 
-#: filepaths.py:548
+#: filepaths.py:549
 msgid ""
 "Unable to write to the mame.ini file. The file is most likely read-only."
 msgstr "无法写入 mame.ini 文件。该文件很可能是只读的。"
 
-#: filepaths.py:554
+#: filepaths.py:555
 msgid "Unable to write to the ui.ini file. The file is most likely read-only."
 msgstr "无法写入 ui.ini 文件。该文件很可能是只读的。"
 
-#: filepaths.py:555 filepaths.py:540
+#: filepaths.py:556 filepaths.py:541
 msgid "ERROR writing to ui.ini file"
 msgstr "写入 ui.ini 文件时出错"
 
-#: filepaths.py:560
+#: filepaths.py:561 preferences.py:363
 msgid ""
 "Unable to write to the pfemame.ini file. The file is most likely read-only."
 msgstr "无法写入 pfemame.ini 文件。该文件很可能是只读的。"
 
-#: filepaths.py:561
+#: filepaths.py:562 preferences.py:388 preferences.py:389 preferences.py:364
 msgid "ERROR writing to pfemame.ini file"
 msgstr "写入 pfemame.ini 文件时出错"
 
-#: filepaths.py:592
+#: filepaths.py:594
 msgid "File paths saved.  Restart pfeMAME now so all the changes take effect?"
 msgstr "已保存文件路径。  现在重新启动 pfeMAME 以使所有更改生效？"
 
-#: filepaths.py:593 pfemame.py:1744
+#: filepaths.py:595 pfemame.py:1928
 msgid "Restart Required"
 msgstr "需要重新启动"
 
-#: filepaths.py:607
+#: filepaths.py:609
 msgid "Are you sure you want to discard all unsaved file path changes?"
 msgstr "您确定要放弃所有未保存的文件路径更改吗？"
 
-#: filepaths.py:608
+#: filepaths.py:610
 msgid "Revert file paths"
 msgstr "恢复文件路径"
 
-#: filepaths.py:614
+#: filepaths.py:616
 msgid "File paths reloaded"
 msgstr "文件路径已重新加载"
 
-#: filepaths.py:673
+#: filepaths.py:675
 msgid "Required - pfeMAME needs this to be set."
 msgstr "必需 - pfeMAME 需要设置此项。"
 
-#: filepaths.py:783
+#: filepaths.py:799
 msgid "MAME INI File:"
 msgstr "MAME.INI 文件："
 
-#: filepaths.py:784
+#: filepaths.py:800
 msgid "MAME Executable:"
 msgstr "MAME 可执行文件："
 
-#: filepaths.py:785
+#: filepaths.py:801
 msgid "History file:"
 msgstr "历史档案："
 
-#: filepaths.py:786
+#: filepaths.py:802
 msgid "MAME info file:"
 msgstr "MAME信息文件："
 
-#: filepaths.py:787
+#: filepaths.py:803
 msgid "catver.ini file:"
 msgstr "catver.ini 文件："
 
-#: filepaths.py:788
+#: filepaths.py:804
 msgid "Roms folder:"
 msgstr "ROM文件夹："
 
-#: filepaths.py:789
+#: filepaths.py:805
+msgid "Loose software folder:"
+msgstr "零散软件文件夹："
+
+#: filepaths.py:806
 msgid "Video folder:"
 msgstr "视频文件夹："
 
-#: filepaths.py:790
+#: filepaths.py:807
 msgid "Samples folder:"
 msgstr "样本文件夹："
 
-#: filepaths.py:791
+#: filepaths.py:808
 msgid "Softwarelist HASH folder:"
 msgstr "软件列表HASH文件夹："
 
-#: filepaths.py:792
+#: filepaths.py:809
 msgid "Plugins folder:"
 msgstr "插件文件夹："
 
-#: filepaths.py:793
+#: filepaths.py:810
 msgid "Artwork folder:"
 msgstr "作品文件夹："
 
-#: filepaths.py:794
+#: filepaths.py:811
 msgid "Icon folder:"
 msgstr "图标文件夹："
 
-#: filepaths.py:795
+#: filepaths.py:812
 msgid "Snap folder:"
 msgstr "快照文件夹："
 
-#: filepaths.py:796
+#: filepaths.py:813
 msgid "PCBs folder:"
 msgstr "PCB 文件夹："
 
-#: filepaths.py:797
+#: filepaths.py:814
 msgid "Cabinets folder:"
 msgstr "橱柜文件夹："
 
-#: filepaths.py:798
+#: filepaths.py:815
 msgid "Control Panels folder:"
 msgstr "控制面板文件夹："
 
-#: filepaths.py:799
+#: filepaths.py:816
 msgid "Flyers folder:"
 msgstr "传单文件夹："
 
-#: filepaths.py:800
+#: filepaths.py:817
 msgid "Titles folder:"
 msgstr "标题文件夹："
 
-#: filepaths.py:801
+#: filepaths.py:818
 msgid "Ends folder:"
 msgstr "结束文件夹："
 
-#: filepaths.py:802
+#: filepaths.py:819
 msgid "Marquees folder:"
 msgstr "字幕文件夹："
 
-#: filepaths.py:803
+#: filepaths.py:820
 msgid "Bosses folder:"
 msgstr "老板文件夹："
 
-#: filepaths.py:804
+#: filepaths.py:821
 msgid "Controller folder:"
 msgstr "控制器文件夹："
 
-#: filepaths.py:805
+#: filepaths.py:822
 msgid "INI folder:"
 msgstr "INI 文件夹："
 
-#: filepaths.py:806
+#: filepaths.py:823
 msgid "Config folder:"
 msgstr "配置文件夹："
 
-#: filepaths.py:807
+#: filepaths.py:824
 msgid "Mapping folder:"
 msgstr "映射文件夹："
 
-#: filepaths.py:808
+#: filepaths.py:825
 msgid "NVRAM folder:"
 msgstr "NVRAM 文件夹："
 
-#: filepaths.py:809
+#: filepaths.py:826
 msgid "Difference folder:"
 msgstr "差异文件夹："
 
-#: filepaths.py:810
+#: filepaths.py:827
 msgid "Cheat File folder:"
 msgstr "作弊文件夹："
 
-#: filepaths.py:811
+#: filepaths.py:828
 msgid "Inputs folder:"
 msgstr "输入文件夹："
 
-#: filepaths.py:812
+#: filepaths.py:829
 msgid "States folder:"
 msgstr "状态文件夹："
 
-#: filepaths.py:882
+#: filepaths.py:899
 msgid "Add extra path for this entry"
 msgstr "为此条目添加额外路径"
 
-#: filepaths.py:884
+#: filepaths.py:901
 msgid "Delete this path"
 msgstr "删除该路径"
 
-#: filepaths.py:895
+#: filepaths.py:912
 msgid "Open folder"
 msgstr "打开文件夹"
 
-#: filepaths.py:913
+#: filepaths.py:930
 msgid "Are you sure you want to DELETE this row?"
 msgstr "您确定要删除该行吗？"
 
-#: filepaths.py:914
+#: filepaths.py:931
 msgid "Delete selected row"
 msgstr "删除所选行"
 
-#: filepaths.py:920
+#: filepaths.py:937
 msgid "Are you sure you want to clear this row (set to empty)?"
 msgstr "您确定要清除此行（设置为空）吗？"
 
-#: filepaths.py:921
+#: filepaths.py:938
 msgid "Clear selected row"
 msgstr "清除所选行"
 
-#: filepaths.py:1117
+#: filepaths.py:1133
 msgid ""
 "Select the MAME folder where your various files & folders are located, e.g. "
 "ROMs, SNAPs, etc"
 msgstr "选择各种文件和文件夹所在的 MAME 文件夹，例如ROM、SNAP 等"
 
-#: filepaths.py:1130
+#: filepaths.py:1146
 msgid "Auto Find: searching for MAME paths..."
 msgstr "自动查找：搜索 MAME 路径..."
 
-#: filepaths.py:1291
+#: filepaths.py:1307
 msgid "Changed:"
 msgstr "改变："
 
-#: filepaths.py:1293
+#: filepaths.py:1309
 msgid "Not found (left as they were):"
 msgstr "未找到（保持原样）："
 
-#: filepaths.py:1357
+#: filepaths.py:1373
 msgid "The path to the MAME executable is invalid."
 msgstr "MAME 可执行文件的路径无效。"
 
-#: filepaths.py:1400
+#: filepaths.py:1416
 msgid "Completed creating mame.ini"
 msgstr "完成创建mame.ini"
 
-#: filepaths.py:1418
+#: filepaths.py:1434
 msgid "All files"
 msgstr "所有文件"
 
-#: filepaths.py:1425
+#: filepaths.py:1441
 msgid "Choose a file"
 msgstr "选择一个文件"
 
-#: filepaths.py:1433
+#: filepaths.py:1449
 msgid "Choose a directory"
 msgstr "选择一个目录"
 
-#: filepaths.py:139 rominfo.py:167 tileview.py:804 xmlinfo.py:220
+#: filepaths.py:140 rominfo.py:167 tileview.py:826 xmlinfo.py:220
 msgid "Name"
 msgstr "名称"
 
-#: filepaths.py:139
+#: filepaths.py:140
 msgid "Path"
 msgstr "路径"
 
-#: filepaths.py:486
+#: filepaths.py:487
 msgid ""
 "Not getting the right output from MAME or cannot find the MAME executable.  "
 "Check that the path is defined correctly.  If the OS is Linux, try running "
@@ -1162,7 +1170,7 @@ msgstr ""
 "无法从 MAME 获得正确的输出或找不到 MAME 可执行文件。  检查路径定义是否正确。  如果操作系统是 "
 "Linux，请尝试从命令行运行“mame”。"
 
-#: filepaths.py:536
+#: filepaths.py:537
 msgid ""
 "None of the INI folders exist, so there is nowhere to save the PCBs, "
 "Cabinets, Control Panels, Flyers, Titles, Ends, Marquees and Bosses folders "
@@ -1173,27 +1181,35 @@ msgstr ""
 "Panel、Flyers、Titles、Ends、Marquees 和 Bosses 文件夹（MAME 将它们保存在 ui.ini 中）。  "
 "什么都没有保存。  设置INI文件夹行，然后再次应用。"
 
-#: filepaths.py:581
+#: filepaths.py:583
 msgid "File paths saved"
 msgstr "保存的文件路径"
 
-#: filepaths.py:661
+#: filepaths.py:663
 msgid "MAME version:  no MAME executable set"
 msgstr "MAME 版本：无 MAME 可执行文件集"
 
-#: filepaths.py:679
+#: filepaths.py:684
 msgid "Folder not found:  {}"
 msgstr "找不到文件夹：{}"
 
-#: filepaths.py:890
+#: filepaths.py:692
+msgid "{} needs a file, not a folder."
+msgstr "{} 需要一个文件，而不是文件夹。"
+
+#: filepaths.py:694
+msgid "{} needs a folder, not a file."
+msgstr "{} 需要一个文件夹，而不是一个文件。"
+
+#: filepaths.py:907
 msgid "Move up (searched earlier)"
 msgstr "向上移动（之前搜索过）"
 
-#: filepaths.py:892
+#: filepaths.py:909
 msgid "Move down (searched later)"
 msgstr "下移（稍后搜索）"
 
-#: filepaths.py:1072
+#: filepaths.py:1088
 msgid ""
 "Load the folder paths from this mame.ini?\n"
 "\n"
@@ -1207,19 +1223,19 @@ msgstr ""
 "\n"
 "（否保留现在显示的文件夹路径，当您申请时它们将被保存到其中。）"
 
-#: filepaths.py:1143
+#: filepaths.py:1159
 msgid "Looking in {}"
 msgstr "在 {} 中查找"
 
-#: filepaths.py:1179
+#: filepaths.py:1195
 msgid "Auto Find cancelled - nothing has been changed"
 msgstr "自动查找已取消 - 没有任何改变"
 
-#: filepaths.py:1201
+#: filepaths.py:1217
 msgid "Unable to find the MAME executable so setting to default"
 msgstr "无法找到 MAME 可执行文件，因此设置为默认值"
 
-#: filepaths.py:1203
+#: filepaths.py:1219
 msgid ""
 "Unable to auto-find the MAME executable.  Either I am looking in the wrong "
 "place, or you dont have MAME installed yet.  Setting it to the default "
@@ -1228,71 +1244,63 @@ msgstr ""
 "无法自动查找 MAME 可执行文件。  要么我找错地方了，要么你还没有安装 MAME。  将其设置为可能有效的默认“mame”。  "
 "如果没有，则需要手动查找"
 
-#: filepaths.py:1288
+#: filepaths.py:1304
 msgid "Found {found} of {total} paths ({changed} changed)."
 msgstr "找到 {total} 路径的 {found}（{changed} 已更改）。"
 
-#: filepaths.py:1386
+#: filepaths.py:1402
 msgid "MAME reported an error (exit code {})."
 msgstr "MAME 报告错误（退出代码 {}）。"
 
-#: filepaths.py:1392
+#: filepaths.py:1408
 msgid "Check the MAME executable path and that the folder is not read-only."
 msgstr "检查 MAME 可执行路径并确保该文件夹不是只读的。"
 
-#: filepaths.py:411
+#: filepaths.py:412
 msgid "Something went wrong:"
 msgstr "出了点问题："
 
-#: filepaths.py:602
+#: filepaths.py:604
 msgid "File paths saved - restart pfeMAME for all the changes to take effect"
 msgstr "已保存文件路径 - 重新启动 pfeMAME 以使所有更改生效"
 
-#: filepaths.py:659
+#: filepaths.py:661
 msgid "MAME version:  {}"
 msgstr "MAME版本：{}"
 
-#: filepaths.py:678
+#: filepaths.py:683
 msgid "File not found:  {}"
 msgstr "未找到文件：{}"
 
-#: filepaths.py:1036
-msgid "{} needs a file, not a folder."
-msgstr "{} 需要一个文件，而不是文件夹。"
-
-#: filepaths.py:1161 filepaths.py:1276
+#: filepaths.py:1177 filepaths.py:1292
 msgid "Checking {}"
 msgstr "检查{}"
 
-#: filepaths.py:1373
+#: filepaths.py:1389
 msgid "Unable to create the folder for mame.ini:"
 msgstr "无法为 mame.ini 创建文件夹："
 
-#: filepaths.py:1388
+#: filepaths.py:1404
 msgid "MAME ran, but no mame.ini was written to {}."
 msgstr "MAME 运行，但没有将 mame.ini 写入 {}。"
 
-#: filepaths.py:663
+#: filepaths.py:665
 msgid "MAME version:  not working ({})"
 msgstr "MAME 版本：不工作（{}）"
 
-#: filepaths.py:1038
-msgid "{} needs a folder, not a file."
-msgstr "{} 需要一个文件夹，而不是一个文件。"
-
-#: filepaths.py:1063
+#: filepaths.py:1079
 msgid "Unable to open {}"
 msgstr "无法打开{}"
 
-#: filepaths.py:1338 rominfo.py:197
+#: filepaths.py:1354 rominfo.py:197
 msgid "MAME did not finish within {} seconds."
 msgstr "MAME 未在 {} 秒内完成。"
 
-#: filepaths.py:1341
+#: filepaths.py:1357
 msgid "MAME could not be run:  {}"
 msgstr "MAME 无法运行：{}"
 
-#: filepaths.py:1391
+#: filepaths.py:1407
 msgid "Unable to create the mame.ini file."
 msgstr "无法创建 mame.ini 文件。"
 
@@ -1529,11 +1537,11 @@ msgstr "元数据错误：{}"
 msgid "Categories file loaded successfully"
 msgstr "类别文件加载成功"
 
-#: functions.py:824
+#: functions.py:776
 msgid "Reading history.xml file."
 msgstr "读取history.xml 文件。"
 
-#: functions.py:857
+#: functions.py:815
 msgid "No History file defined"
 msgstr "未定义历史文件"
 
@@ -1543,89 +1551,89 @@ msgid ""
 "checking the box for the category."
 msgstr "无法找到categories.dat 文件。  通过选中类别复选框来选择某些 ROM 类别。"
 
-#: functions.py:827
+#: functions.py:779
 msgid "Reading mameinfo.dat file."
 msgstr "读取mameinfo.dat 文件。"
 
-#: functions.py:1249
+#: functions.py:1210
 msgid "Total ROMs: "
 msgstr "ROM 总数："
 
-#: functions.py:1254
+#: functions.py:1215
 msgid "Exists: "
 msgstr "存在："
 
-#: functions.py:1259
+#: functions.py:1220
 msgid "In Current View: "
 msgstr "在当前视图中："
 
-#: functions.py:877
+#: functions.py:835
 msgid ""
 "No information in the History file for System: {rom} with system program "
 "{program}"
 msgstr "系统的历史记录文件中没有信息：{rom} 和系统程序 {program}"
 
-#: functions.py:887
+#: functions.py:848
 msgid "No information in the History file for {}"
 msgstr "{} 的历史记录文件中没有信息"
 
-#: functions.py:1333
+#: functions.py:1294
 msgid "Skipped {} as it does not exist\n"
 msgstr ""
 "跳过了 {}，因为它不存在\n"
 "”"
 
-#: functions.py:834
+#: functions.py:786
 msgid "Unable to read the {file_type} file at \"{path}\": {error}"
 msgstr "无法读取“{path}”处的 {file_type} 文件：{error}"
 
-#: functions.py:863
+#: functions.py:821
 msgid ""
 "No information in the {file_type} file for System: {rom} with system program"
 " {program}"
 msgstr "系统的 {file_type} 文件中没有信息：带有系统程序 {program} 的 {rom}"
 
-#: functions.py:870
+#: functions.py:828
 msgid "No history text found between $mame and $end tags for ROM: {}"
 msgstr "在 ROM 的 $mame 和 $end 标记之间找不到历史文本：{}"
 
-#: functions.py:1021
+#: functions.py:982
 msgid "No joystick available for navigation"
 msgstr "没有可用于导航的操纵杆"
 
-#: functions.py:993
+#: functions.py:954
 msgid "Using {} for navigation"
 msgstr "使用 {} 进行导航"
 
-#: global_defaults.py:50
+#: global_defaults.py:88
 msgid "English"
 msgstr "英语"
 
-#: global_defaults.py:51
+#: global_defaults.py:89
 msgid "German"
 msgstr "德语"
 
-#: global_defaults.py:52
+#: global_defaults.py:90
 msgid "Spanish"
 msgstr "西班牙语"
 
-#: global_defaults.py:53
+#: global_defaults.py:91
 msgid "French"
 msgstr "法语"
 
-#: global_defaults.py:54
+#: global_defaults.py:92
 msgid "Japanese"
 msgstr "日语"
 
-#: global_defaults.py:55
+#: global_defaults.py:93
 msgid "Chinese"
 msgstr "中文"
 
-#: global_defaults.py:56
+#: global_defaults.py:94
 msgid "Russian"
 msgstr "俄语"
 
-#: image_picker_dialog.py:75 software_browser.py:87
+#: image_picker_dialog.py:75 software_browser.py:110
 msgid "Loading..."
 msgstr "加载中..."
 
@@ -1650,6 +1658,581 @@ msgstr "选择语言"
 #: languagepicker.py:193
 msgid "pfeMAME will use the new language after it has been restarted."
 msgstr "pfeMAME 重新启动后将使用新语言。"
+
+#: mame_options.py:60
+msgid "Rotation"
+msgstr "旋转"
+
+#: mame_options.py:60
+msgid "Analog controls"
+msgstr "模拟控制"
+
+#: mame_options.py:60
+msgid "Debugging"
+msgstr "调试"
+
+#: mame_options.py:52
+msgid "Video"
+msgstr "视频"
+
+#: mame_options.py:53
+msgid "Sound"
+msgstr "声音"
+
+#: mame_options.py:54
+msgid "Input"
+msgstr "输入"
+
+#: mame_options.py:55
+msgid "Performance"
+msgstr "性能"
+
+#: mame_options.py:56
+msgid "Saving"
+msgstr "存档"
+
+#: mame_options.py:57
+msgid "Computers"
+msgstr "电脑"
+
+#: mame_options.py:58
+msgid "Miscellaneous"
+msgstr "其他"
+
+#: mame_options.py:65
+msgid "Run in a window"
+msgstr "在窗口中运行"
+
+#: mame_options.py:66
+msgid "Run in a window instead of full screen"
+msgstr "在窗口中而非全屏运行"
+
+#: mame_options.py:67
+msgid "Start with a large window"
+msgstr "以大窗口启动"
+
+#: mame_options.py:68
+msgid "Otherwise the window is as small as the game"
+msgstr "否则窗口与游戏原始大小相同"
+
+#: mame_options.py:69
+msgid "Video system"
+msgstr "视频系统"
+
+#: mame_options.py:70
+msgid "How MAME draws the picture"
+msgstr "MAME 绘制画面的方式"
+
+#: mame_options.py:71
+msgid "Keep the shape of the picture"
+msgstr "保持画面比例"
+
+#: mame_options.py:72
+msgid "Do not stretch it to fill the screen"
+msgstr "不拉伸至全屏"
+
+#: mame_options.py:73
+msgid "Enlarge to any size"
+msgstr "放大到任意大小"
+
+#: mame_options.py:74
+msgid "Off = only whole multiples of the original, which looks more even"
+msgstr "关 = 仅按原始画面的整数倍放大，更均匀"
+
+#: mame_options.py:75
+msgid "Smooth picture"
+msgstr "平滑画面"
+
+#: mame_options.py:76
+msgid "Off = hard edges between pixels"
+msgstr "关 = 像素边缘清晰"
+
+#: mame_options.py:77
+msgid "Sharper enlarging"
+msgstr "更清晰的放大"
+
+#: mame_options.py:78
+msgid "Enlarge this many times before smoothing"
+msgstr "平滑前先放大的倍数"
+
+#: mame_options.py:79
+msgid "Screen overlay"
+msgstr "屏幕叠加"
+
+#: mame_options.py:80
+msgid "Scan lines or a mask from the artwork folder"
+msgstr "artwork 文件夹中的扫描线或遮罩"
+
+#: mame_options.py:81
+msgid "Crop displayed artwork"
+msgstr "裁剪展示的艺术品"
+
+#: mame_options.py:82
+msgid "Crop artwork to the game screen area only"
+msgstr "将装饰图裁剪到游戏画面区域"
+
+#: mame_options.py:83
+msgid "Brightness"
+msgstr "亮度"
+
+#: mame_options.py:85
+msgid "Contrast"
+msgstr "对比度"
+
+#: mame_options.py:87
+msgid "Gamma"
+msgstr "伽马"
+
+#: mame_options.py:89
+msgid "Vertical sync"
+msgstr "垂直同步"
+
+#: mame_options.py:90
+msgid "Prevents torn pictures"
+msgstr "防止画面撕裂"
+
+#: mame_options.py:91
+msgid "Follow the screen's refresh rate"
+msgstr "跟随屏幕刷新率"
+
+#: mame_options.py:92
+msgid "Smoother scrolling, but the game can run a little too fast or too slow"
+msgstr "滚动更平滑，但游戏可能略快或略慢"
+
+#: mame_options.py:93
+msgid "Low latency"
+msgstr "低延迟"
+
+#: mame_options.py:94
+msgid ""
+"Answers faster to the controls. Best with a screen that has a variable "
+"refresh rate"
+msgstr "操控响应更快。最适合可变刷新率屏幕"
+
+#: mame_options.py:95
+msgid "Change the screen resolution"
+msgstr "更改屏幕分辨率"
+
+#: mame_options.py:96
+msgid "In full screen, use the resolution closest to the game's"
+msgstr "全屏时使用最接近游戏的分辨率"
+
+#: mame_options.py:97
+msgid "Windows"
+msgstr "窗口数"
+
+#: mame_options.py:98
+msgid "For machines with several screens"
+msgstr "用于多屏幕机器"
+
+#: mame_options.py:99
+msgid "BGFX backend"
+msgstr "BGFX 后端"
+
+#: mame_options.py:100
+msgid "Rendering backend used by the bgfx video system"
+msgstr "bgfx 视频系统使用的渲染后端"
+
+#: mame_options.py:101
+msgid "BGFX screen chains"
+msgstr "BGFX 屏幕链"
+
+#: mame_options.py:102
+msgid "Shader chain applied to each display"
+msgstr "应用于每个显示器的着色器链"
+
+#: mame_options.py:103
+msgid "BGFX shadow mask"
+msgstr "BGFX 荫罩"
+
+#: mame_options.py:104
+msgid "Shadow mask effect picture"
+msgstr "荫罩效果图片"
+
+#: mame_options.py:105
+msgid "Line width of vector games"
+msgstr "矢量游戏线条宽度"
+
+#: mame_options.py:106
+msgid "For games such as Asteroids"
+msgstr "用于 Asteroids 等游戏"
+
+#: mame_options.py:107
+msgid "Flicker of vector games"
+msgstr "矢量游戏闪烁"
+
+#: mame_options.py:109
+msgid "Turn vertical games right"
+msgstr "竖屏游戏向右旋转"
+
+#: mame_options.py:110 mame_options.py:112
+msgid "For a screen that stands on its side"
+msgstr "用于竖放的屏幕"
+
+#: mame_options.py:111
+msgid "Turn vertical games left"
+msgstr "竖屏游戏向左旋转"
+
+#: mame_options.py:113
+msgid "Turn right"
+msgstr "向右旋转"
+
+#: mame_options.py:115
+msgid "Turn left"
+msgstr "向左旋转"
+
+#: mame_options.py:117
+msgid "Mirror left to right"
+msgstr "左右镜像"
+
+#: mame_options.py:119
+msgid "Mirror top to bottom"
+msgstr "上下镜像"
+
+#: mame_options.py:120
+msgid "For cocktail tables"
+msgstr "用于桌式机台"
+
+#: mame_options.py:121
+msgid "Use sample files"
+msgstr "使用音效样本"
+
+#: mame_options.py:122
+msgid "Use sound samples if they are available"
+msgstr "如有声音样本则使用"
+
+#: mame_options.py:123
+msgid "Sample rate"
+msgstr "采样率"
+
+#: mame_options.py:124
+msgid "Lower rates need less processing power"
+msgstr "较低的采样率需要更少的处理能力"
+
+#: mame_options.py:125
+msgid "Volume (dB)"
+msgstr "音量 (dB)"
+
+#: mame_options.py:126
+msgid "Startup volume in decibels"
+msgstr "启动音量（分贝）"
+
+#: mame_options.py:127
+msgid "Sound system"
+msgstr "声音系统"
+
+#: mame_options.py:128
+msgid "Which sound output to use"
+msgstr "使用哪种声音输出"
+
+#: mame_options.py:129
+msgid "Audio latency"
+msgstr "音频延迟"
+
+#: mame_options.py:130
+msgid "Raise this if the sound crackles"
+msgstr "如果声音爆裂，请调高"
+
+#: mame_options.py:131
+msgid "Use joystick"
+msgstr "使用摇杆"
+
+#: mame_options.py:132
+msgid "Enable joysticks and gamepads"
+msgstr "启用摇杆和手柄"
+
+#: mame_options.py:133
+msgid "Joystick dead zone"
+msgstr "摇杆死区"
+
+#: mame_options.py:134
+msgid "How far a stick has to move before it counts"
+msgstr "摇杆需移动多远才生效"
+
+#: mame_options.py:135
+msgid "Joystick end zone"
+msgstr "摇杆末端区"
+
+#: mame_options.py:136
+msgid "Where a stick counts as fully pushed"
+msgstr "摇杆在何处视为推到底"
+
+#: mame_options.py:138
+msgid "Allow opposite directions together"
+msgstr "允许同时按相反方向"
+
+#: mame_options.py:138
+msgid "Left with right, or up with down"
+msgstr "左与右，或上与下"
+
+#: mame_options.py:139
+msgid "Use mouse"
+msgstr "使用鼠标"
+
+#: mame_options.py:140
+msgid "Enable the mouse for games that can use it"
+msgstr "为支持鼠标的游戏启用鼠标"
+
+#: mame_options.py:141
+msgid "Tell several mice apart"
+msgstr "区分多个鼠标"
+
+#: mame_options.py:142
+msgid "For two trackballs or spinners"
+msgstr "用于两个轨迹球或旋钮"
+
+#: mame_options.py:143
+msgid "Tell several keyboards apart"
+msgstr "区分多个键盘"
+
+#: mame_options.py:144
+msgid "For arcade controls that work as keyboards"
+msgstr "用于以键盘方式工作的街机控制器"
+
+#: mame_options.py:145
+msgid "Use lightgun"
+msgstr "使用光枪"
+
+#: mame_options.py:146
+msgid "Enable a lightgun. Do not combine with the mouse"
+msgstr "启用光枪。请勿与鼠标同时使用"
+
+#: mame_options.py:147
+msgid "Controller file"
+msgstr "控制器文件"
+
+#: mame_options.py:148
+msgid "Ready-made controls from the controller files folder"
+msgstr "控制器文件夹中的现成控制设置"
+
+#: mame_options.py:149
+msgid "Easier button combinations"
+msgstr "更易按出组合键"
+
+#: mame_options.py:150
+msgid ""
+"For keyboards that miss buttons pressed together. Controls answer a little "
+"slower"
+msgstr "用于会漏掉同时按键的键盘。操控响应会稍慢"
+
+#: mame_options.py:151
+msgid "Length of a coin pulse"
+msgstr "投币脉冲长度"
+
+#: mame_options.py:152
+msgid "Raise this if coins are not counted. 0 = as the game wants, -1 = off"
+msgstr "投币不计数时请调高。0 = 依游戏设定，-1 = 关闭"
+
+#: mame_options.py:153
+msgid "Controls work in the background"
+msgstr "后台时控制仍有效"
+
+#: mame_options.py:154
+msgid "Also when another window is in front"
+msgstr "即使其他窗口在前"
+
+#: mame_options.py:155
+msgid "UI mode key"
+msgstr "界面模式键"
+
+#: mame_options.py:156
+msgid "Key that toggles MAME's own keys in computer systems"
+msgstr "在计算机系统中切换 MAME 自身按键的键"
+
+#: mame_options.py:157
+msgid "Paddle"
+msgstr "旋钮（Paddle）"
+
+#: mame_options.py:158 mame_options.py:160 mame_options.py:162
+#: mame_options.py:164 mame_options.py:166 mame_options.py:168
+#: mame_options.py:170 mame_options.py:172
+msgid "Switched on by itself for games with this control"
+msgstr "使用此控制的游戏会自动启用"
+
+#: mame_options.py:159
+msgid "Analog stick"
+msgstr "模拟摇杆"
+
+#: mame_options.py:161
+msgid "Pedal"
+msgstr "踏板"
+
+#: mame_options.py:163
+msgid "Dial or spinner"
+msgstr "转盘或旋钮"
+
+#: mame_options.py:165
+msgid "Trackball"
+msgstr "轨迹球"
+
+#: mame_options.py:167
+msgid "Light gun"
+msgstr "光枪"
+
+#: mame_options.py:170
+msgid "Positional control"
+msgstr "定位控制"
+
+#: mame_options.py:171
+msgid "Mouse"
+msgstr "鼠标"
+
+#: mame_options.py:173
+msgid "Normal speed"
+msgstr "正常速度"
+
+#: mame_options.py:174
+msgid "Off = as fast as this computer can"
+msgstr "关 = 以本机最快速度运行"
+
+#: mame_options.py:175
+msgid "Speed"
+msgstr "速度"
+
+#: mame_options.py:176
+msgid "0.5 = half as fast, 2 = twice as fast"
+msgstr "0.5 = 半速，2 = 双倍速"
+
+#: mame_options.py:177
+msgid "Automatic frame skip"
+msgstr "自动跳帧"
+
+#: mame_options.py:178
+msgid "Skip frames to keep full speed on slow machines"
+msgstr "在较慢的电脑上跳帧以保持全速"
+
+#: mame_options.py:179
+msgid "Frame skip"
+msgstr "跳帧"
+
+#: mame_options.py:180
+msgid "Pictures left out of every 12"
+msgstr "每 12 帧中跳过的帧数"
+
+#: mame_options.py:181
+msgid "Go on where I stopped"
+msgstr "从上次停止处继续"
+
+#: mame_options.py:182
+msgid "Save on exit and load at the next start, for games that can"
+msgstr "退出时保存，下次启动时载入（仅限支持的游戏）"
+
+#: mame_options.py:183
+msgid "Keep high scores and settings"
+msgstr "保留高分和设置"
+
+#: mame_options.py:184
+msgid "The machine's own memory (NVRAM)"
+msgstr "机器自身的存储（NVRAM）"
+
+#: mame_options.py:185
+msgid "Rewind"
+msgstr "倒带"
+
+#: mame_options.py:186
+msgid "Pause and go back picture by picture with Left Shift and ~"
+msgstr "暂停后用左 Shift 和 ~ 逐帧后退"
+
+#: mame_options.py:187
+msgid "Memory for rewinding (MB)"
+msgstr "倒带内存（MB）"
+
+#: mame_options.py:189
+msgid "Natural keyboard"
+msgstr "自然键盘"
+
+#: mame_options.py:190
+msgid "Keys type what is printed on this computer's keyboard"
+msgstr "按键输入本机键盘上所印的字符"
+
+#: mame_options.py:191
+msgid "MAME's own keys at the start"
+msgstr "启动时即启用 MAME 按键"
+
+#: mame_options.py:192
+msgid "Such as Tab and Esc, on computers with a keyboard"
+msgstr "如 Tab 和 Esc，用于带键盘的电脑"
+
+#: mame_options.py:193
+msgid "Type at the start"
+msgstr "启动时输入"
+
+#: mame_options.py:194
+msgid "For example  LOAD \"\"\\n  where \\n is the Enter key"
+msgstr "例如  LOAD \"\"\\n  其中 \\n 为回车键"
+
+#: mame_options.py:195
+msgid "Seconds before typing"
+msgstr "输入前等待秒数"
+
+#: mame_options.py:197
+msgid "Enable cheats"
+msgstr "启用作弊码"
+
+#: mame_options.py:198
+msgid "Load cheats from the cheat folder"
+msgstr "从作弊码文件夹加载"
+
+#: mame_options.py:199
+msgid "Allow plugins"
+msgstr "允许插件"
+
+#: mame_options.py:201
+msgid "Plugins"
+msgstr "插件"
+
+#: mame_options.py:202
+msgid ""
+"Extras such as hiscore, which keeps high scores of games that forget them"
+msgstr "附加功能，如 hiscore 可保留游戏自身不保存的高分"
+
+#: mame_options.py:203
+msgid "Skip game information"
+msgstr "跳过游戏信息"
+
+#: mame_options.py:204
+msgid "Skip the information screen when a game starts"
+msgstr "启动游戏时跳过信息画面"
+
+#: mame_options.py:205
+msgid "Ask before closing"
+msgstr "关闭前询问"
+
+#: mame_options.py:207
+msgid "Language of MAME's menus"
+msgstr "MAME 菜单语言"
+
+#: mame_options.py:209
+msgid "Write MAME log file"
+msgstr "写入 MAME 日志文件"
+
+#: mame_options.py:210
+msgid "Write MAME's log messages to error.log"
+msgstr "将 MAME 的日志写入 error.log"
+
+#: mame_options.py:211
+msgid "Show diagnostic messages"
+msgstr "显示诊断信息"
+
+#: mame_options.py:212
+msgid "Show MAME's diagnostics in the messages window"
+msgstr "在消息窗口中显示 MAME 的诊断信息"
+
+#: mame_options.py:213
+msgid "BIOS"
+msgstr "BIOS"
+
+#: mame_options.py:214
+msgid "BIOS set used by this machine"
+msgstr "此机器使用的 BIOS 集"
+
+#: mame_options.py:215 PanelSlots.py:183
+msgid "Memory"
+msgstr "内存"
+
+#: mame_options.py:216 PanelSlots.py:180
+msgid "Size of the RAM of this machine"
+msgstr "此机器的内存大小"
 
 #: online_rom_search.py:297
 msgid "Searching archive.org for {}.zip"
@@ -1678,94 +2261,6 @@ msgstr "正在检查 {source} 的第 {number}/{count} 项 (已找到 {found} 个
 #: online_rom_search.py:457
 msgid "archive.org login failed"
 msgstr "登录 archive.org 失败"
-
-#: PanelDebug.py:30
-msgid "Write MAME log messages to file"
-msgstr "将 MAME 日志消息写入文件"
-
-#: PanelDebug.py:32
-msgid "Display debug messages"
-msgstr "显示调试消息"
-
-#: PanelDebug.py:36
-msgid "Write MAME messages to the log file"
-msgstr "将 MAME 消息写入日志文件"
-
-#: PanelDebug.py:37
-msgid "Displays MAME diagnostics messages.  Can be useful for debugging."
-msgstr "显示 MAME 诊断消息。  对于调试很有用。"
-
-#: PanelInput.py:35
-msgid "Use Mouse"
-msgstr "使用鼠标"
-
-#: PanelInput.py:37
-msgid "Use Joystick"
-msgstr "使用操纵杆"
-
-#: PanelInput.py:39
-msgid "Use Lightgun (Don't use with Use Mouse)"
-msgstr "使用光枪（不要与使用鼠标一起使用）"
-
-#: PanelInput.py:41
-msgid "Offscreen Reload"
-msgstr "离屏重新加载"
-
-#: PanelInput.py:45
-msgid ""
-"Enables the mouse for ROMs that can use it - typically lightgun ROMs that "
-"just use the mouse."
-msgstr "为可以使用鼠标的 ROM 启用鼠标 - 通常是仅使用鼠标的光枪 ROM。"
-
-#: PanelInput.py:47
-msgid "Enables the joystick for ROMs that can use it"
-msgstr "为可以使用操纵杆的 ROM 启用操纵杆"
-
-#: PanelInput.py:48
-msgid ""
-"Enables the lightgun controller if present.  Most lightgun ROMs just use the"
-" mouse.  If you have to enable this, disable the Use Mouse."
-msgstr "启用光枪控制器（如果存在）。  大多数光枪 ROM 仅使用鼠标。  如果必须启用此功能，请禁用使用鼠标”。"
-
-#: PanelInput.py:51
-msgid "Reload when pointer is out of bounds by simulating offscreen"
-msgstr "通过模拟屏幕外，当指针超出范围时重新加载"
-
-#: PanelMisc.py:36
-msgid "Enable Cheats"
-msgstr "启用作弊"
-
-#: PanelMisc.py:38
-msgid "Skip ROM Info on startup"
-msgstr "启动时跳过 ROM 信息"
-
-#: PanelMisc.py:42
-msgid ""
-"This enables ROMs cheats.  The cheat file must exist and MAME must know "
-"where it is."
-msgstr "这使得 ROM 可以作弊。  作弊文件必须存在并且 MAME 必须知道它在哪里。"
-
-#: PanelMisc.py:44
-msgid "Skips the ROM information screen when MAME launches."
-msgstr "MAME 启动时跳过 ROM 信息屏幕。"
-
-#: PanelOSD.py:33
-msgid "OSD UI Key"
-msgstr "OSD 用户界面键"
-
-#: PanelOSD.py:36
-msgid "Select the key used to toggle the OSD UI mode for systems"
-msgstr "选择用于切换系统 OSD UI 模式的键"
-
-#: PanelPerformance.py:29
-msgid "Auto Frame skip"
-msgstr "自动跳帧"
-
-#: PanelPerformance.py:33
-msgid ""
-"Automatically skip frames to improve ROM speed.  Can be useful for slow "
-"ROMs."
-msgstr "自动跳帧以提高 ROM 速度。  对于慢速 ROM 很有用。"
 
 #: PanelPfeMame.py:58
 msgid "Startup"
@@ -1799,105 +2294,105 @@ msgstr "用户界面元素"
 msgid "Special UI"
 msgstr "特殊用户界面"
 
-#: PanelPfeMame.py:254
+#: PanelPfeMame.py:253
 msgid "Set the size of the ROM image tiles in 'Tile View'."
 msgstr "在Tile View”中设置 ROM 映像图块的大小。"
 
-#: PanelPfeMame.py:257
+#: PanelPfeMame.py:256
 msgid ""
 "This sets the default view that the ROMs list will show when the application"
 " starts up."
 msgstr "这将设置应用程序启动时 ROM 列表将显示的默认视图。"
 
-#: PanelPfeMame.py:260
+#: PanelPfeMame.py:259
 msgid ""
 "This sets the number of days after which a prompt is produced at startup to "
 "refresh the ROMs cache."
 msgstr "这设置了多少天后在启动时生成刷新 ROM 缓存的提示。"
 
-#: PanelPfeMame.py:263
+#: PanelPfeMame.py:262
 msgid ""
 "Number of minutes of inactivity before the screensaver is activated.  Set to"
 " Zero to disable."
 msgstr "激活屏幕保护程序之前不活动的分钟数。  设置为零以禁用。"
 
-#: PanelPfeMame.py:267
+#: PanelPfeMame.py:266
 msgid ""
 "This sets the scaling size for the ROM icons (if any exist and they are "
 "enabled).  16 pixels is the default."
 msgstr "这将设置 ROM 图标的缩放尺寸（如果存在且已启用）。  默认为 16 像素。"
 
-#: PanelPfeMame.py:273
+#: PanelPfeMame.py:272
 msgid "The joystick or gamepad used to navigate the Main View and Tile View."
 msgstr "用于导航主视图和平铺视图的操纵杆或游戏手柄。"
 
-#: PanelPfeMame.py:276
+#: PanelPfeMame.py:275
 msgid "* - Requires restart  ** - Requires database refresh"
 msgstr "* - 需要重新启动 ** - 需要刷新数据库"
 
-#: PanelPfeMame.py:290
+#: PanelPfeMame.py:289
 msgid ""
 "Choose the language pfeMAME uses.  pfeMAME must be restarted for the change "
 "to take effect."
 msgstr "选择 pfeMAME 使用的语言。  必须重新启动 pfeMAME 才能使更改生效。"
 
-#: PanelPfeMame.py:293
+#: PanelPfeMame.py:292
 msgid "Language (*)"
 msgstr "语言 (*)"
 
-#: PanelPfeMame.py:337
+#: PanelPfeMame.py:336
 msgid "Number of days to check ROM cache"
 msgstr "检查 ROM 缓存的天数"
 
-#: PanelPfeMame.py:338
+#: PanelPfeMame.py:337
 msgid "Minutes for Screensaver"
 msgstr "屏幕保护程序的分钟数"
 
-#: PanelPfeMame.py:339
+#: PanelPfeMame.py:338
 msgid "Default ROM list view at startup"
 msgstr "启动时的默认 ROM 列表视图"
 
-#: PanelPfeMame.py:340
+#: PanelPfeMame.py:339
 msgid "Icons Size for ROMs list (*)"
 msgstr "ROM 列表的图标大小 (*)"
 
-#: PanelPfeMame.py:341
+#: PanelPfeMame.py:340
 msgid "Tile Size in Tile View"
 msgstr "平铺视图中的平铺大小"
 
-#: PanelPfeMame.py:342
+#: PanelPfeMame.py:341
 msgid "Joystick Selected For Navigation (*)"
 msgstr "选择用于导航的操纵杆 (*)"
 
-#: PanelPfeMame.py:532
+#: PanelPfeMame.py:537
 msgid "Are you sure you want to reset all colors?"
 msgstr "您确定要重置所有颜色吗？"
 
-#: PanelPfeMame.py:532
+#: PanelPfeMame.py:537
 msgid "Reset all colors to default"
 msgstr "将所有颜色重置为默认值"
 
-#: PanelPfeMame.py:537
+#: PanelPfeMame.py:542
 msgid "Are you sure you want to change all colors to the Dark Theme?"
 msgstr "您确定要将所有颜色更改为深色主题吗？"
 
-#: PanelPfeMame.py:538
+#: PanelPfeMame.py:543
 msgid "Select Dark Theme"
 msgstr "选择深色主题"
 
-#: PanelPfeMame.py:693
+#: PanelPfeMame.py:698
 msgid "DEFAULT ALL COLORS"
 msgstr "默认所有颜色"
 
-#: PanelPfeMame.py:694
+#: PanelPfeMame.py:699
 msgid "Set all color values to their application default."
 msgstr "将所有颜色值设置为其应用程序默认值。"
 
-#: PanelPfeMame.py:701
+#: PanelPfeMame.py:706
 msgid "SELECT DARK THEME"
 msgstr "选择深色主题"
 
-#: PanelPfeMame.py:702
+#: PanelPfeMame.py:707
 msgid "Set the application colors to Dark Theme."
 msgstr "将应用程序颜色设置为深色主题。"
 
@@ -2218,291 +2713,162 @@ msgstr "滚动条滑块颜色："
 msgid "Scrollbar Track Color:"
 msgstr "滚动条轨道颜色："
 
-#: PanelPfeMame.py:670
+#: PanelPfeMame.py:675
 msgid "Click here to change the color"
 msgstr "单击此处更改颜色"
 
-#: PanelSlots.py:113
+#: PanelSlots.py:156
 msgid "Slots Configuration"
 msgstr "插槽配置"
 
-#: PanelSlots.py:177
+#: PanelSlots.py:241
 msgid "Manual Configuration:"
 msgstr "手动配置："
 
-#: PanelSlots.py:265
+#: PanelSlots.py:331
 msgid "Slots Configuration: Slots From INI File"
 msgstr "插槽配置：INI 文件中的插槽"
 
-#: PanelSlots.py:411
+#: PanelSlots.py:478
 msgid "Slots Configuration: Slots Empty"
 msgstr "插槽配置：插槽为空"
 
-#: PanelSlots.py:465
+#: PanelSlots.py:533
 msgid "Load Slot Preset"
 msgstr "加载插槽预设"
 
-#: PanelSlots.py:476 PanelSlots.py:477
+#: PanelSlots.py:544 PanelSlots.py:545
 msgid "Delete Slot Preset"
 msgstr "删除插槽预设"
 
-#: PanelSlots.py:547
+#: PanelSlots.py:613
 msgid "Remove the device from this slot"
 msgstr "从此插槽移除设备"
 
-#: PanelSlots.py:586
+#: PanelSlots.py:659
 msgid "Slot Name"
 msgstr "插槽名称"
 
-#: PanelSlots.py:586
+#: PanelSlots.py:659
 msgid "Device Name"
 msgstr "设备名称"
 
-#: PanelSlots.py:587
+#: PanelSlots.py:660
 msgid "Slot Option Name"
 msgstr "插槽选项名称"
 
-#: PanelSlots.py:587
+#: PanelSlots.py:660
 msgid "Slot Parent"
 msgstr "插槽父级"
 
-#: PanelSlots.py:137
+#: PanelSlots.py:198
 msgid "Clear All Selections"
 msgstr "清除所有选择"
 
-#: PanelSlots.py:139
-msgid ""
-"This removes the device from every slot.  Note that MAME uses its own "
-"default for any slot that is left empty here."
-msgstr "从所有插槽中移除设备。  注意：此处留空的插槽将使用 MAME 自己的默认设置。"
+#: PanelSlots.py:200
+msgid "This removes the device from every slot."
+msgstr "移除每个插槽中的设备。"
 
-#: PanelSlots.py:147
+#: PanelSlots.py:209
 msgid "Load MAME Defaults"
 msgstr "加载 MAME 默认值"
 
-#: PanelSlots.py:149
+#: PanelSlots.py:211
 msgid ""
 "This sets the slot controls, including the sub-slots of each default device,"
 " to their MAME DEFAULT values found in the systems XML data."
 msgstr "将插槽设置（包括每个默认设备的子插槽）设为系统 XML 数据中的 MAME 默认值。"
 
-#: PanelSlots.py:260 PanelSlots.py:422
+#: PanelSlots.py:326 PanelSlots.py:490
 msgid "Slots Configuration: Slots Set To Default from XML"
 msgstr "插槽配置：从 XML 将插槽设置​​为默认值"
 
-#: PanelSlots.py:447
+#: PanelSlots.py:515
 msgid "Choose a slot preset:"
 msgstr "选择插槽预设："
 
-#: PanelSlots.py:451
+#: PanelSlots.py:519
 msgid "Name for this slot setup:"
 msgstr "此插槽配置的名称："
 
-#: PanelSlots.py:451 PanelSlots.py:458
+#: PanelSlots.py:519 PanelSlots.py:526
 msgid "Save Slot Preset"
 msgstr "保存插槽预设"
 
-#: PanelSlots.py:157
+#: PanelSlots.py:221
 msgid "Save Preset..."
 msgstr "保存预设..."
 
-#: PanelSlots.py:158
+#: PanelSlots.py:222
 msgid ""
 "Save the current slot setup under a name, so you can switch back to it "
 "later."
 msgstr "以名称保存当前插槽配置，以便以后切换回来。"
 
-#: PanelSlots.py:159
+#: PanelSlots.py:223
 msgid "Load Preset..."
 msgstr "加载预设..."
 
-#: PanelSlots.py:159
+#: PanelSlots.py:223
 msgid "Replace the current slot setup with a saved one."
 msgstr "用已保存的配置替换当前插槽配置。"
 
-#: PanelSlots.py:160
+#: PanelSlots.py:224
 msgid "Delete Preset..."
 msgstr "删除预设..."
 
-#: PanelSlots.py:160
+#: PanelSlots.py:224
 msgid "Delete a saved slot setup."
 msgstr "删除已保存的插槽配置。"
 
-#: PanelSlots.py:161
+#: PanelSlots.py:225
 msgid "Copy MAME Command Line"
 msgstr "复制 MAME 命令行"
 
-#: PanelSlots.py:162
+#: PanelSlots.py:226
 msgid ""
 "Copy the slot and BIOS options as MAME command-line arguments (e.g. for "
 "sharing)."
 msgstr "将插槽和 BIOS 选项复制为 MAME 命令行参数（例如用于分享）。"
 
-#: PanelSlots.py:472
+#: PanelSlots.py:540
 msgid "Slots Configuration: Preset \"{}\""
 msgstr "插槽配置：预设“{}”"
 
-#: PanelSlots.py:444
+#: PanelSlots.py:512
 msgid "There are no saved slot presets for {} yet."
 msgstr "{} 还没有已保存的插槽预设。"
 
-#: PanelSlots.py:462
+#: PanelSlots.py:530
 msgid "Slot preset \"{}\" saved"
 msgstr "插槽预设“{}”已保存"
 
-#: PanelSlots.py:458
+#: PanelSlots.py:526
 msgid "Replace the existing preset \"{}\"?"
 msgstr "替换现有预设“{}”？"
 
-#: PanelSlots.py:477
+#: PanelSlots.py:545
 msgid "Delete the preset \"{}\"?"
 msgstr "删除预设“{}”？"
 
-#: PanelSlots.py:486
+#: PanelSlots.py:556
 msgid "Copied: {}"
 msgstr "已复制：{}"
 
-#: PanelSlots.py:486
+#: PanelSlots.py:556
 msgid "(no slot options)"
 msgstr "（无插槽选项）"
 
-#: PanelSound.py:48
-msgid "Sample Rate"
-msgstr "采样率"
-
-#: PanelSound.py:52
-msgid "Volume"
-msgstr "体积"
-
-#: PanelSound.py:58
-msgid "Sound SubSystem"
-msgstr "声音子系统"
-
-#: PanelSound.py:62
-msgid "Audio Latency"
-msgstr "音频延迟"
-
-#: PanelSound.py:64
-msgid "Use Sample Files"
-msgstr "使用示例文件"
-
-#: PanelSound.py:68
-msgid ""
-"Sets the audio sample rate. Smaller values (e.g. 11025) cause lower audio "
-"quality but faster emulation speed."
-msgstr "设置音频采样率。较小的值（例如 11025）会导致音频质量较低，但仿真速度较快。"
-
-#: PanelSound.py:70
-msgid ""
-"Sets the startup volume. It can later be changed with the user interface "
-"(see Keys section). The volume is an attenuation in dB: e.g., \"-12\" will "
-"start with -12dB attenuation.  Allowable values are from 0 to -30."
-msgstr ""
-"设置启动音量。稍后可以通过用户界面对其进行更改（请参阅“按键”部分）。音量是以 dB 为单位的衰减：例如，“-12”将以 -12dB 衰减开始。  "
-"允许的值为 0 到 -30。"
-
-#: PanelSound.py:74
-msgid ""
-"Specifies which sound subsystem to use. Selecting none disables sound output"
-" altogether (sound hardware is still emulated).  On Windows and Linux, "
-"portaudio is likely to give the lowest possible latency, while Mac users "
-"will find coreaudio provides the best results."
-msgstr ""
-"指定要使用的声音子系统。选择无”将完全禁用声音输出（仍然模拟声音硬件）。  在 Windows 和 Linux 上，portaudio "
-"可能会提供尽可能低的延迟，而 Mac 用户会发现 coreaudio 提供最佳结果。"
-
-#: PanelSound.py:78
-msgid ""
-"The exact behavior depends on the selected audio output module. Smaller "
-"values provide less audio delay while requiring better system performance. "
-"Higher values increase audio delay but may help avoid buffer under-runs and "
-"audio interruptions.  Allowable values are 1 to 5."
-msgstr ""
-"确切的行为取决于所选的音频输出模块。较小的值提供较少的音频延迟，同时要求更好的系统性能。较高的值会增加音频延迟，但可能有助于避免缓冲区不足和音频中断。"
-"  允许的值为 1 到 5。"
-
-#: PanelSound.py:83
-msgid "Use samples if available."
-msgstr "如果有样品，请使用样品。"
-
-#: PanelVideo.py:49
-msgid "Enable Window Mode"
-msgstr "启用窗口模式"
-
-#: PanelVideo.py:52
-msgid "Crop displayed artwork"
-msgstr "裁剪展示的艺术品"
-
-#: PanelVideo.py:55
-msgid "Disable the display of artwork"
-msgstr "禁用艺术品的显示"
-
-#: PanelVideo.py:61
-msgid "Video System for Drawing"
-msgstr "绘图视频系统"
-
-#: PanelVideo.py:66
-msgid "BGFX Backend"
-msgstr "BGFX 后端"
-
-#: PanelVideo.py:71
-msgid "BGFX Screen Chains"
-msgstr "BGFX 屏幕链"
-
-#: PanelVideo.py:76
-msgid "BGFX Shadow Mask"
-msgstr "BGFX 阴影遮罩"
-
-#: PanelVideo.py:79
-msgid ""
-"Select this to run the ROM in windowed mode, otherwise it will run "
-"fullscreen."
-msgstr "选择此项以窗口模式运行 ROM，否则将以全屏模式运行。"
-
-#: PanelVideo.py:81
-msgid ""
-"Enable cropping of artwork to the system screen area only. This means that "
-"vertically oriented systems running full screen can display their artwork to"
-" the left and right sides of the screen."
-msgstr "仅允许将图稿裁剪到系统屏幕区域。这意味着全屏运行的垂直方向系统可以将其图稿显示在屏幕的左侧和右侧。"
-
-#: PanelVideo.py:85
-msgid ""
-"This will disable the displaying of ROM artwork defined by the artwork path."
-"  It is not a MAME option but is handled by pfeMAME."
-msgstr "这将禁用由艺术作品路径定义的 ROM 艺术作品的显示。  它不是 MAME 选项，而是由 pfeMAME 处理。"
-
-#: PanelVideo.py:88
-msgid ""
-"Select the video system that is used for rendering the ROM.  In Linux: "
-"OpenGL can speed things up but may have compatibility issues.  OpenGL16 may "
-"be even faster.  In Windows:  recommend d3d for Direct3D performance.  Use "
-"soft for software rendering if you are having issues."
-msgstr ""
-"选择用于渲染 ROM 的视频系统。  在 Linux 中：OpenGL 可以加快速度，但可能存在兼容性问题。  OpenGL16 可能更快。  在 "
-"Windows 中：建议使用 d3d 以获得 Direct3D 性能。  如果遇到问题，请使用软件进行软件渲染。"
-
-#: PanelVideo.py:92
-msgid "Selects a rendering backend for BGFX to use."
-msgstr "选择供 BGFX 使用的渲染后端。"
-
-#: PanelVideo.py:93
-msgid "This dictates how to handle BGFX rendering on a per-display basis."
-msgstr "这决定了如何在每个显示器的基础上处理 BGFX 渲染。"
-
-#: PanelVideo.py:95
-msgid "This specifies the shadow mask effect PNG file."
-msgstr "这指定阴影遮罩效果 PNG 文件。"
-
-#: pfemame.py:953 pfemame.py:713 pfemame.py:731 pfemame.py:978 pfemame.py:1619
+#: pfemame.py:1138 pfemame.py:803 pfemame.py:821 pfemame.py:1163
+#: pfemame.py:1803
 msgid "Unknown"
 msgstr "未知"
 
-#: pfemame.py:1258
+#: pfemame.py:1447
 msgid "pfeMAME was restarted automatically"
 msgstr "pfeMAME 已自动重新启动"
 
-#: pfemame.py:2943
+#: pfemame.py:3136
 msgid ""
 "pfeMAME doesn't know where MAME and your ROMs are yet.  This is normal the first time you run pfeMAME.\n"
 "\n"
@@ -2520,225 +2886,237 @@ msgstr ""
 "\n"
 "以后添加 ROM 或更新 MAME 后，请按 F5 或点击“File”选项卡上的“Refresh”来刷新 ROM 数据库。"
 
-#: pfemame.py:2959
+#: pfemame.py:3145
 msgid "MAME file path or ROMS folder not found"
 msgstr "找不到 MAME 文件路径或 ROMS 文件夹"
 
-#: pfemame.py:3173
+#: pfemame.py:3393
 msgid "Confirm Remove From Favorites"
 msgstr "确认从收藏夹中删除"
 
-#: pfemame.py:462
+#: pfemame.py:5957
+msgid ""
+"SourceForge did not give a checksum for this download, so pfeMAME cannot "
+"check that it arrives complete and unchanged before installing it.  If you "
+"would rather not install it unchecked, choose No and download it yourself "
+"from the pfeMAME SourceForge page."
+msgstr ""
+"SourceForge 没有为此下载提供校验和，因此 pfeMAME "
+"无法在安装前检查它是否完整且未被更改。如果您不想在未经检查的情况下安装，请选择“否”，然后自行从 SourceForge 上的 pfeMAME "
+"页面下载。"
+
+#: pfemame.py:507
 msgid "Application Started"
 msgstr "申请开始"
 
-#: pfemame.py:640
+#: pfemame.py:685
 msgid "View:"
 msgstr "视图："
 
-#: pfemame.py:709
+#: pfemame.py:766
+msgid ""
+"Leave out clones (other versions of a game - regional versions, bootlegs...)"
+" and show only the parent sets"
+msgstr "不显示克隆版（游戏的其他版本，如地区版、盗版等），只显示母版"
+
+#: pfemame.py:769
+msgid ""
+"Leave out the machines MAME marks as not working (those that work with some "
+"problems are still shown)"
+msgstr "不显示 MAME 标记为无法运行的机器（能运行但有些问题的仍会显示）"
+
+#: pfemame.py:799
 msgid "MAME Version: "
 msgstr "玛梅版本："
 
-#: pfemame.py:727
+#: pfemame.py:817
 msgid "Database Age: "
 msgstr "数据库年龄："
 
-#: pfemame.py:779
+#: pfemame.py:869
 msgid "ROMs List"
 msgstr "ROM 列表"
 
-#: pfemame.py:783
+#: pfemame.py:873
 msgid "File Paths"
 msgstr "文件路径"
 
-#: pfemame.py:792
+#: pfemame.py:882
 msgid "pfeMAME Preferences"
 msgstr "pfeMAME 首选项"
 
-#: pfemame.py:847
+#: pfemame.py:939
 msgid "Messages:"
 msgstr "留言："
 
-#: pfemame.py:966
+#: pfemame.py:953
+msgid "Click to show the messages"
+msgstr "单击以显示消息"
+
+#: pfemame.py:1151
 msgid "Deployment build is frozen (cx_freeze)"
 msgstr "部署构建被冻结 (cx_freeze)"
 
-#: pfemame.py:968
+#: pfemame.py:1153
 msgid "Deployment build is source (i.e. not frozen)"
 msgstr "部署构建是源代码（即未冻结）"
 
-#: pfemame.py:970
+#: pfemame.py:1155
 msgid "Retrieved MAME & pfeMAME version"
 msgstr "检索到的 MAME 和 pfeMAME 版本"
 
-#: pfemame.py:1037
+#: pfemame.py:1222
 msgid "Stop rebuilding the ROMs database"
 msgstr "停止重建 ROM 数据库"
 
-#: pfemame.py:1052
+#: pfemame.py:1237
 msgid "ROM Categories:"
 msgstr "ROM类别："
 
-#: pfemame.py:1145
+#: pfemame.py:1334
 msgid "MAME Info"
 msgstr "玛梅信息"
 
-#: pfemame.py:1688 pfemame.py:2927 pfemame.py:3520 pfemame.py:3811
-#: pfemame.py:3853 pfemame.py:5853 pfemame.py:3942 pfemame.py:2129
-#: pfemame.py:2186 pfemame.py:3550 pfemame.py:3561 pfemame.py:3573
-#: pfemame.py:3871 pfemame.py:4283
+#: pfemame.py:1872 pfemame.py:3118 pfemame.py:3745 pfemame.py:4038
+#: pfemame.py:4080 pfemame.py:6194 pfemame.py:4169 pfemame.py:2291
+#: pfemame.py:2350 pfemame.py:3775 pfemame.py:3786 pfemame.py:3798
+#: pfemame.py:4098 pfemame.py:4527
 msgid "Ready"
 msgstr "准备好"
 
-#: pfemame.py:1855
-msgid ""
-"Reset the pfeMAME INI file to its default settings?  WARNING:  This resets "
-"any changes you have made!"
-msgstr "将 pfeMAME INI 文件重置为其默认设置？  警告：这将重置您所做的任何更改！"
-
-#: pfemame.py:1857
-msgid "Reset pfeMAME INI file"
-msgstr "重置 pfeMAME INI 文件"
-
-#: pfemame.py:1861
-msgid ""
-"Please restart pfeMAME for the new default INI file settings to be used."
-msgstr "请重新启动 pfeMAME 以使用新的默认 INI 文件设置。"
-
-#: pfemame.py:1862
-msgid "Restart pfeMAME"
-msgstr "重新启动 pfeMAME"
-
-#: pfemame.py:1874
+#: pfemame.py:2040
 msgid ""
 "IMPORTANT NOTIFICATION:  Please check this window for the ERROR message.  "
 "Double-click to cancel alert."
 msgstr "重要通知：请检查此窗口中是否有错误消息。  双击取消警报。"
 
-#: pfemame.py:1897
+#: pfemame.py:2065
 msgid "Reading INI file settings"
 msgstr "读取INI文件设置"
 
-#: pfemame.py:2147
+#: pfemame.py:2309
 msgid "Received data from sourceforge"
 msgstr "从sourceforge收到数据"
 
-#: pfemame.py:2504
+#: pfemame.py:2670
 msgid "Clipboard does not contain a supported image format"
 msgstr "剪贴板不包含受支持的图像格式"
 
-#: pfemame.py:2525
+#: pfemame.py:2691
 msgid "File saved successfully"
 msgstr "文件保存成功"
 
-#: pfemame.py:2529
+#: pfemame.py:2695
 msgid "Unable to access the clipboard image"
 msgstr "无法访问剪贴板图像"
 
-#: pfemame.py:2532 pfemame.py:2506
+#: pfemame.py:2698 pfemame.py:2672
 msgid "Image Saving Message"
 msgstr "图像保存信息"
 
-#: pfemame.py:2578
+#: pfemame.py:2746
 msgid ""
 "The INI Folder path is not valid.  Please select EDIT > File Paths and set a"
 " valid path for this folder."
 msgstr "INI 文件夹路径无效。  请选择编辑”>文件路径”并为此文件夹设置有效路径。"
 
-#: pfemame.py:2580
+#: pfemame.py:2748
 msgid "No INI folder path set"
 msgstr "未设置 INI 文件夹路径"
 
-#: pfemame.py:2590
+#: pfemame.py:2758
 msgid "Switching to tile view"
 msgstr "切换到平铺视图"
 
-#: pfemame.py:2678
+#: pfemame.py:2846
 msgid "Building ROM list. Please Wait........."
 msgstr "构建 ROM 列表。请稍等........."
 
-#: pfemame.py:2679
+#: pfemame.py:2847
 msgid "Started building full ROMs database"
 msgstr "开始建立完整的 ROM 数据库"
 
-#: pfemame.py:2778 pfemame.py:2760 pfemame.py:2776 pfemame.py:2762
+#: pfemame.py:2946 pfemame.py:2928 pfemame.py:2944 pfemame.py:2930
 msgid "What's New in MAME"
 msgstr "MAME 新内容"
 
-#: pfemame.py:2822
+#: pfemame.py:2990
 msgid "ROMs database rebuild cancelled"
 msgstr "ROM 数据库重建已取消"
 
-#: pfemame.py:2889
+#: pfemame.py:3059
 msgid "Unable to find the MAME executable."
 msgstr "无法找到 MAME 可执行文件。"
 
-#: pfemame.py:2892
+#: pfemame.py:3075
 msgid "Started reading the temporary ROMs database file"
 msgstr "开始读取临时 ROM 数据库文件"
 
-#: pfemame.py:2911
+#: pfemame.py:3102
 msgid ""
 "Looks like your ROMs list is empty. Please check that you have at least one "
 "ROM category selected."
 msgstr "您的 ROM 列表似乎是空的。请检查您是否至少选择了一种 ROM 类别。"
 
-#: pfemame.py:2912
+#: pfemame.py:3103
 msgid "Empty ROMs list"
 msgstr "空 ROM 列表"
 
-#: pfemame.py:2926
+#: pfemame.py:3117
 msgid "0 days"
 msgstr "0 天"
 
-#: pfemame.py:2934
+#: pfemame.py:3125
 msgid "File Paths need to be set up"
 msgstr "需要设置文件路径"
 
-#: pfemame.py:2970
+#: pfemame.py:3156
 msgid "Writing the temporary ROMs database file"
 msgstr "写入临时 ROM 数据库文件"
 
-#: pfemame.py:2990
+#: pfemame.py:3176
 msgid "Reading categories from catver.ini"
 msgstr "从 catver.ini 读取类别"
 
-#: pfemame.py:3039
+#: pfemame.py:3227
 msgid "Completed reading categories from catver.ini"
 msgstr "从 catver.ini 完成阅读类别"
 
-#: pfemame.py:3229
+#: pfemame.py:3449
 msgid "Confirm Remove From Watchlist"
 msgstr "确认从关注列表中删除"
 
-#: pfemame.py:3540
+#: pfemame.py:3765
 msgid "Downloading image..."
 msgstr "正在下载图像..."
 
-#: pfemame.py:3581 pfemame.py:5653
+#: pfemame.py:3806 pfemame.py:5942
 msgid "Image updated"
 msgstr "图片已更新"
 
-#: pfemame.py:3686
+#: pfemame.py:3913
 msgid "ROM search cancelled"
 msgstr "ROM 搜索已取消"
 
-#: pfemame.py:3948
+#: pfemame.py:4175
 msgid "ROM downloaded"
 msgstr "ROM已下载"
 
-#: pfemame.py:4125
+#: pfemame.py:4284
+msgid "A game is already running - close it before starting another one"
+msgstr "已有游戏正在运行 - 请先关闭它再启动另一个"
+
+#: pfemame.py:4369
 msgid "Important Notification"
 msgstr "重要通知"
 
-#: pfemame.py:5142
+#: pfemame.py:5401
 msgid ""
 "Please select a valid ROMs folder and path to the MAME executable from the "
 "File Paths window."
 msgstr "请从文件路径”窗口中选择有效的 ROM 文件夹和 MAME 可执行文件的路径。"
 
-#: pfemame.py:5447
+#: pfemame.py:5733
 msgid ""
 "You have not set a Mapping folder under File Paths.  This is not a standard "
 "MAME folder.  You need to create a folder (Suggest within your MAME folder) "
@@ -2748,21 +3126,21 @@ msgstr ""
 "您尚未在文件路径下设置映射文件夹。  这不是标准的 MAME 文件夹。  您需要创建一个名为Mapping”的文件夹（建议在您的 MAME "
 "文件夹中），然后在文件路径”窗口中将输入映射”文件夹设置为您创建的文件夹。"
 
-#: pfemame.py:5451
+#: pfemame.py:5737
 msgid "Mapping Folder Not Defined"
 msgstr "未定义映射文件夹"
 
-#: pfemame.py:5455
+#: pfemame.py:5741
 msgid ""
 "You have not set a Config Folder under file paths.  This needs to be defined"
 " so that the default.cfg file can be copied."
 msgstr "您尚未在文件路径下设置配置文件夹。  需要对其进行定义，以便可以复制 default.cfg 文件。"
 
-#: pfemame.py:5457
+#: pfemame.py:5743
 msgid "Config Folder Not Defined"
 msgstr "未定义配置文件夹"
 
-#: pfemame.py:5461
+#: pfemame.py:5747
 msgid ""
 "I am unable to find the default.cfg file within the Config folder set in "
 "File Paths.  Check that the folder exists and that within it there is a "
@@ -2772,786 +3150,11 @@ msgstr ""
 "我无法在文件路径中设置的 Config 文件夹中找到 default.cfg 文件。  检查该文件夹是否存在以及其中是否有有效的default.cfg "
 "文件。  如果该文件不存在，可能您不是第一次运行 MAME，因此运行它并再次检查该文件是否存在。"
 
-#: pfemame.py:5465
+#: pfemame.py:5751
 msgid "ERROR - cant find default.cfg"
 msgstr "错误 - 找不到 default.cfg"
 
-#: pfemame.py:5909
-msgid "Replace image from online..."
-msgstr "替换网上的图片..."
-
-#: pfemame.py:305
-msgid "Developer mode enabled\n"
-msgstr ""
-"开发者模式已启用\n"
-"”"
-
-#: pfemame.py:320
-msgid "Application startup complete in {:.2f} seconds"
-msgstr "应用程序启动在 {:.2f} 秒内完成"
-
-#: pfemame.py:786
-msgid "Default Preferences"
-msgstr "默认首选项"
-
-#: pfemame.py:817 pfemame.py:4811 pfemame.py:3310 pfemame.py:3328
-msgid "No Video Available"
-msgstr "没有可用视频"
-
-#: pfemame.py:1057
-msgid "Toggle All"
-msgstr "全部切换"
-
-#: pfemame.py:1187
-msgid "Empty"
-msgstr "空的"
-
-#: pfemame.py:1317
-msgid ""
-"pfeMAME is a cross-platform front-end for the widely popular MAME emulation engine.\n"
-"Please read the manual for a full description of the application and how to use it.\n"
-"Please also rate pfeMAME at the SourceForge page you downloaded it from.\n"
-"For additional requests, you can email pfemame@gmail.com."
-msgstr ""
-"pfeMAME 是广泛流行的 MAME 仿真引擎的跨平台前端。\n"
-"”请阅读手册以获取应用程序的完整说明以及如何使用它。\n"
-"”还请在您下载 pfeMAME 的 SourceForge 页面上对 pfeMAME 进行评分。\n"
-"”如有其他请求，您可以发送电子邮件至 pfemame@gmail.com。”"
-
-#: pfemame.py:1465
-msgid ""
-"Restored the default.cfg file left over from an unfinished game with an "
-"inputs mapping"
-msgstr "已恢复未完成的使用输入映射的游戏遗留的 default.cfg 文件"
-
-#: pfemame.py:1637
-msgid "None of your favorites were found in the ROM folders."
-msgstr "在 ROM 文件夹中找不到任何收藏。"
-
-#: pfemame.py:1638 pfemame.py:1699
-msgid "Export Complete"
-msgstr "导出完成"
-
-#: pfemame.py:1691
-msgid "{} favorite file(s) successfully exported."
-msgstr "{} 个喜爱的文件已成功导出。"
-
-#: pfemame.py:1697
-msgid "The export was cancelled."
-msgstr "导出已取消。"
-
-#: pfemame.py:1708 pfemame.py:4224
-msgid "Unapplied FilePath changes – are you sure you wish to discard changes?"
-msgstr "未应用的文件路径更改 - 您确定要放弃更改吗？"
-
-#: pfemame.py:1709 pfemame.py:4225
-msgid "Unapplied Changes"
-msgstr "未应用的更改"
-
-#: pfemame.py:1902
-msgid "New pfeMAME.ini file created as existing one not found"
-msgstr "未找到现有文件而创建的新 pfeMAME.ini 文件"
-
-#: pfemame.py:2079
-msgid "New Version Available"
-msgstr "新版本上线"
-
-#: pfemame.py:2082
-msgid "Don't check for updates on startup"
-msgstr "启动时不检查更新"
-
-#: pfemame.py:2121
-msgid "Checking for Software Updates"
-msgstr "检查软件更新"
-
-#: pfemame.py:2124
-msgid "Checking for software update - requesting data from sourceforge"
-msgstr "检查软件更新 - 从 sourceforge 请求数据"
-
-#: pfemame.py:2429 rominfo.py:363 xmlinfo.py:417
-msgid "Unable to open the clipboard"
-msgstr "无法打开剪贴板"
-
-#: pfemame.py:2429 pfemame.py:2222
-msgid "Error"
-msgstr "错误"
-
-#: pfemame.py:2492
-msgid "File Already Exists"
-msgstr "文件已存在"
-
-#: pfemame.py:2540 preferences.py:154
-msgid ""
-"Unable to find the MAME executable path.  Check the file path settings."
-msgstr "无法找到 MAME 可执行路径。  检查文件路径设置。"
-
-#: pfemame.py:2623
-msgid "The ROMs database is already being rebuilt - please wait"
-msgstr "ROM 数据库已在重建中，请稍候"
-
-#: pfemame.py:2725
-msgid "Cancelling the ROMs database rebuild..."
-msgstr "正在取消重建 ROM 数据库..."
-
-#: pfemame.py:2774
-msgid ""
-"No MAME upgrade has been recorded yet.  The list of new, now-working and "
-"removed machines is made the first time the ROMs database is rebuilt after "
-"MAME is updated."
-msgstr "尚未记录任何 MAME 升级。  新增、现已可用和已移除机器的列表会在 MAME 更新后首次重建 ROM 数据库时生成。"
-
-#: pfemame.py:2789 software_browser.py:220 software_browser.py:229
-msgid "Software Lists"
-msgstr "软件列表"
-
-#: pfemame.py:2837
-msgid "ERROR WITH MAME XML"
-msgstr "MAME XML 错误"
-
-#: pfemame.py:2862
-msgid ""
-"Errors detected when building ROMs database.  Check the build_errors.txt "
-"file."
-msgstr "构建 ROM 数据库时检测到错误。  检查 build_errors.txt 文件。"
-
-#: pfemame.py:2869
-msgid ""
-"Errors were detected when building the ROMs database.  Please check the "
-"build_errors.txt file for information."
-msgstr "构建 ROM 数据库时检测到错误。  请检查 build_errors.txt 文件以获取信息。"
-
-#: pfemame.py:2871
-msgid "Errors during Database Build"
-msgstr "数据库构建期间的错误"
-
-#: pfemame.py:2900
-msgid "Completed reading the temporary ROMs database file"
-msgstr "完成读取临时 ROM 数据库文件"
-
-#: pfemame.py:3172
-msgid "Are you sure you want to remove {} from favorites?"
-msgstr "您确定要从收藏夹中删除 {} 吗？"
-
-#: pfemame.py:3192
-msgid "ERROR: Unable to find the favorites.dat file in the pfemame folder"
-msgstr "错误：无法在 pfemame 文件夹中找到 favorites.dat 文件"
-
-#: pfemame.py:3201
-msgid "Romset {} removed from favorites"
-msgstr "Romset {}已从收藏夹中删除"
-
-#: pfemame.py:3252
-msgid "ERROR: Unable to find the watchlist.dat file in the pfeMAME folder"
-msgstr "错误：无法在 pfeMAME 文件夹中找到 watchlist.dat 文件"
-
-#: pfemame.py:3261
-msgid "Romset {} removed from watchlist"
-msgstr "Romset {} 从监视列表中删除"
-
-#: pfemame.py:3449 pfemame.py:5608
-msgid "No image folders are configured"
-msgstr "没有配置图像文件夹"
-
-#: pfemame.py:3454 pfemame.py:3612 pfemame.py:5613
-msgid "Select a ROM first"
-msgstr "首先选择一个ROM"
-
-#: pfemame.py:3524
-msgid "No suitable images were found online for this ROM."
-msgstr "在网上没有找到适合此 ROM 的图像。"
-
-#: pfemame.py:3525
-msgid "No Images Found"
-msgstr "未找到图像"
-
-#: pfemame.py:3528
-msgid "Select a {0} image for {1}"
-msgstr "为 {1} 选择 {0} 图像"
-
-#: pfemame.py:3559 pfemame.py:5633
-msgid "Replace Existing Image"
-msgstr "替换现有图像"
-
-#: pfemame.py:3605
-msgid "No ROM folder (rompath) is configured"
-msgstr "未配置 ROM 文件夹（rompath）"
-
-#: pfemame.py:3606
-msgid ""
-"No ROM folder is configured in mame.ini (rompath), so the ROM cannot be "
-"saved."
-msgstr "mame.ini（rompath）中没有配置ROM文件夹，因此无法保存ROM。"
-
-#: pfemame.py:3607
-msgid "No ROM Folder"
-msgstr "没有 ROM 文件夹"
-
-#: pfemame.py:3816
-msgid "No downloadable ROM ZIP was found online for this ROM."
-msgstr "在网上找不到该 ROM 的可下载 ROM ZIP。"
-
-#: pfemame.py:3817
-msgid "No ROM Found"
-msgstr "未找到 ROM"
-
-#: pfemame.py:3824
-msgid "Select a ROM ZIP to download for {}"
-msgstr "选择要下载 {} 的 ROM ZIP"
-
-#: pfemame.py:3869
-msgid "Replace Existing ROM"
-msgstr "替换现有 ROM"
-
-#: pfemame.py:3936
-msgid "ROM download cancelled"
-msgstr "ROM 下载已取消"
-
-#: pfemame.py:3944 pfemame.py:3552
-msgid "Download Failed"
-msgstr "下载失败"
-
-#: pfemame.py:3983
-msgid ""
-"I am having trouble finding a ROM to play that exists. Do you actually have "
-"any?"
-msgstr "我无法找到可用的 ROM 来玩。你真的有吗？"
-
-#: pfemame.py:4075
-msgid "Tried running a ROM without a file name selected"
-msgstr "尝试在未选择文件名的情况下运行 ROM"
-
-#: pfemame.py:4442 tileview.py:969
-msgid "ROM set {} added to favorites"
-msgstr "ROM 集 {} 已添加到收藏夹"
-
-#: pfemame.py:4465
-msgid "You cannot add a favourite file to the watchlist"
-msgstr "您无法将收藏夹文件添加到监视列表"
-
-#: pfemame.py:4466
-msgid "ERROR - Already Favourite"
-msgstr "错误 - 已收藏"
-
-#: pfemame.py:4494
-msgid "ROM set {} added to watchlist"
-msgstr "ROM 集 {} 已添加到监视列表"
-
-#: pfemame.py:4811 pfemame.py:3317
-msgid "Video Available - Click to Play"
-msgstr "视频可用 - 点击播放"
-
-#: pfemame.py:4972
-msgid "WARNING:  The MAME samples folder has not been set in filepaths\n"
-msgstr ""
-"警告：MAME 示例文件夹尚未在文件路径中设置\n"
-"”"
-
-#: pfemame.py:5024
-msgid "MAME Controls"
-msgstr "MAME 控制"
-
-#: pfemame.py:5033
-msgid "pfeMAME Log File"
-msgstr "pfeMAME 日志文件"
-
-#: pfemame.py:5078
-msgid ""
-"Unable to find the pfeMAME_Manual.pdf file!  Please check that it exists in "
-"the pfeMAME folder."
-msgstr "找不到 pfeMAME_Manual.pdf 文件！  请检查它是否存在于 pfeMAME 文件夹中。"
-
-#: pfemame.py:5108
-msgid ""
-"pfeMAME could not find out which version of MAME you have, so the artwork "
-"files cannot be checked.  Please check the path to the MAME executable in "
-"the File Paths window."
-msgstr "pfeMAME 无法确定您的 MAME 版本，因此无法检查图稿文件。  请在“文件路径”窗口中检查 MAME 可执行文件的路径。"
-
-#: pfemame.py:5110
-msgid "Unknown MAME Version"
-msgstr "未知的 MAME 版本"
-
-#: pfemame.py:5115
-msgid "Incorrect Mame Version"
-msgstr "Mame 版本不正确"
-
-#: pfemame.py:5121
-msgid ""
-"No artwork folder was found.  Please set the Artwork folder in the File "
-"Paths window."
-msgstr "未找到图稿文件夹。  请在“文件路径”窗口中设置图稿文件夹。"
-
-#: pfemame.py:5160
-msgid "Please set a valid Inputs folder under the File Paths"
-msgstr "请在文件路径下设置有效的输入文件夹"
-
-#: pfemame.py:5281
-msgid "Application preferences and DAT files backed up to {path}"
-msgstr "应用程序首选项和 DAT 文件备份到 {path}"
-
-#: pfemame.py:5308 pfemame.py:5329
-msgid ""
-"Unable to restore the preferences and DAT files from the selected folder.  "
-"Check this is the correct folder and check folder & file permissions."
-msgstr "无法从所选文件夹中恢复首选项和 DAT 文件。  检查这是正确的文件夹并检查文件夹和文件权限。"
-
-#: pfemame.py:5317
-msgid "Restore"
-msgstr "恢复"
-
-#: pfemame.py:5334
-msgid "Application preferences and DAT files restored from {path}"
-msgstr "从 {path} 恢复的应用程序首选项和 DAT 文件"
-
-#: pfemame.py:5481
-msgid "ERROR - cant write map file"
-msgstr "错误 - 无法写入地图文件"
-
-#: pfemame.py:5497
-msgid ""
-"Unable to reset the INI file as the INI folder has not been correctly "
-"defined\n"
-msgstr ""
-"无法重置 INI 文件，因为 INI 文件夹尚未正确定义\n"
-"”"
-
-#: pfemame.py:5754 pfemame_ribbon_bar.py:585
-msgid "Play ROM"
-msgstr "播放ROM"
-
-#: pfemame.py:5754 tileview.py:808
-msgid "Play the selected ROM"
-msgstr "播放选定的 ROM"
-
-#: pfemame.py:5755
-msgid "Play ROM with MAME rather than alternate engine"
-msgstr "使用 MAME 而不是备用引擎播放 ROM"
-
-#: pfemame.py:5756
-msgid "Play the selected ROM with MAME"
-msgstr "使用 MAME 播放选定的 ROM"
-
-#: pfemame.py:5757
-msgid "Play ROM without softlist HASH support"
-msgstr "在没有软列表 HASH 支持的情况下播放 ROM"
-
-#: pfemame.py:5758
-msgid ""
-"Play the system program directly without using the softwarelist HASH file"
-msgstr "直接播放系统程序，不使用softwarelist HASH文件"
-
-#: pfemame.py:5762
-msgid "ROM information"
-msgstr "ROM信息"
-
-#: pfemame.py:5762
-msgid "Information on the selected ROM"
-msgstr "有关所选 ROM 的信息"
-
-#: pfemame.py:5763
-msgid "View media types"
-msgstr "查看媒体类型"
-
-#: pfemame.py:5763
-msgid "View supported media types"
-msgstr "查看支持的媒体类型"
-
-#: pfemame.py:5765
-msgid "Browse software lists..."
-msgstr "浏览软件列表..."
-
-#: pfemame.py:5766
-msgid "Browse all the software MAME knows for this system, and what you have"
-msgstr "浏览 MAME 已知的此系统全部软件，以及您拥有的软件"
-
-#: pfemame.py:5767
-msgid "Analyse XML info"
-msgstr "分析 XML 信息"
-
-#: pfemame.py:5767
-msgid "Check XML info for this program"
-msgstr "检查该程序的 XML 信息"
-
-#: pfemame.py:5770 tileview.py:810
-msgid "Add to favorites"
-msgstr "添加到收藏夹"
-
-#: pfemame.py:5770
-msgid "Add ROM to favorites"
-msgstr "将 ROM 添加到收藏夹"
-
-#: pfemame.py:5771 tileview.py:810
-msgid "Remove from favorites"
-msgstr "从收藏夹中删除"
-
-#: pfemame.py:5771
-msgid "Remove ROM from favorites"
-msgstr "从收藏夹中删除 ROM"
-
-#: pfemame.py:5772
-msgid "Add to watchlist"
-msgstr "添加到监视列表"
-
-#: pfemame.py:5772
-msgid "Add ROM to watch list"
-msgstr "将 ROM 添加到监视列表"
-
-#: pfemame.py:5773
-msgid "Remove from watchlist"
-msgstr "从监视列表中删除"
-
-#: pfemame.py:5773
-msgid "Remove ROM from watch list"
-msgstr "从监视列表中删除 ROM"
-
-#: pfemame.py:5774
-msgid "Set ROM rating..."
-msgstr "设置 ROM 评级..."
-
-#: pfemame.py:5774
-msgid "Set star rating for this ROM"
-msgstr "设置此 ROM 的星级"
-
-#: pfemame.py:5777
-msgid "ROM preferences"
-msgstr "ROM 偏好设置"
-
-#: pfemame.py:5777
-msgid "Set MAME preferences for this ROM"
-msgstr "为此 ROM 设置 MAME 首选项"
-
-#: pfemame.py:5779
-msgid "Copy controller mapping to this ROM"
-msgstr "将控制器映射复制到此 ROM"
-
-#: pfemame.py:5780
-msgid "Copy default.cfg to this ROM for per-ROM input mapping"
-msgstr "将 default.cfg 复制到此 ROM 以进行每个 ROM 输入映射"
-
-#: pfemame.py:5781
-msgid "Reset INI file"
-msgstr "重置 INI 文件"
-
-#: pfemame.py:5781
-msgid "Reset the INI config file for this program"
-msgstr "重置该程序的 INI 配置文件"
-
-#: pfemame.py:5785
-msgid "Verify ROM"
-msgstr "验证ROM"
-
-#: pfemame.py:5785
-msgid "Verify the integrity of the selected ROM"
-msgstr "验证所选 ROM 的完整性"
-
-#: pfemame.py:5787
-msgid "Search for ROM online..."
-msgstr "在线搜索 ROM..."
-
-#: pfemame.py:5788
-msgid ""
-"Search online for this ROM's ZIP file and download it to the ROMs folder"
-msgstr "在线搜索该 ROM 的 ZIP 文件并将其下载到 ROMs 文件夹"
-
-#: pfemame.py:1581
-msgid "MAME and catver version mismatch"
-msgstr "MAME 和 catver 版本不匹配"
-
-#: pfemame.py:1584
-msgid "Don't show this message again"
-msgstr "不再显示此消息"
-
-#: pfemame.py:1630
-msgid "Choose a path to export the file to"
-msgstr "选择导出文件的路径"
-
-#: pfemame.py:1649
-msgid "Export Favorites"
-msgstr "导出收藏"
-
-#: pfemame.py:1671
-msgid "Exporting favorite {number} of {count}: {name}"
-msgstr "正在导出收藏 {number} / {count}：{name}"
-
-#: pfemame.py:1742
-msgid ""
-"A setting has been changed that will only take effect when pfeMAME is "
-"restarted.  Would you like it to restart now?"
-msgstr "已更改的设置仅在重新启动 pfeMAME 时生效。  您希望现在重新启动吗？"
-
-#: pfemame.py:2109
-msgid "Don't check software on startup"
-msgstr "启动时不检查软件"
-
-#: pfemame.py:2125
-msgid "Checking for software update\n"
-msgstr ""
-"正在检查软件更新\n"
-"”"
-
-#: pfemame.py:2376
-msgid "Please set up a valid Videos folder in Filepaths"
-msgstr "请在文件路径中设置有效的视频文件夹"
-
-#: pfemame.py:2388
-msgid ""
-"It doesn't look like there are any valid video files in the Video folder"
-msgstr "视频文件夹中似乎没有任何有效的视频文件"
-
-#: pfemame.py:2500
-msgid "Trying to save clipboard image as file {}"
-msgstr "正在尝试将剪贴板图像保存为文件 {}"
-
-#: pfemame.py:2834
-msgid ""
-"ERROR:  Can't read XML cache file and unable to get MAME to create a new "
-"one.  Check that the MAME executable is working correctly and the MAME path "
-"is correct in FilePaths."
-msgstr ""
-"错误：无法读取 XML 缓存文件，并且无法让 MAME 创建新文件。  检查 MAME 可执行文件是否正常工作以及 FilePaths 中的 MAME "
-"路径是否正确。"
-
-#: pfemame.py:2878
-msgid "ROMs database refresh completed in {} seconds."
-msgstr "ROM 数据库刷新在 {} 秒内完成。"
-
-#: pfemame.py:2897
-msgid "The ROMs database is empty. Forcing full rebuild."
-msgstr "ROM 数据库为空。将强制完全重建。"
-
-#: pfemame.py:2975
-msgid "Unable to write the temporary ROMs database file"
-msgstr "无法写入临时 ROM 数据库文件"
-
-#: pfemame.py:3024
-msgid ""
-"Parsing error in the catver.ini file. Please revert to a previous version."
-msgstr "catver.ini 文件中的解析错误。请恢复到以前的版本。"
-
-#: pfemame.py:3228
-msgid "Are you sure you want to remove {} from watchlist?"
-msgstr "您确定要从监视列表中删除 {} 吗？"
-
-#: pfemame.py:3310
-msgid "Video Playback Disabled"
-msgstr "视频播放已禁用"
-
-#: pfemame.py:3483
-msgid "Searching online for {} images..."
-msgstr "在线搜索 {} 图像..."
-
-#: pfemame.py:3484
-msgid "Searching online for {0} images for \"{1}\"\n"
-msgstr "Searching online for {0} images for \"{1}\"\n"
-
-#: pfemame.py:3548
-msgid "Failed to download the selected image\n"
-msgstr "Failed to download the selected image\n"
-
-#: pfemame.py:3551
-msgid "The selected image could not be downloaded."
-msgstr "无法下载所选图像。"
-
-#: pfemame.py:3575 pfemame.py:5647
-msgid "Save Failed"
-msgstr "保存失败"
-
-#: pfemame.py:3580 pfemame.py:5652
-msgid "Saved new image to {}\n"
-msgstr "Saved new image to {}\n"
-
-#: pfemame.py:3636
-msgid "Searching online for ROM \"{}\"..."
-msgstr "在线搜索 ROM“{}”..."
-
-#: pfemame.py:3637
-msgid "Searching online for ROM \"{0}\" ({1})\n"
-msgstr "Searching online for ROM \"{0}\" ({1})\n"
-
-#: pfemame.py:3685
-msgid "Online ROM search for \"{}\" cancelled\n"
-msgstr "ROM“{}”的在线搜索已取消\n"
-
-#: pfemame.py:3743
-msgid "Downloading result {number} of {count} from {source} to check it"
-msgstr "正在从 {source} 下载第 {number}/{count} 个结果以进行检查"
-
-#: pfemame.py:3769
-msgid "Checking result {number} of {count} with MAME"
-msgstr "正在用 MAME 检查第 {number}/{count} 个结果"
-
-#: pfemame.py:3875
-msgid "Saving ROM {}..."
-msgstr "正在保存 ROM {}..."
-
-#: pfemame.py:3887
-msgid "Downloading {file_name} from {source} ({done} of {total})"
-msgstr "正在从 {source} 下载 {file_name} ({done} / {total})"
-
-#: pfemame.py:3947
-msgid "Downloaded ROM to {}\n"
-msgstr "下载ROM到{}\n"
-
-#: pfemame.py:4079
-msgid "System {rom} started with program {program} selected"
-msgstr "系统 {rom} 启动并选择了程序 {program}"
-
-#: pfemame.py:4082
-msgid "Romset {} started"
-msgstr "Romset {} 已启动"
-
-#: pfemame.py:4235
-msgid "Application Ended after {}"
-msgstr "应用程序在 {} 之后结束"
-
-#: pfemame.py:4308
-msgid "Updating number of runs info for ROM {}"
-msgstr "更新 ROM {} 的运行次数信息"
-
-#: pfemame.py:4328
-msgid "ERROR: Unable to write to runs.dat file"
-msgstr "错误：无法写入 running.dat 文件"
-
-#: pfemame.py:4384
-msgid "Romset {} rating updated"
-msgstr "Romset {} 评级已更新"
-
-#: pfemame.py:4409
-msgid "Adding ROM {} to favorites"
-msgstr "将 ROM {} 添加到收藏夹"
-
-#: pfemame.py:4421 tileview.py:971
-msgid "ERROR: Unable to write to favorites.dat file"
-msgstr "错误：无法写入 favorites.dat 文件"
-
-#: pfemame.py:4429
-msgid ""
-"The selected ROM currently exists in the watchlist.  Would you like it "
-"removed?"
-msgstr "所选 ROM 当前存在于监视列表中。  您想将其删除吗？"
-
-#: pfemame.py:4431
-msgid "File In Watchlist"
-msgstr "文件在监视列表中"
-
-#: pfemame.py:4469
-msgid "Adding ROM {} to watchlist"
-msgstr "将 ROM {} 添加到监视列表"
-
-#: pfemame.py:4480
-msgid "WARNING: Unable to read from watchlist.dat file"
-msgstr "警告：无法读取 watchlist.dat 文件"
-
-#: pfemame.py:4490
-msgid "ERROR: Unable to write to watchlist.dat file"
-msgstr "错误：无法写入 watchlist.dat 文件"
-
-#: pfemame.py:4555
-msgid "Reading ROM {} flags"
-msgstr "读取 ROM {} 标志"
-
-#: pfemame.py:4556
-msgid "Reading ROM {} flags.  Please Wait........."
-msgstr "读取 ROM {} 标志。  请稍等........."
-
-#: pfemame.py:4647
-msgid "Completed reading ROM {} flags"
-msgstr "已完成读取 ROM {} 标志"
-
-#: pfemame.py:4950
-msgid "Verifying ROM image for {}\n"
-msgstr ""
-"正在验证 {} 的 ROM 映像\n"
-"”"
-
-#: pfemame.py:4960
-msgid "Verifying sample files for {}\n"
-msgstr ""
-"正在验证 {} 的示例文件\n"
-"”"
-
-#: pfemame.py:5061
-msgid "pfeMAME Changelog File"
-msgstr "pfeMAME 变更日志文件"
-
-#: pfemame.py:5067
-msgid ""
-"Unable to find the changelog.docx file.  Please check that it exists in the "
-"pfeMAME folder."
-msgstr "找不到changelog.docx 文件。  请检查它是否存在于 pfeMAME 文件夹中。"
-
-#: pfemame.py:5244
-msgid "Choose a directory for backup:"
-msgstr "选择备份目录："
-
-#: pfemame.py:5248 pfemame.py:5265
-msgid "Backup process canceled"
-msgstr "备份过程已取消"
-
-#: pfemame.py:5248 pfemame.py:5265 pfemame.py:5294 pfemame.py:5320
-msgid "INFORMATION"
-msgstr "信息"
-
-#: pfemame.py:5261
-msgid "Backup ROM Source Logins?"
-msgstr "备份 ROM 来源登录信息？"
-
-#: pfemame.py:5276
-msgid ""
-"Unable to copy the application files to the selected folder.  Check the "
-"folder permissions."
-msgstr "无法将应用程序文件复制到所选文件夹。  检查文件夹权限。"
-
-#: pfemame.py:5288
-msgid ""
-"Choose the backup to restore application preferences and DAT files from:"
-msgstr "选择用于恢复程序设置和 DAT 文件的备份："
-
-#: pfemame.py:5294 pfemame.py:5320
-msgid "Restore process canceled"
-msgstr "恢复过程已取消"
-
-#: pfemame.py:1458
-msgid ""
-"Restored the INI file for {} left over from an unfinished system program run"
-msgstr "已恢复 {} 的 INI 文件（上次系统程序运行未正常结束）"
-
-#: pfemame.py:1535
-msgid "ROMs Database Cache out of date"
-msgstr "ROM 数据库缓存已过期"
-
-#: pfemame.py:1538
-msgid "Don’t show this message again"
-msgstr "不再显示此消息"
-
-#: pfemame.py:1549
-msgid ""
-"Unable to check age of ROMs cache. Please check the Preferences and then "
-"refresh the ROMs cache"
-msgstr "无法检查 ROM 缓存的寿命。请检查首选项，然后刷新 ROM 缓存"
-
-#: pfemame.py:1550
-msgid "ROMs Database Cache check error"
-msgstr "ROM 数据库缓存检查错误"
-
-#: pfemame.py:1572
-msgid ""
-"Your MAME version is {mame_version} while your catver.ini file version is "
-"{catver_version}.  Suggest you find an updated copy of the catver.ini file "
-"if it is older than the MAME version."
-msgstr ""
-"您的 MAME 版本是 {mame_version}，而您的 catver.ini 文件版本是 {catver_version}。  如果 "
-"catver.ini 文件比 MAME 版本旧，建议您找到该文件的更新副本。"
-
-#: pfemame.py:1693
-msgid "{} file(s) were already in the folder and were left as they were."
-msgstr "{} 个文件已在文件夹中，保持不变。"
-
-#: pfemame.py:1695
-msgid "{} file(s) could not be copied - see the log file."
-msgstr "有 {} 个文件无法复制，请查看日志文件。"
-
-#: pfemame.py:2077
+#: pfemame.py:5953
 msgid ""
 "A newer version of pfeMAME is available.\n"
 "\n"
@@ -3565,29 +3168,834 @@ msgstr ""
 "”\n"
 "”您想立即下载并安装吗？”"
 
-#: pfemame.py:2141
+#: pfemame.py:6250
+msgid "Replace image from online..."
+msgstr "替换网上的图片..."
+
+#: pfemame.py:315
+msgid "Developer mode enabled\n"
+msgstr ""
+"开发者模式已启用\n"
+"”"
+
+#: pfemame.py:330
+msgid "Application startup complete in {:.2f} seconds"
+msgstr "应用程序启动在 {:.2f} 秒内完成"
+
+#: pfemame.py:757
+msgid "Search help: every kind of search term, with examples"
+msgstr "搜索帮助：所有搜索词类型及示例"
+
+#: pfemame.py:765 tileview.py:695
+msgid "Hide clones"
+msgstr "隐藏克隆版"
+
+#: pfemame.py:768 tileview.py:697
+msgid "Working only"
+msgstr "仅可运行"
+
+#: pfemame.py:876
+msgid "Default Preferences"
+msgstr "默认首选项"
+
+#: pfemame.py:907 pfemame.py:5064 pfemame.py:3532 pfemame.py:3550
+msgid "No Video Available"
+msgstr "没有可用视频"
+
+#: pfemame.py:950
+msgid "Click to show or hide the messages"
+msgstr "单击以显示或隐藏消息"
+
+#: pfemame.py:1242
+msgid "Toggle All"
+msgstr "全部切换"
+
+#: pfemame.py:1376
+msgid "Empty"
+msgstr "空的"
+
+#: pfemame.py:1506
+msgid ""
+"pfeMAME is a cross-platform front-end for the widely popular MAME emulation engine.\n"
+"Please read the manual for a full description of the application and how to use it.\n"
+"Please also rate pfeMAME at the SourceForge page you downloaded it from.\n"
+"For additional requests, you can email pfemame@gmail.com."
+msgstr ""
+"pfeMAME 是广泛流行的 MAME 仿真引擎的跨平台前端。\n"
+"”请阅读手册以获取应用程序的完整说明以及如何使用它。\n"
+"”还请在您下载 pfeMAME 的 SourceForge 页面上对 pfeMAME 进行评分。\n"
+"”如有其他请求，您可以发送电子邮件至 pfemame@gmail.com。”"
+
+#: pfemame.py:1654
+msgid ""
+"Restored the default.cfg file left over from an unfinished game with an "
+"inputs mapping"
+msgstr "已恢复未完成的使用输入映射的游戏遗留的 default.cfg 文件"
+
+#: pfemame.py:1821
+msgid "None of your favorites were found in the ROM folders."
+msgstr "在 ROM 文件夹中找不到任何收藏。"
+
+#: pfemame.py:1822 pfemame.py:1883
+msgid "Export Complete"
+msgstr "导出完成"
+
+#: pfemame.py:1875
+msgid "{} favorite file(s) successfully exported."
+msgstr "{} 个喜爱的文件已成功导出。"
+
+#: pfemame.py:1881
+msgid "The export was cancelled."
+msgstr "导出已取消。"
+
+#: pfemame.py:1892 pfemame.py:4468
+msgid "Unapplied FilePath changes – are you sure you wish to discard changes?"
+msgstr "未应用的文件路径更改 - 您确定要放弃更改吗？"
+
+#: pfemame.py:1893 pfemame.py:4469
+msgid "Unapplied Changes"
+msgstr "未应用的更改"
+
+#: pfemame.py:2070
+msgid "New pfeMAME.ini file created as existing one not found"
+msgstr "未找到现有文件而创建的新 pfeMAME.ini 文件"
+
+#: pfemame.py:2243
+msgid "New Version Available"
+msgstr "新版本上线"
+
+#: pfemame.py:2244 pfemame.py:2271
+msgid "Don't check for updates on startup"
+msgstr "启动时不检查更新"
+
+#: pfemame.py:2283
+msgid "Checking for Software Updates"
+msgstr "检查软件更新"
+
+#: pfemame.py:2286
+msgid "Checking for software update - requesting data from sourceforge"
+msgstr "检查软件更新 - 从 sourceforge 请求数据"
+
+#: pfemame.py:2595 rominfo.py:363 xmlinfo.py:423
+msgid "Unable to open the clipboard"
+msgstr "无法打开剪贴板"
+
+#: pfemame.py:2595 pfemame.py:2386
+msgid "Error"
+msgstr "错误"
+
+#: pfemame.py:2658
+msgid "File Already Exists"
+msgstr "文件已存在"
+
+#: pfemame.py:2708 preferences.py:151
+msgid ""
+"Unable to find the MAME executable path.  Check the file path settings."
+msgstr "无法找到 MAME 可执行路径。  检查文件路径设置。"
+
+#: pfemame.py:2791
+msgid "The ROMs database is already being rebuilt - please wait"
+msgstr "ROM 数据库已在重建中，请稍候"
+
+#: pfemame.py:2893
+msgid "Cancelling the ROMs database rebuild..."
+msgstr "正在取消重建 ROM 数据库..."
+
+#: pfemame.py:2942
+msgid ""
+"No MAME upgrade has been recorded yet.  The list of new, now-working and "
+"removed machines is made the first time the ROMs database is rebuilt after "
+"MAME is updated."
+msgstr "尚未记录任何 MAME 升级。  新增、现已可用和已移除机器的列表会在 MAME 更新后首次重建 ROM 数据库时生成。"
+
+#: pfemame.py:2957 software_browser.py:247 software_browser.py:256
+msgid "Software Lists"
+msgstr "软件列表"
+
+#: pfemame.py:3005
+msgid "ERROR WITH MAME XML"
+msgstr "MAME XML 错误"
+
+#: pfemame.py:3032
+msgid ""
+"Errors detected when building ROMs database.  Check the build_errors.txt "
+"file."
+msgstr "构建 ROM 数据库时检测到错误。  检查 build_errors.txt 文件。"
+
+#: pfemame.py:3039
+msgid ""
+"Errors were detected when building the ROMs database.  Please check the "
+"build_errors.txt file for information."
+msgstr "构建 ROM 数据库时检测到错误。  请检查 build_errors.txt 文件以获取信息。"
+
+#: pfemame.py:3041
+msgid "Errors during Database Build"
+msgstr "数据库构建期间的错误"
+
+#: pfemame.py:3084
+msgid "Completed reading the temporary ROMs database file"
+msgstr "完成读取临时 ROM 数据库文件"
+
+#: pfemame.py:3324
+msgid "Go to: {}"
+msgstr "转到：{}"
+
+#: pfemame.py:3391
+msgid "Are you sure you want to remove {} from favorites?"
+msgstr "您确定要从收藏夹中删除 {} 吗？"
+
+#: pfemame.py:3412
+msgid "ERROR: Unable to find the favorites.dat file in the pfemame folder"
+msgstr "错误：无法在 pfemame 文件夹中找到 favorites.dat 文件"
+
+#: pfemame.py:3421
+msgid "Romset {} removed from favorites"
+msgstr "Romset {}已从收藏夹中删除"
+
+#: pfemame.py:3472
+msgid "ERROR: Unable to find the watchlist.dat file in the pfeMAME folder"
+msgstr "错误：无法在 pfeMAME 文件夹中找到 watchlist.dat 文件"
+
+#: pfemame.py:3481
+msgid "Romset {} removed from watchlist"
+msgstr "Romset {} 从监视列表中删除"
+
+#: pfemame.py:3673 pfemame.py:5897
+msgid "No image folders are configured"
+msgstr "没有配置图像文件夹"
+
+#: pfemame.py:3678 pfemame.py:3839 pfemame.py:5902
+msgid "Select a ROM first"
+msgstr "首先选择一个ROM"
+
+#: pfemame.py:3749
+msgid "No suitable images were found online for this ROM."
+msgstr "在网上没有找到适合此 ROM 的图像。"
+
+#: pfemame.py:3750
+msgid "No Images Found"
+msgstr "未找到图像"
+
+#: pfemame.py:3753
+msgid "Select a {0} image for {1}"
+msgstr "为 {1} 选择 {0} 图像"
+
+#: pfemame.py:3784 pfemame.py:5922
+msgid "Replace Existing Image"
+msgstr "替换现有图像"
+
+#: pfemame.py:3832
+msgid "No ROM folder (rompath) is configured"
+msgstr "未配置 ROM 文件夹（rompath）"
+
+#: pfemame.py:3833
+msgid ""
+"No ROM folder is configured in mame.ini (rompath), so the ROM cannot be "
+"saved."
+msgstr "mame.ini（rompath）中没有配置ROM文件夹，因此无法保存ROM。"
+
+#: pfemame.py:3834
+msgid "No ROM Folder"
+msgstr "没有 ROM 文件夹"
+
+#: pfemame.py:4043
+msgid "No downloadable ROM ZIP was found online for this ROM."
+msgstr "在网上找不到该 ROM 的可下载 ROM ZIP。"
+
+#: pfemame.py:4044
+msgid "No ROM Found"
+msgstr "未找到 ROM"
+
+#: pfemame.py:4051
+msgid "Select a ROM ZIP to download for {}"
+msgstr "选择要下载 {} 的 ROM ZIP"
+
+#: pfemame.py:4096
+msgid "Replace Existing ROM"
+msgstr "替换现有 ROM"
+
+#: pfemame.py:4163
+msgid "ROM download cancelled"
+msgstr "ROM 下载已取消"
+
+#: pfemame.py:4171 pfemame.py:3777
+msgid "Download Failed"
+msgstr "下载失败"
+
+#: pfemame.py:4210
+msgid ""
+"I am having trouble finding a ROM to play that exists. Do you actually have "
+"any?"
+msgstr "我无法找到可用的 ROM 来玩。你真的有吗？"
+
+#: pfemame.py:4316
+msgid "Tried running a ROM without a file name selected"
+msgstr "尝试在未选择文件名的情况下运行 ROM"
+
+#: pfemame.py:4686 tileview.py:993
+msgid "ROM set {} added to favorites"
+msgstr "ROM 集 {} 已添加到收藏夹"
+
+#: pfemame.py:4709
+msgid "You cannot add a favourite file to the watchlist"
+msgstr "您无法将收藏夹文件添加到监视列表"
+
+#: pfemame.py:4710
+msgid "ERROR - Already Favourite"
+msgstr "错误 - 已收藏"
+
+#: pfemame.py:4738
+msgid "ROM set {} added to watchlist"
+msgstr "ROM 集 {} 已添加到监视列表"
+
+#: pfemame.py:5064 pfemame.py:3539
+msgid "Video Available - Click to Play"
+msgstr "视频可用 - 点击播放"
+
+#: pfemame.py:5227
+msgid "WARNING:  The MAME samples folder has not been set in filepaths\n"
+msgstr ""
+"警告：MAME 示例文件夹尚未在文件路径中设置\n"
+"”"
+
+#: pfemame.py:5283
+msgid "MAME Controls"
+msgstr "MAME 控制"
+
+#: pfemame.py:5292
+msgid "pfeMAME Log File"
+msgstr "pfeMAME 日志文件"
+
+#: pfemame.py:5337
+msgid ""
+"Unable to find the pfeMAME_Manual.pdf file!  Please check that it exists in "
+"the pfeMAME folder."
+msgstr "找不到 pfeMAME_Manual.pdf 文件！  请检查它是否存在于 pfeMAME 文件夹中。"
+
+#: pfemame.py:5367
+msgid ""
+"pfeMAME could not find out which version of MAME you have, so the artwork "
+"files cannot be checked.  Please check the path to the MAME executable in "
+"the File Paths window."
+msgstr "pfeMAME 无法确定您的 MAME 版本，因此无法检查图稿文件。  请在“文件路径”窗口中检查 MAME 可执行文件的路径。"
+
+#: pfemame.py:5369
+msgid "Unknown MAME Version"
+msgstr "未知的 MAME 版本"
+
+#: pfemame.py:5374
+msgid "Incorrect Mame Version"
+msgstr "Mame 版本不正确"
+
+#: pfemame.py:5380
+msgid ""
+"No artwork folder was found.  Please set the Artwork folder in the File "
+"Paths window."
+msgstr "未找到图稿文件夹。  请在“文件路径”窗口中设置图稿文件夹。"
+
+#: pfemame.py:5419
+msgid "Please set a valid Inputs folder under the File Paths"
+msgstr "请在文件路径下设置有效的输入文件夹"
+
+#: pfemame.py:5558
+msgid "Application preferences and DAT files backed up to {path}"
+msgstr "应用程序首选项和 DAT 文件备份到 {path}"
+
+#: pfemame.py:5585 pfemame.py:5606
+msgid ""
+"Unable to restore the preferences and DAT files from the selected folder.  "
+"Check this is the correct folder and check folder & file permissions."
+msgstr "无法从所选文件夹中恢复首选项和 DAT 文件。  检查这是正确的文件夹并检查文件夹和文件权限。"
+
+#: pfemame.py:5594
+msgid "Restore"
+msgstr "恢复"
+
+#: pfemame.py:5611
+msgid "Application preferences and DAT files restored from {path}"
+msgstr "从 {path} 恢复的应用程序首选项和 DAT 文件"
+
+#: pfemame.py:5767
+msgid "ERROR - cant write map file"
+msgstr "错误 - 无法写入地图文件"
+
+#: pfemame.py:5785
+msgid ""
+"Unable to reset the INI file as the INI folder has not been correctly "
+"defined\n"
+msgstr ""
+"无法重置 INI 文件，因为 INI 文件夹尚未正确定义\n"
+"”"
+
+#: pfemame.py:6083 pfemame_ribbon_bar.py:585
+msgid "Play ROM"
+msgstr "播放ROM"
+
+#: pfemame.py:6083 tileview.py:829
+msgid "Play the selected ROM"
+msgstr "播放选定的 ROM"
+
+#: pfemame.py:6084
+msgid "Play ROM with MAME rather than alternate engine"
+msgstr "使用 MAME 而不是备用引擎播放 ROM"
+
+#: pfemame.py:6085
+msgid "Play the selected ROM with MAME"
+msgstr "使用 MAME 播放选定的 ROM"
+
+#: pfemame.py:6086
+msgid "Play ROM without softlist HASH support"
+msgstr "在没有软列表 HASH 支持的情况下播放 ROM"
+
+#: pfemame.py:6087
+msgid ""
+"Play the system program directly without using the softwarelist HASH file"
+msgstr "直接播放系统程序，不使用softwarelist HASH文件"
+
+#: pfemame.py:6089
+msgid "Play with options..."
+msgstr "带选项游玩..."
+
+#: pfemame.py:6090 pfemame_ribbon_bar.py:600
+msgid "Start with a saved state, record or play back inputs, or save a video"
+msgstr "从已保存的状态开始、录制或回放输入，或保存视频"
+
+#: pfemame.py:6093
+msgid "ROM information"
+msgstr "ROM信息"
+
+#: pfemame.py:6093
+msgid "Information on the selected ROM"
+msgstr "有关所选 ROM 的信息"
+
+#: pfemame.py:6094
+msgid "View media types"
+msgstr "查看媒体类型"
+
+#: pfemame.py:6094
+msgid "View supported media types"
+msgstr "查看支持的媒体类型"
+
+#: pfemame.py:6096
+msgid "Browse software lists..."
+msgstr "浏览软件列表..."
+
+#: pfemame.py:6097
+msgid "Browse all the software MAME knows for this system, and what you have"
+msgstr "浏览 MAME 已知的此系统全部软件，以及您拥有的软件"
+
+#: pfemame.py:6098
+msgid "Analyse XML info"
+msgstr "分析 XML 信息"
+
+#: pfemame.py:6098
+msgid "Check XML info for this program"
+msgstr "检查该程序的 XML 信息"
+
+#: pfemame.py:6101 tileview.py:831
+msgid "Add to favorites"
+msgstr "添加到收藏夹"
+
+#: pfemame.py:6101
+msgid "Add ROM to favorites"
+msgstr "将 ROM 添加到收藏夹"
+
+#: pfemame.py:6102 tileview.py:831
+msgid "Remove from favorites"
+msgstr "从收藏夹中删除"
+
+#: pfemame.py:6102
+msgid "Remove ROM from favorites"
+msgstr "从收藏夹中删除 ROM"
+
+#: pfemame.py:6103
+msgid "Add to watchlist"
+msgstr "添加到监视列表"
+
+#: pfemame.py:6103
+msgid "Add ROM to watch list"
+msgstr "将 ROM 添加到监视列表"
+
+#: pfemame.py:6104
+msgid "Remove from watchlist"
+msgstr "从监视列表中删除"
+
+#: pfemame.py:6104
+msgid "Remove ROM from watch list"
+msgstr "从监视列表中删除 ROM"
+
+#: pfemame.py:6105
+msgid "Set ROM rating..."
+msgstr "设置 ROM 评级..."
+
+#: pfemame.py:6105
+msgid "Set star rating for this ROM"
+msgstr "设置此 ROM 的星级"
+
+#: pfemame.py:6108
+msgid "ROM preferences"
+msgstr "ROM 偏好设置"
+
+#: pfemame.py:6108
+msgid "Set MAME preferences for this ROM"
+msgstr "为此 ROM 设置 MAME 首选项"
+
+#: pfemame.py:6110
+msgid "Copy controller mapping to this ROM"
+msgstr "将控制器映射复制到此 ROM"
+
+#: pfemame.py:6111
+msgid "Copy default.cfg to this ROM for per-ROM input mapping"
+msgstr "将 default.cfg 复制到此 ROM 以进行每个 ROM 输入映射"
+
+#: pfemame.py:6112
+msgid "Reset INI file"
+msgstr "重置 INI 文件"
+
+#: pfemame.py:6112
+msgid "Reset the INI config file for this program"
+msgstr "重置该程序的 INI 配置文件"
+
+#: pfemame.py:6116
+msgid "Verify ROM"
+msgstr "验证ROM"
+
+#: pfemame.py:6116
+msgid "Verify the integrity of the selected ROM"
+msgstr "验证所选 ROM 的完整性"
+
+#: pfemame.py:6118
+msgid "Search for ROM online..."
+msgstr "在线搜索 ROM..."
+
+#: pfemame.py:6119
+msgid ""
+"Search online for this ROM's ZIP file and download it to the ROMs folder"
+msgstr "在线搜索该 ROM 的 ZIP 文件并将其下载到 ROMs 文件夹"
+
+#: pfemame.py:499
+msgid ""
+"{emulator} games are run by {emulator}, not MAME, so this option is not "
+"available for them"
+msgstr "{emulator} 游戏由 {emulator} 运行，而不是 MAME，因此此选项不适用于它们"
+
+#: pfemame.py:1765
+msgid "MAME and catver version mismatch"
+msgstr "MAME 和 catver 版本不匹配"
+
+#: pfemame.py:1768
+msgid "Don't show this message again"
+msgstr "不再显示此消息"
+
+#: pfemame.py:1814
+msgid "Choose a path to export the file to"
+msgstr "选择导出文件的路径"
+
+#: pfemame.py:1833
+msgid "Export Favorites"
+msgstr "导出收藏"
+
+#: pfemame.py:1855
+msgid "Exporting favorite {number} of {count}: {name}"
+msgstr "正在导出收藏 {number} / {count}：{name}"
+
+#: pfemame.py:1926
+msgid ""
+"A setting has been changed that will only take effect when pfeMAME is "
+"restarted.  Would you like it to restart now?"
+msgstr "已更改的设置仅在重新启动 pfeMAME 时生效。  您希望现在重新启动吗？"
+
+#: pfemame.py:2287
+msgid "Checking for software update\n"
+msgstr ""
+"正在检查软件更新\n"
+"”"
+
+#: pfemame.py:2540
+msgid "Please set up a valid Videos folder in Filepaths"
+msgstr "请在文件路径中设置有效的视频文件夹"
+
+#: pfemame.py:2552
+msgid ""
+"It doesn't look like there are any valid video files in the Video folder"
+msgstr "视频文件夹中似乎没有任何有效的视频文件"
+
+#: pfemame.py:2666
+msgid "Trying to save clipboard image as file {}"
+msgstr "正在尝试将剪贴板图像保存为文件 {}"
+
+#: pfemame.py:3002
+msgid ""
+"ERROR:  Can't read XML cache file and unable to get MAME to create a new "
+"one.  Check that the MAME executable is working correctly and the MAME path "
+"is correct in FilePaths."
+msgstr ""
+"错误：无法读取 XML 缓存文件，并且无法让 MAME 创建新文件。  检查 MAME 可执行文件是否正常工作以及 FilePaths 中的 MAME "
+"路径是否正确。"
+
+#: pfemame.py:3048
+msgid "ROMs database refresh completed in {} seconds."
+msgstr "ROM 数据库刷新在 {} 秒内完成。"
+
+#: pfemame.py:3079
+msgid "The ROMs database is empty. Forcing full rebuild."
+msgstr "ROM 数据库为空。将强制完全重建。"
+
+#: pfemame.py:3161
+msgid "Unable to write the temporary ROMs database file"
+msgstr "无法写入临时 ROM 数据库文件"
+
+#: pfemame.py:3210
+msgid ""
+"Parsing error in the catver.ini file. Please revert to a previous version."
+msgstr "catver.ini 文件中的解析错误。请恢复到以前的版本。"
+
+#: pfemame.py:3448
+msgid "Are you sure you want to remove {} from watchlist?"
+msgstr "您确定要从监视列表中删除 {} 吗？"
+
+#: pfemame.py:3532
+msgid "Video Playback Disabled"
+msgstr "视频播放已禁用"
+
+#: pfemame.py:3708
+msgid "Searching online for {} images..."
+msgstr "在线搜索 {} 图像..."
+
+#: pfemame.py:3709
+msgid "Searching online for {0} images for \"{1}\"\n"
+msgstr "Searching online for {0} images for \"{1}\"\n"
+
+#: pfemame.py:3773
+msgid "Failed to download the selected image\n"
+msgstr "Failed to download the selected image\n"
+
+#: pfemame.py:3776
+msgid "The selected image could not be downloaded."
+msgstr "无法下载所选图像。"
+
+#: pfemame.py:3800 pfemame.py:5936
+msgid "Save Failed"
+msgstr "保存失败"
+
+#: pfemame.py:3805 pfemame.py:5941
+msgid "Saved new image to {}\n"
+msgstr "Saved new image to {}\n"
+
+#: pfemame.py:3863
+msgid "Searching online for ROM \"{}\"..."
+msgstr "在线搜索 ROM“{}”..."
+
+#: pfemame.py:3864
+msgid "Searching online for ROM \"{0}\" ({1})\n"
+msgstr "Searching online for ROM \"{0}\" ({1})\n"
+
+#: pfemame.py:3912
+msgid "Online ROM search for \"{}\" cancelled\n"
+msgstr "ROM“{}”的在线搜索已取消\n"
+
+#: pfemame.py:3970
+msgid "Downloading result {number} of {count} from {source} to check it"
+msgstr "正在从 {source} 下载第 {number}/{count} 个结果以进行检查"
+
+#: pfemame.py:3996
+msgid "Checking result {number} of {count} with MAME"
+msgstr "正在用 MAME 检查第 {number}/{count} 个结果"
+
+#: pfemame.py:4102
+msgid "Saving ROM {}..."
+msgstr "正在保存 ROM {}..."
+
+#: pfemame.py:4114
+msgid "Downloading {file_name} from {source} ({done} of {total})"
+msgstr "正在从 {source} 下载 {file_name} ({done} / {total})"
+
+#: pfemame.py:4174
+msgid "Downloaded ROM to {}\n"
+msgstr "下载ROM到{}\n"
+
+#: pfemame.py:4320
+msgid "System {rom} started with program {program} selected"
+msgstr "系统 {rom} 启动并选择了程序 {program}"
+
+#: pfemame.py:4323
+msgid "Romset {} started"
+msgstr "Romset {} 已启动"
+
+#: pfemame.py:4479
+msgid "Application Ended after {}"
+msgstr "应用程序在 {} 之后结束"
+
+#: pfemame.py:4552
+msgid "Updating number of runs info for ROM {}"
+msgstr "更新 ROM {} 的运行次数信息"
+
+#: pfemame.py:4572
+msgid "ERROR: Unable to write to runs.dat file"
+msgstr "错误：无法写入 running.dat 文件"
+
+#: pfemame.py:4628
+msgid "Romset {} rating updated"
+msgstr "Romset {} 评级已更新"
+
+#: pfemame.py:4653
+msgid "Adding ROM {} to favorites"
+msgstr "将 ROM {} 添加到收藏夹"
+
+#: pfemame.py:4665 tileview.py:995
+msgid "ERROR: Unable to write to favorites.dat file"
+msgstr "错误：无法写入 favorites.dat 文件"
+
+#: pfemame.py:4673
+msgid ""
+"The selected ROM currently exists in the watchlist.  Would you like it "
+"removed?"
+msgstr "所选 ROM 当前存在于监视列表中。  您想将其删除吗？"
+
+#: pfemame.py:4675
+msgid "File In Watchlist"
+msgstr "文件在监视列表中"
+
+#: pfemame.py:4713
+msgid "Adding ROM {} to watchlist"
+msgstr "将 ROM {} 添加到监视列表"
+
+#: pfemame.py:4724
+msgid "WARNING: Unable to read from watchlist.dat file"
+msgstr "警告：无法读取 watchlist.dat 文件"
+
+#: pfemame.py:4734
+msgid "ERROR: Unable to write to watchlist.dat file"
+msgstr "错误：无法写入 watchlist.dat 文件"
+
+#: pfemame.py:4799
+msgid "Reading ROM {} flags"
+msgstr "读取 ROM {} 标志"
+
+#: pfemame.py:4800
+msgid "Reading ROM {} flags.  Please Wait........."
+msgstr "读取 ROM {} 标志。  请稍等........."
+
+#: pfemame.py:4891
+msgid "Completed reading ROM {} flags"
+msgstr "已完成读取 ROM {} 标志"
+
+#: pfemame.py:5205
+msgid "Verifying ROM image for {}\n"
+msgstr ""
+"正在验证 {} 的 ROM 映像\n"
+"”"
+
+#: pfemame.py:5215
+msgid "Verifying sample files for {}\n"
+msgstr ""
+"正在验证 {} 的示例文件\n"
+"”"
+
+#: pfemame.py:5320
+msgid "pfeMAME Changelog File"
+msgstr "pfeMAME 变更日志文件"
+
+#: pfemame.py:5326
+msgid ""
+"Unable to find the changelog.docx file.  Please check that it exists in the "
+"pfeMAME folder."
+msgstr "找不到changelog.docx 文件。  请检查它是否存在于 pfeMAME 文件夹中。"
+
+#: pfemame.py:5521
+msgid "Choose a directory for backup:"
+msgstr "选择备份目录："
+
+#: pfemame.py:5525 pfemame.py:5542
+msgid "Backup process canceled"
+msgstr "备份过程已取消"
+
+#: pfemame.py:5525 pfemame.py:5542 pfemame.py:5571 pfemame.py:5597
+msgid "INFORMATION"
+msgstr "信息"
+
+#: pfemame.py:5538
+msgid "Backup ROM Source Logins?"
+msgstr "备份 ROM 来源登录信息？"
+
+#: pfemame.py:5553
+msgid ""
+"Unable to copy the application files to the selected folder.  Check the "
+"folder permissions."
+msgstr "无法将应用程序文件复制到所选文件夹。  检查文件夹权限。"
+
+#: pfemame.py:5565
+msgid ""
+"Choose the backup to restore application preferences and DAT files from:"
+msgstr "选择用于恢复程序设置和 DAT 文件的备份："
+
+#: pfemame.py:5571 pfemame.py:5597
+msgid "Restore process canceled"
+msgstr "恢复过程已取消"
+
+#: pfemame.py:1647
+msgid ""
+"Restored the INI file for {} left over from an unfinished system program run"
+msgstr "已恢复 {} 的 INI 文件（上次系统程序运行未正常结束）"
+
+#: pfemame.py:1719
+msgid "ROMs Database Cache out of date"
+msgstr "ROM 数据库缓存已过期"
+
+#: pfemame.py:1722
+msgid "Don’t show this message again"
+msgstr "不再显示此消息"
+
+#: pfemame.py:1733
+msgid ""
+"Unable to check age of ROMs cache. Please check the Preferences and then "
+"refresh the ROMs cache"
+msgstr "无法检查 ROM 缓存的寿命。请检查首选项，然后刷新 ROM 缓存"
+
+#: pfemame.py:1734
+msgid "ROMs Database Cache check error"
+msgstr "ROM 数据库缓存检查错误"
+
+#: pfemame.py:1756
+msgid ""
+"Your MAME version is {mame_version} while your catver.ini file version is "
+"{catver_version}.  Suggest you find an updated copy of the catver.ini file "
+"if it is older than the MAME version."
+msgstr ""
+"您的 MAME 版本是 {mame_version}，而您的 catver.ini 文件版本是 {catver_version}。  如果 "
+"catver.ini 文件比 MAME 版本旧，建议您找到该文件的更新副本。"
+
+#: pfemame.py:1877
+msgid "{} file(s) were already in the folder and were left as they were."
+msgstr "{} 个文件已在文件夹中，保持不变。"
+
+#: pfemame.py:1879
+msgid "{} file(s) could not be copied - see the log file."
+msgstr "有 {} 个文件无法复制，请查看日志文件。"
+
+#: pfemame.py:2303
 msgid "Connection timed out - server is taking too long to respond"
 msgstr "连接超时 - 服务器响应时间过长"
 
-#: pfemame.py:2144
+#: pfemame.py:2306
 msgid "Unable to access network connection or update version file not found"
 msgstr "无法访问网络连接或找不到更新版本文件"
 
-#: pfemame.py:2152
+#: pfemame.py:2314
 msgid "Trying to calculate version"
 msgstr "尝试计算版本"
 
-#: pfemame.py:2165
+#: pfemame.py:2329
 msgid "You already have the latest version"
 msgstr "您已经拥有最新版本"
 
-#: pfemame.py:2490
+#: pfemame.py:2656
 msgid ""
 "The file name {}.png already exists in the Snapshots folder.  Would you like"
 " to continue?"
 msgstr "截图文件夹中已存在文件 {}.png。要继续吗？"
 
-#: pfemame.py:2759
+#: pfemame.py:2927
 msgid ""
 "{}\n"
 "\n"
@@ -3597,35 +4005,43 @@ msgstr ""
 "\n"
 "要查看列表吗？"
 
-#: pfemame.py:2788
+#: pfemame.py:2956
 msgid "{} is not a system with software lists."
 msgstr "{} 不是带有软件列表的系统。"
 
-#: pfemame.py:2852 pfemame.py:4887
+#: pfemame.py:3022 pfemame.py:5140
 msgid "ERROR:  "
 msgstr "错误：  "
 
-#: pfemame.py:2867
+#: pfemame.py:3037
 msgid "Unable to write to the build_errors.txt file"
 msgstr "Unable to write to the build_errors.txt file"
 
-#: pfemame.py:3026
-msgid ""
-"Unable to read the catver.ini file. Please check file and folder "
-"permissions."
-msgstr "无法读取 catver.ini 文件。请检查文件和文件夹权限。"
+#: pfemame.py:3072
+msgid "No saved ROMs database was found, so a new one will be built"
+msgstr "未找到已保存的 ROM 数据库，将新建一个"
 
-#: pfemame.py:3028
+#: pfemame.py:3213
 msgid ""
 "Cannot find the catver.ini file. Please check file path settings.  All ROMs "
 "will default to Not Classified."
 msgstr "找不到 catver.ini 文件。请检查文件路径设置。  所有 ROM 将默认为未分类”。"
 
-#: pfemame.py:3523
+#: pfemame.py:3216
+msgid ""
+"Unable to read the catver.ini file. Please check file and folder "
+"permissions."
+msgstr "无法读取 catver.ini 文件。请检查文件和文件夹权限。"
+
+#: pfemame.py:3321
+msgid "No ROM name starts with \"{}\""
+msgstr "没有以“{}”开头的 ROM 名称"
+
+#: pfemame.py:3748
 msgid "No online images were found for \"{}\"\n"
 msgstr "No online images were found for \"{}\"\n"
 
-#: pfemame.py:3558
+#: pfemame.py:3783
 msgid ""
 "An image already exists at:\n"
 "{}\n"
@@ -3637,11 +4053,11 @@ msgstr ""
 "\n"
 "将其替换为所选图像？"
 
-#: pfemame.py:3815
+#: pfemame.py:4042
 msgid "No online ROM downloads were found for \"{}\"\n"
 msgstr "No online ROM downloads were found for \"{}\"\n"
 
-#: pfemame.py:3868
+#: pfemame.py:4095
 msgid ""
 "A ROM already exists at:\n"
 "{}\n"
@@ -3653,19 +4069,19 @@ msgstr ""
 "\n"
 "用下载的ROM替换它？"
 
-#: pfemame.py:3905
+#: pfemame.py:4132
 msgid "Downloading {file_name} from {source}"
 msgstr "正在从 {source} 下载 {file_name}"
 
-#: pfemame.py:3935
+#: pfemame.py:4162
 msgid "Download of ROM \"{}\" cancelled\n"
 msgstr "ROM“{}”的下载已取消\n"
 
-#: pfemame.py:3940
+#: pfemame.py:4167
 msgid "Failed to download ROM \"{}\"\n"
 msgstr "Failed to download ROM \"{}\"\n"
 
-#: pfemame.py:3943
+#: pfemame.py:4170
 msgid ""
 "The ROM could not be downloaded:\n"
 "{}"
@@ -3673,41 +4089,41 @@ msgstr ""
 "ROM无法下载：\n"
 "{}"
 
-#: pfemame.py:4363
+#: pfemame.py:4607
 msgid "Romset {rom} rated as {stars} stars"
 msgstr "Romset {rom} 评为 {stars} 星"
 
-#: pfemame.py:4594
+#: pfemame.py:4838
 msgid "Unsupported data file: {}"
 msgstr "不支持的数据文件：{}"
 
-#: pfemame.py:4644
+#: pfemame.py:4888
 msgid ""
 "{count} error(s) found in {file} file.  See logfile.log for more "
 "information.\n"
 msgstr "在 {file} 文件中发现 {count} 错误。  有关详细信息，请参阅 logfile.log。\n"
 
-#: pfemame.py:4985
+#: pfemame.py:5242
 msgid "Media types associated with ROM {}:\n"
 msgstr ""
 "与 ROM {} 关联的媒体类型：\n"
 "”"
 
-#: pfemame.py:5113
+#: pfemame.py:5372
 msgid ""
 "The artwork files can only be updated for MAME {minimum} or newer.  You have"
 " MAME {version}."
 msgstr "只能为 MAME {minimum} 或更高版本更新图稿文件。  您的 MAME 版本是 {version}。"
 
-#: pfemame.py:5191
+#: pfemame.py:5450
 msgid "Recording playback for the rom using {}"
 msgstr "使用 {} 为 ROM 录制播放"
 
-#: pfemame.py:5192
+#: pfemame.py:5451
 msgid "Playing the rom using recorded input from {}"
 msgstr "使用来自 {} 的录制输入播放 ROM"
 
-#: pfemame.py:5314
+#: pfemame.py:5591
 msgid ""
 "The following files will be restored, replacing your current ones:\n"
 "\n"
@@ -3725,17 +4141,17 @@ msgstr ""
 "\n"
 "继续吗？"
 
-#: pfemame.py:5474
+#: pfemame.py:5760
 msgid "Configuration file copied across for ROM file {}\n"
 msgstr ""
 "为 ROM 文件 {} 复制配置文件\n"
 "”"
 
-#: pfemame.py:5475
+#: pfemame.py:5761
 msgid "Configuration file copied to Mapping folder for ROM file {}"
 msgstr "配置文件已复制到 ROM 文件 {} 的映射文件夹"
 
-#: pfemame.py:5477
+#: pfemame.py:5763
 msgid ""
 "I am unable to write the {}.map file into the Mapping folder.  Check the "
 "folder permissions and that the folder and files within are not Read Only or"
@@ -3745,27 +4161,27 @@ msgstr ""
 "我无法将 {}.map 文件写入 Mapping 文件夹。  检查文件夹权限，并确保其中的文件夹和文件不是只读或写保护。  在 Linux "
 "下检查每个人是否都有写入文件/文件夹的权限。"
 
-#: pfemame.py:5522
+#: pfemame.py:5809
 msgid "INI file for system program \"{}\" removed\n"
 msgstr "系统程序“{}”的 INI 文件已删除\n"
 
-#: pfemame.py:5524
+#: pfemame.py:5811
 msgid "INI file for ROM \"{}\" removed\n"
 msgstr "ROM“{}”的 INI 文件已删除\n"
 
-#: pfemame.py:5527
+#: pfemame.py:5814
 msgid "No INI file for system program \"{}\" exists so it can’t be removed\n"
 msgstr "系统程序“{}”的 INI 文件不存在，因此无法删除\n"
 
-#: pfemame.py:5529
+#: pfemame.py:5816
 msgid "No INI file for ROM \"{}\" exists so it can’t be removed\n"
 msgstr "ROM“{}”的 INI 文件不存在，因此无法删除\n"
 
-#: pfemame.py:5620
+#: pfemame.py:5909
 msgid "{} is not a valid image file\n"
 msgstr "{} 不是有效的图像文件\n"
 
-#: pfemame.py:5632
+#: pfemame.py:5921
 msgid ""
 "An image already exists at:\n"
 "{}\n"
@@ -3777,7 +4193,7 @@ msgstr ""
 "\n"
 "用拖放的图像替换吗？"
 
-#: pfemame.py:1645
+#: pfemame.py:1829
 msgid ""
 "{existing} of the {count} favorite file(s) are already in the folder.  Replace them?\n"
 "\n"
@@ -3787,11 +4203,11 @@ msgstr ""
 "\n"
 "“是”将替换它们，“否”只复制其他文件。"
 
-#: pfemame.py:2156
+#: pfemame.py:2318
 msgid "New pfeMAME version exists"
 msgstr "存在新的 pfeMAME 版本"
 
-#: pfemame.py:2222
+#: pfemame.py:2386
 msgid ""
 "Failed to launch updater:\n"
 "{}"
@@ -3799,19 +4215,23 @@ msgstr ""
 "无法启动更新程序：\n"
 "{}"
 
-#: pfemame.py:2273
+#: pfemame.py:2437
 msgid "Unable to write to the categories.dat file: {}"
 msgstr "无法写入 categories.dat 文件：{}"
 
-#: pfemame.py:2573
+#: pfemame.py:2741
 msgid "{} Preferences"
 msgstr "{} 偏好设置"
 
-#: pfemame.py:3571 pfemame.py:5644
+#: pfemame.py:3094
+msgid "The saved ROMs database could not be read, so a new one will be built"
+msgstr "无法读取已保存的 ROM 数据库，将新建一个"
+
+#: pfemame.py:3796 pfemame.py:5933
 msgid "Failed to save the image to {}\n"
 msgstr "Failed to save the image to {}\n"
 
-#: pfemame.py:3574 pfemame.py:5646
+#: pfemame.py:3799 pfemame.py:5935
 msgid ""
 "The image could not be saved to:\n"
 "{}"
@@ -3819,30 +4239,30 @@ msgstr ""
 "图像无法保存到：\n"
 "{}"
 
-#: pfemame.py:3754
+#: pfemame.py:3981
 msgid ""
 "Downloading result {number} of {count} from {source} ({done} of {total})"
 msgstr "正在从 {source} 下载第 {number}/{count} 个结果 ({done} / {total})"
 
-#: pfemame.py:4641
+#: pfemame.py:4885
 msgid "WARNING: {} file does not exist"
 msgstr "警告：{} 文件不存在"
 
-#: pfemame.py:5094
+#: pfemame.py:5353
 msgid ""
 "Sorry, but I was unable to open the pfeMAME manual. Please open it manually:"
 " {}"
 msgstr "抱歉，我无法打开 pfeMAME 手册。请手动打开它：{}"
 
-#: pfemame.py:5176
+#: pfemame.py:5435
 msgid "Create the file for recording inputs for {}"
 msgstr "创建用于记录 {} 输入的文件"
 
-#: pfemame.py:5177
+#: pfemame.py:5436
 msgid "Select the file to play back inputs for {}"
 msgstr "选择要回放 {} 输入的文件"
 
-#: pfemame.py:5258
+#: pfemame.py:5535
 msgid ""
 "Include your saved online ROM source logins ({}) in the backup?\n"
 "\n"
@@ -3852,75 +4272,75 @@ msgstr ""
 "\n"
 "这些信息只是经过混淆而非加密，任何拥有备份文件和 pfeMAME 的人都可以恢复它们。"
 
-#: pfemame.py:5290
+#: pfemame.py:5567
 msgid "pfeMAME backup"
 msgstr "pfeMAME 备份"
 
-#: pfemame.py:5291
+#: pfemame.py:5568
 msgid "Older backup folder"
 msgstr "旧版备份文件夹"
 
-#: pfemame.py:5518
+#: pfemame.py:5805
 msgid "Unable to remove the INI file {path}: {error}\n"
 msgstr "无法删除 INI 文件 {path}：{error}\n"
 
-#: pfemame.py:1533
+#: pfemame.py:1717
 msgid ""
 "The database cache is {} days old. I suggest you refresh the ROMs database "
 "cache manually."
 msgstr "数据库缓存已存在 {} 天。我建议您手动刷新 ROM 数据库缓存。"
 
-#: pfemame.py:3324 pfemame.py:2332
+#: pfemame.py:3546 pfemame.py:2496
 msgid "Auto loading video in {} seconds"
 msgstr "{} 秒后自动加载视频"
 
-#: pfemame.py:4375
+#: pfemame.py:4619
 msgid "WARNING: Failed to read {}"
 msgstr "警告：无法读取 {}"
 
-#: pfemame.py:4382
+#: pfemame.py:4626
 msgid "ERROR: Unable to write to {}"
 msgstr "错误：无法写入 {}"
 
-#: pfemame.py:4637
+#: pfemame.py:4881
 msgid ""
 "A file name called {rom} in the {file} file does not exist in the MAME ROM "
 "list"
 msgstr "{file} 文件中名为 {rom} 的文件名在 MAME ROM 列表中不存在"
 
-#: pfemame.py:4885
+#: pfemame.py:5138
 msgid "The snapshot image {} could not be loaded.  It may be corrupted."
 msgstr "无法加载图像 {}。它可能已损坏。"
 
-#: pfemame.py:2172
+#: pfemame.py:2336
 msgid "You already have the latest version of pfeMAME installed."
 msgstr "您已经安装了最新版本的 pfeMAME。"
 
-#: pfemame.py:2173
+#: pfemame.py:2337
 msgid "Check for software update"
 msgstr "检查软件更新"
 
-#: pfemame.py:2176
+#: pfemame.py:2340
 msgid ""
 "Unable to get version information from Sourceforge.  Request returned: {}. "
 "It should have returned three numbers separated by a dot (e.g. 2.2.2)"
 msgstr "无法从 Sourceforge 获取版本信息。  返回的请求：{}。它应该返回三个由点分隔的数字（例如 2.2.2）"
 
-#: pfemame.py:2182
+#: pfemame.py:2346
 msgid ""
 "An error has occurred and I am unable to check the online version. Check the"
 " logfile for more information."
 msgstr "发生错误，无法查看在线版本。检查日志文件以获取更多信息。"
 
-#: pfemame.py:2184
+#: pfemame.py:2348
 msgid "Error retrieving version"
 msgstr "检索版本时出错"
 
-#: pfemame.py:2566
+#: pfemame.py:2734
 msgid "ROM Preferences - {}"
 msgstr "ROM 首选项 - {}"
 
-#: pfemame.py:3008
+#: pfemame.py:3194
 msgid "catver.ini file version: {}"
 msgstr "catver.ini 文件版本：{}"
 
@@ -3936,113 +4356,157 @@ msgstr "记录用户输入"
 msgid "Playback User Inputs"
 msgstr "回放用户输入"
 
-#: pfemame_ribbon_bar.py:602
+#: pfemame_ribbon_bar.py:604
 msgid "Backup All User Settings"
 msgstr "备份所有用户设置"
 
-#: pfemame_ribbon_bar.py:603
+#: pfemame_ribbon_bar.py:605
 msgid "Restore All User Settings"
 msgstr "恢复所有用户设置"
 
-#: pfemame_ribbon_bar.py:604
+#: pfemame_ribbon_bar.py:606
 msgid "Export Favorite ROMs"
 msgstr "导出最喜欢的 ROM"
 
-#: pfemame_ribbon_bar.py:607
+#: pfemame_ribbon_bar.py:609
 msgid "Quit"
 msgstr "辞职"
 
-#: pfemame_ribbon_bar.py:611
+#: pfemame_ribbon_bar.py:613
 msgid "Add the selected ROM to Favorite list"
 msgstr "将选定的 ROM 添加到收藏夹列表"
 
-#: pfemame_ribbon_bar.py:612
+#: pfemame_ribbon_bar.py:614
 msgid "Set Rating for selected ROM"
 msgstr "为选定的 ROM 设置评级"
 
-#: pfemame_ribbon_bar.py:613
+#: pfemame_ribbon_bar.py:615
 msgid "Copy image to clipboard"
 msgstr "将图像复制到剪贴板"
 
-#: pfemame_ribbon_bar.py:614
+#: pfemame_ribbon_bar.py:616
 msgid "Find"
 msgstr "寻找"
 
-#: pfemame_ribbon_bar.py:615
+#: pfemame_ribbon_bar.py:617
 msgid "Clear the messages window"
 msgstr "清除消息窗口"
 
-#: pfemame_ribbon_bar.py:616
+#: pfemame_ribbon_bar.py:618
 msgid "Copy messages window to clipboard"
 msgstr "将消息窗口复制到剪贴板"
 
-#: pfemame_ribbon_bar.py:617
+#: pfemame_ribbon_bar.py:619
 msgid "Reset the ROMs list column spacing to default"
 msgstr "将 ROM 列表列间距重置为默认值"
 
-#: pfemame_ribbon_bar.py:618
+#: pfemame_ribbon_bar.py:620
 msgid "Setup alternate emulator engines"
 msgstr "设置备用仿真器引擎"
 
-#: pfemame_ribbon_bar.py:622
+#: pfemame_ribbon_bar.py:624
 msgid "Verify the selected ROM files"
 msgstr "验证所选的 ROM 文件"
 
-#: pfemame_ribbon_bar.py:624
+#: pfemame_ribbon_bar.py:626
 msgid "Check the artwork files"
 msgstr "检查艺术品文件"
 
-#: pfemame_ribbon_bar.py:625
+#: pfemame_ribbon_bar.py:627
 msgid "Reset the ROM specific INI file to its default settings"
 msgstr "将 ROM 特定的 INI 文件重置为其默认设置"
 
-#: pfemame_ribbon_bar.py:626
+#: pfemame_ribbon_bar.py:628
 msgid "Browse the software lists of the selected system"
 msgstr "浏览所选系统的软件列表"
 
-#: pfemame_ribbon_bar.py:630
+#: pfemame_ribbon_bar.py:632
 msgid "Display ROM files information"
 msgstr "显示ROM文件信息"
 
-#: pfemame_ribbon_bar.py:631
+#: pfemame_ribbon_bar.py:633
 msgid "Full screen video player"
 msgstr "全屏视频播放器"
 
-#: pfemame_ribbon_bar.py:632
+#: pfemame_ribbon_bar.py:634
 msgid "View the pfeMAME log file"
 msgstr "查看 pfeMAME 日志文件"
 
-#: pfemame_ribbon_bar.py:633
+#: pfemame_ribbon_bar.py:635
 msgid "View the selected file media types supported"
 msgstr "查看支持的所选文件媒体类型"
 
-#: pfemame_ribbon_bar.py:634
+#: pfemame_ribbon_bar.py:636
 msgid "What's new in the latest MAME (new, now working and removed machines)"
 msgstr "最新 MAME 的新内容（新增、现已可用和已移除的机器）"
 
-#: pfemame_ribbon_bar.py:638
+#: pfemame_ribbon_bar.py:640
 msgid "View MAME controls"
 msgstr "查看 MAME 控件"
 
-#: pfemame_ribbon_bar.py:639
+#: pfemame_ribbon_bar.py:641
 msgid "View the pfeMAME manual"
 msgstr "查看 pfeMAME 手册"
 
-#: pfemame_ribbon_bar.py:640
+#: pfemame_ribbon_bar.py:642
 msgid "Check for pfeMAME updates"
 msgstr "检查 pfeMAME 更新"
 
-#: pfemame_ribbon_bar.py:641
+#: pfemame_ribbon_bar.py:643
 msgid "Open the pfeMAME web page"
 msgstr "打开 pfeMAME 网页"
 
-#: pfemame_ribbon_bar.py:642
+#: pfemame_ribbon_bar.py:644
 msgid "View the pfeMAME changelog"
 msgstr "查看 pfeMAME 变更日志"
 
-#: pfemame_ribbon_bar.py:643
+#: pfemame_ribbon_bar.py:645
 msgid "About"
 msgstr "关于"
+
+#: play_options.py:66
+msgid "Start with a saved state"
+msgstr "从即时存档开始"
+
+#: play_options.py:67
+msgid "Play back a recording"
+msgstr "回放录制"
+
+#: play_options.py:74
+msgid "File in MAME's snapshot folder"
+msgstr "MAME 截图文件夹中的文件"
+
+#: play_options.py:87 software_browser.py:127
+msgid "Play"
+msgstr "运行"
+
+#: play_options.py:118
+msgid "Choose either to record or to play back, not both."
+msgstr "请选择录制或回放，不能同时选择。"
+
+#: play_options.py:57 play_options.py:151
+msgid "Play with options"
+msgstr "带选项游玩"
+
+#: play_options.py:68
+msgid "Record what I play"
+msgstr "录制我的操作"
+
+#: play_options.py:71
+msgid "Save a video"
+msgstr "保存视频"
+
+#: play_options.py:77
+msgid "Picture and sound as an AVI file. Such files are large"
+msgstr "将画面和声音存为 AVI 文件。这类文件很大"
+
+#: play_options.py:125
+msgid "'{}' is not a file name"
+msgstr "“{}”不是有效的文件名"
+
+#: play_options.py:127
+msgid "There is a recording called {} already. Choose another name"
+msgstr "已有名为 {} 的录像，请换一个名称"
 
 #: play_stats.py:109
 msgid "Played once, {1} in total"
@@ -4056,82 +4520,57 @@ msgstr "玩过 {0} 次，共 {1}"
 msgid ", last played {}"
 msgstr "，最近一次 {}"
 
-#: preferences.py:286
+#: preferences.py:292
 msgid "Please set a valid value for the "
 msgstr "请设置一个有效的值"
 
-#: preferences.py:429
+#: preferences.py:224
+msgid "Find an option"
+msgstr "查找选项"
+
+#: preferences.py:448
 msgid "ROM INI file settings updated"
 msgstr "更新了 ROM INI 文件设置"
 
-#: preferences.py:300
-msgid "Volume Attenuation Value Error"
-msgstr "音量衰减值误差"
+#: preferences.py:267
+msgid "No option fits"
+msgstr "没有匹配的选项"
 
-#: preferences.py:303
-msgid "Volume Latency Value Error"
-msgstr "卷延迟值错误"
-
-#: preferences.py:156
+#: preferences.py:153
 msgid ""
 "You need to set a valid INI path.  This is where ROM specific INI files are "
 "stored and used by the MAME executable."
 msgstr "您需要设置有效的 INI 路径。  这是 MAME 可执行文件存储和使用 ROM 特定 INI 文件的位置。"
 
-#: preferences.py:292
+#: preferences.py:298
 msgid "Cache Check Days Error"
 msgstr "缓存检查天数错误"
 
-#: preferences.py:295
+#: preferences.py:301
 msgid "Screensaver Time Value Error"
 msgstr "屏幕保护时间值错误"
 
-#: preferences.py:299
-msgid "volume attenuation (-30 to 0)"
-msgstr "音量衰减（-30 至 0）"
-
-#: preferences.py:302
-msgid "volume latency (1 to 5)"
-msgstr "音量延迟（1 至 5）"
-
-#: preferences.py:374
-msgid "INI file settings updated"
-msgstr "INI 文件设置已更新"
-
-#: preferences.py:375
-msgid "pfeMAME and MAME INI file settings updated"
-msgstr "pfeMAME 和 MAME INI 文件设置已更新"
-
-#: preferences.py:377
-msgid "ERROR: Unable to write to the mame.ini file"
-msgstr "错误：无法写入 mame.ini 文件"
-
-#: preferences.py:378
-msgid ""
-"ERROR: pfeMAME settings updated but unable to write to the mame.ini file"
-msgstr "错误：pfeMAME 设置已更新，但无法写入 mame.ini 文件"
-
-#: preferences.py:390
+#: preferences.py:409
 msgid "The INI folder has not been set.  Check folder settings."
 msgstr "INI 文件夹尚未设置。  检查文件夹设置。"
 
-#: preferences.py:391 preferences.py:368 preferences.py:415
+#: preferences.py:410 preferences.py:382 preferences.py:434
 msgid "Error in writing INI file"
 msgstr "写入INI文件时出错"
 
-#: preferences.py:396
+#: preferences.py:415
 msgid "ERROR: Path to INI folder not set"
 msgstr "错误：未设置 INI 文件夹的路径"
 
-#: preferences.py:291
+#: preferences.py:297
 msgid "cache check days (1 to 365)"
 msgstr "缓存检查天数（1 到 365）"
 
-#: preferences.py:294
+#: preferences.py:300
 msgid "screensaver time in minutes (0 to 60)"
 msgstr "屏幕保护时间（以分钟为单位）（0 到 60）"
 
-#: preferences.py:365
+#: preferences.py:379
 msgid ""
 "Unable to write to the mame.ini file.  Check that the MAME INI File path is "
 "set in File Paths and that the file is not read-only.  The pfeMAME settings "
@@ -4139,19 +4578,36 @@ msgid ""
 msgstr ""
 "无法写入 mame.ini 文件。  检查文件路径中是否设置了 MAME INI 文件路径，并且该文件不是只读的。  pfeMAME 设置已保存。"
 
-#: preferences.py:413
+#: preferences.py:391 preferences.py:396
+msgid "ERROR: Unable to write to the mame.ini file"
+msgstr "错误：无法写入 mame.ini 文件"
+
+#: preferences.py:393
+msgid "INI file settings updated"
+msgstr "INI 文件设置已更新"
+
+#: preferences.py:394
+msgid "pfeMAME and MAME INI file settings updated"
+msgstr "pfeMAME 和 MAME INI 文件设置已更新"
+
+#: preferences.py:397
+msgid ""
+"ERROR: pfeMAME settings updated but unable to write to the mame.ini file"
+msgstr "错误：pfeMAME 设置已更新，但无法写入 mame.ini 文件"
+
+#: preferences.py:432
 msgid ""
 "Unable to write to the ROM specific INI file.  Check that the INI folder is "
 "defined and that you have permission to write to it."
 msgstr "无法写入 ROM 特定的 INI 文件。  检查 INI 文件夹是否已定义以及您是否有权写入该文件夹。"
 
-#: preferences.py:421
+#: preferences.py:440
 msgid ""
 "ERROR: Unable to write to ROM INI file.  Check the folder permissions and "
 "file / folder path settings."
 msgstr "错误：无法写入 ROM INI 文件。  检查文件夹权限和文件/文件夹路径设置。"
 
-#: preferences.py:137
+#: preferences.py:134
 msgid "Error reading from ROM INI file"
 msgstr "从 ROM INI 文件读取时出错"
 
@@ -4191,7 +4647,7 @@ msgstr "错误转储"
 msgid "NO GOOD DUMP KNOWN"
 msgstr "没有已知的好的转储"
 
-#: rominfo.py:227 xmlinfo.py:321
+#: rominfo.py:227 xmlinfo.py:326
 msgid "Unable to find the MAME executable path."
 msgstr "无法找到 MAME 可执行路径。"
 
@@ -4199,7 +4655,7 @@ msgstr "无法找到 MAME 可执行路径。"
 msgid "Check the ROM files in your ROM folders against what MAME expects"
 msgstr "根据 MAME 的预期检查 ROM 文件夹中的 ROM 文件"
 
-#: rominfo.py:276 xmlinfo.py:367
+#: rominfo.py:276 xmlinfo.py:372
 msgid "COPY TO CLIPBOARD"
 msgstr "复制到剪贴板"
 
@@ -4215,83 +4671,79 @@ msgstr "MAME 没有返回 {} 的任何 ROM 信息。"
 msgid "disk (CHD)"
 msgstr "磁盘（CHD）"
 
-#: rom_database.py:251
+#: rom_database.py:285
 msgid "Reading the MAME machine list"
 msgstr "正在读取 MAME 机器列表"
 
-#: rom_database.py:461
+#: rom_database.py:432
 msgid "Scanning system folders"
 msgstr "正在扫描系统文件夹"
 
-#: rom_database.py:523
+#: rom_database.py:451
 msgid "Checking which ROMs exist"
 msgstr "正在检查哪些 ROM 存在"
 
-#: rom_database.py:408
-msgid "Checking merged ROM sets for clones"
-msgstr "正在检查合并 ROM 集中的克隆版本"
-
-#: rom_database.py:487
-msgid "Reading the software lists"
-msgstr "正在读取软件列表"
-
-#: rom_database.py:501
-msgid "Building the ROM list"
-msgstr "正在生成 ROM 列表"
-
-#: rom_database.py:109
+#: rom_database.py:118
 msgid "Reading the MAME machine list ({:,} machines)"
 msgstr "正在读取 MAME 机器列表（{:,} 台机器）"
 
-#: rom_grid.py:121
+#: rom_database.py:445
+msgid "Reading the software lists"
+msgstr "正在读取软件列表"
+
+#: rom_database.py:468
+msgid "Building the ROM list"
+msgstr "正在生成 ROM 列表"
+
+#: rom_grid.py:124
 msgid "File Name"
 msgstr "文件名"
 
-#: rom_grid.py:121
+#: rom_grid.py:124
 msgid "System File"
 msgstr "系统文件"
 
-#: rom_grid.py:121 views.py:40
+#: rom_grid.py:124 views.py:40
 msgid "Exists"
 msgstr "存在"
 
-#: rom_grid.py:122
+#: rom_grid.py:125
 msgid "Rating"
 msgstr "等级"
 
-#: rom_grid.py:122
+#: rom_grid.py:125
 msgid "Runs"
 msgstr "跑步"
 
-#: rom_grid.py:122
+#: rom_grid.py:125
 msgid "Fav"
 msgstr "最爱"
 
-#: rom_grid.py:122
+#: rom_grid.py:125
 msgid "Category"
 msgstr "类别"
 
-#: rom_grid.py:122
+#: rom_grid.py:125
 msgid "Short Name"
 msgstr "简称"
 
-#: rom_grid.py:123
+#: rom_grid.py:126
 msgid "Path Media Name"
 msgstr "路径媒体名称"
 
-#: rom_grid.py:123 software_browser.py:26
+#: rom_grid.py:126 software_browser.py:27
 msgid "Year"
 msgstr "年"
 
-#: rom_grid.py:123
+#: rom_grid.py:126
 msgid "Manufacturer"
 msgstr "制造商"
 
-#: rom_grid.py:404
+#: rom_grid.py:407
 msgid "Started building ROM grid."
 msgstr "开始构建 ROM 网格。"
 
-#: rom_grid.py:453
+#: rom_grid.py:456
 msgid "Completed building ROM grid."
 msgstr "已完成 ROM 网格的构建。"
 
@@ -4425,63 +4877,63 @@ msgstr "{} 的凭证"
 msgid "Credentials..."
 msgstr "证书..."
 
-#: rungame.py:415
+#: rungame.py:423
 msgid "MAME failed its validity checks."
 msgstr "MAME 未通过有效性检查。"
 
-#: rungame.py:416
+#: rungame.py:424
 msgid ""
 "Required files are missing - check that the ROM set (and any CHD or BIOS it "
 "needs) is complete for this version of MAME."
 msgstr "缺少必需的文件 - 请检查 ROM 集（以及所需的 CHD 或 BIOS）对于此版本的 MAME 是否完整。"
 
-#: rungame.py:418
+#: rungame.py:426
 msgid "MAME stopped with a fatal error - see the messages above."
 msgstr "MAME 因严重错误而停止 - 请查看上面的消息。"
 
-#: rungame.py:419
+#: rungame.py:427
 msgid "A device (such as a slot device or media image) could not be started."
 msgstr "无法启动某个设备（例如插槽设备或媒体映像）。"
 
-#: rungame.py:420
+#: rungame.py:428
 msgid ""
 "This version of MAME does not have this machine - it may have been renamed "
 "or removed."
 msgstr "此版本的 MAME 没有这台机器 - 它可能已被重命名或删除。"
 
-#: rungame.py:421
+#: rungame.py:429
 msgid ""
 "The configuration is not valid - check the ROM's INI file and the options "
 "set for it."
 msgstr "配置无效 - 请检查该 ROM 的 INI 文件以及为其设置的选项。"
 
-#: rungame.py:423
+#: rungame.py:431
 msgid "MAME ended unexpectedly."
 msgstr "MAME 意外结束。"
 
-#: rungame.py:903
+#: rungame.py:955
 msgid "Re-Running system using full path name (not XML short name)"
 msgstr "使用完整路径名（不是 XML 短名称）重新运行系统"
 
-#: rungame.py:424
+#: rungame.py:432
 msgid "ROM {0} did not run correctly (MAME exit code {1}).  {2}"
 msgstr "ROM {0} 未能正确运行（MAME 退出代码 {1}）。  {2}"
 
-#: rungame.py:870
+#: rungame.py:922
 msgid "Using ROM specific INI file for preferences"
 msgstr "使用 ROM 特定的 INI 文件作为首选项"
 
-#: rungame.py:872
+#: rungame.py:924
 msgid "Using default preferences"
 msgstr "使用默认首选项"
 
-#: rungame.py:166
+#: rungame.py:174
 msgid ""
 "Found inputs mapping file for the ROM.  Copied across and overwriting "
 "default.cfg file."
 msgstr "找到 ROM 的输入映射文件。  复制并覆盖 default.cfg 文件。"
 
-#: rungame.py:169
+#: rungame.py:177
 msgid ""
 "I am unable to overwrite the default.cfg file in the Config folder.  Check "
 "the folder permissions and that the folder and files within are not Read "
@@ -4491,25 +4943,25 @@ msgstr ""
 "我无法覆盖 Config 文件夹中的 default.cfg 文件。  检查文件夹权限，并确保其中的文件夹和文件不是只读或写保护。  在 Linux "
 "下检查每个人是否都有写入文件/文件夹的权限。"
 
-#: rungame.py:358
+#: rungame.py:366
 msgid ""
 "ERROR:  There was a problem processing the non_mame_emulators.xml file.  "
 "There is likely an error in this file.  Please check it out."
 msgstr "错误：处理 non_mame_emulators.xml 文件时出现问题。  该文件中可能存在错误。  请检查一下。"
 
-#: rungame.py:404
+#: rungame.py:412
 msgid "signal {}"
 msgstr "信号 {}"
 
-#: rungame.py:411
+#: rungame.py:419
 msgid "The {0} emulator ended with an error running ROM {1} (exit code {2})."
 msgstr "{0} 模拟器在运行 ROM {1} 时出错结束（退出代码 {2}）。"
 
-#: rungame.py:601
+#: rungame.py:622
 msgid "Running system using full path name (not XML short name)"
 msgstr "使用完整路径名（不是 XML 短名称）运行系统"
 
-#: rungame.py:892
+#: rungame.py:944
 msgid ""
 "ERROR Detected.  You have tried running a system program with an XML file "
 "short name but MAME was unable to locate it where it was expected; "
@@ -4519,51 +4971,51 @@ msgstr ""
 "检测到错误。  您尝试使用 XML 文件短名称运行系统程序，但 MAME 无法将其定位到预期的位置； {0}{1}{2}{3}{4}{5}{6} "
 "应用程序现在将尝试使用完整文件路径运行系统程序。"
 
-#: rungame.py:173
+#: rungame.py:181
 msgid "Permission error: Unable to overwrite the default.cfg file."
 msgstr "权限错误：无法覆盖default.cfg 文件。"
 
-#: rungame.py:362
+#: rungame.py:370
 msgid "XML File Error : non_mame_emulators.xml file may be corrupted"
 msgstr "XML 文件错误：non_mame_emulators.xml 文件可能已损坏"
 
-#: rungame.py:605
+#: rungame.py:593 rungame.py:626
 msgid "Running system using XML short name: {}"
 msgstr "使用 XML 短名称运行系统：{}"
 
-#: rungame.py:579
+#: rungame.py:600
 msgid ""
 "The file extension '{}' for the program you have tried to run does not exist"
 " in the list of acceptable media types for this system."
 msgstr "您尝试运行的程序的文件扩展名{}”不存在于此系统可接受的媒体类型列表中。"
 
-#: rungame.py:583
+#: rungame.py:604
 msgid "Unknown File Extension Type '{}'\n"
 msgstr ""
 "未知的文件扩展名类型‘{}’\n"
 "”"
 
-#: rungame.py:585
+#: rungame.py:606
 msgid ""
 "Unable to run the program - no file extension match for '{}' in the system "
 "media types"
 msgstr "无法运行程序 - 系统媒体类型中没有与{}”匹配的文件扩展名"
 
-#: rungame.py:777
+#: rungame.py:829
 msgid ""
 "Unable to run the program {0}: it has no file extension, so pfeMAME cannot "
 "tell which media type of the {1} system it is."
 msgstr "无法运行程序 {0}：它没有文件扩展名，因此 pfeMAME 无法判断它是 {1} 系统的哪种媒体类型。"
 
-#: rungame.py:916
+#: rungame.py:968
 msgid "Starting ROM {1} in {0}, Options: {2}, Using engine: {3}"
 msgstr "在 {0} 中启动 ROM {1}，选项：{2}，使用引擎：{3}"
 
-#: rungame.py:641
+#: rungame.py:662
 msgid "ERROR:  The emulator cannot be found: {}"
 msgstr "错误：  找不到模拟器：{}"
 
-#: rungame.py:644
+#: rungame.py:665
 msgid ""
 "ERROR:  The emulator could not be started - permission denied: {}.  Check "
 "that it is a program and not a folder, and under Linux / macOS that it is "
@@ -4572,15 +5024,15 @@ msgstr ""
 "错误：  无法启动模拟器 - 权限被拒绝：{}。  请检查它是程序而不是文件夹，并且在 Linux / macOS 下已标记为可执行 (chmod "
 "+x)。"
 
-#: rungame.py:648
+#: rungame.py:669
 msgid "ERROR:  The emulator could not be started: {0} ({1})"
 msgstr "错误：  无法启动模拟器：{0} ({1})"
 
-#: rungame.py:751
+#: rungame.py:800
 msgid "ERROR:  Unable to run ROM {0}: {1}"
 msgstr "错误：  无法运行 ROM {0}：{1}"
 
-#: rungame.py:764
+#: rungame.py:816
 msgid ""
 "ERROR:  The extra commands for the {0} emulator could not be read ({1}).  "
 "Check that every \" has a matching \"."
@@ -4594,7 +5046,7 @@ msgstr "错误 - 没有任何内容可显示"
 msgid "Unable to find or open the specified file."
 msgstr "无法找到或打开指定的文件。"
 
-#: search.py:63
+#: search.py:65
 msgid ""
 "Search:  words match the name, ROM, category, year or manufacturer.\n"
 "Fields:  name:  rom:  file:  cat:  mfr:  year:1984  year:1980-1985  year:>1990  rating:>=4  runs:>10\n"
@@ -4606,101 +5058,233 @@ msgstr ""
 "标志：   is:fav  is:watch  is:missing  is:exists  is:program  is:system\n"
 "在词语前加 - 可排除它，含空格的值请用 \"引号\" 括起来。"
 
-#: software_browser.py:28 tileview.py:705
+#: search.py:72
+msgid "Search (try cat:shooter year:1985)"
+msgstr "搜索（试试 cat:shooter year:1985）"
+
+#: search.py:75
+msgid "Words"
+msgstr "单词"
+
+#: search.py:78
+msgid "Fields"
+msgstr "字段"
+
+#: search.py:91
+msgid "Flags"
+msgstr "标记"
+
+#: search.py:104
+msgid "Leaving things out"
+msgstr "排除"
+
+#: search.py:76
+msgid "every word is in the name, ROM, category, year or manufacturer"
+msgstr "每个单词都出现在名称、ROM、类别、年份或制造商中"
+
+#: search.py:79
+msgid "the name contains pac"
+msgstr "名称包含 pac"
+
+#: search.py:80
+msgid "the ROM (set) name contains pacm"
+msgstr "ROM（套装）名称包含 pacm"
+
+#: search.py:81
+msgid "a system program file name contains .tzx"
+msgstr "系统程序文件名包含 .tzx"
+
+#: search.py:82
+msgid "the category contains shooter"
+msgstr "类别包含 shooter"
+
+#: search.py:83
+msgid "the manufacturer contains namco"
+msgstr "制造商包含 namco"
+
+#: search.py:84
+msgid "made in 1984"
+msgstr "1984 年出品"
+
+#: search.py:85
+msgid "made in the 1980s"
+msgstr "1980 年代出品"
+
+#: search.py:86
+msgid "made from 1980 to 1985"
+msgstr "1980 至 1985 年出品"
+
+#: search.py:87
+msgid "made after 1990  (also <, >= and <=)"
+msgstr "1990 年以后出品（也可用 <、>= 和 <=）"
+
+#: search.py:88
+msgid "rated 4 stars or more"
+msgstr "评分 4 星及以上"
+
+#: search.py:89
+msgid "played more than 10 times"
+msgstr "玩过超过 10 次"
+
+#: search.py:92
+msgid "favorites"
+msgstr "收藏"
+
+#: search.py:93
+msgid "on the watchlist"
+msgstr "在关注列表中"
+
+#: search.py:94
+msgid "ROMs you don't have"
+msgstr "您没有的 ROM"
+
+#: search.py:95
+msgid "ROMs you have"
+msgstr "您拥有的 ROM"
+
+#: search.py:96
+msgid "system program files"
+msgstr "系统程序文件"
+
+#: search.py:97
+msgid "systems (computers and consoles)"
+msgstr "系统（电脑和游戏机）"
+
+#: search.py:98
+msgid "parent sets (not clones)"
+msgstr "母版（非克隆版）"
+
+#: search.py:99
+msgid "clones (other versions of a game)"
+msgstr "克隆版（游戏的其他版本）"
+
+#: search.py:100
+msgid "working in MAME (including imperfect)"
+msgstr "可在 MAME 中运行（包括不完美的）"
+
+#: search.py:101
+msgid "working, with some problems"
+msgstr "可运行，但有一些问题"
+
+#: search.py:102
+msgid "not working in MAME"
+msgstr "无法在 MAME 中运行"
+
+#: search.py:105
+msgid "put - in front of any term to leave those ROMs out"
+msgstr "在任意搜索词前加 - 可排除这些 ROM"
+
+#: search.py:106
+msgid "use quotes round a value with spaces"
+msgstr "含空格的值请用引号括起来"
+
+#: search_help.py:47
+msgid "Search terms"
+msgstr "搜索词"
+
+#: search_help.py:62
+msgid "Click an example to add it to the search.  Terms can be combined."
+msgstr "单击示例即可将其添加到搜索中。搜索词可以组合使用。"
+
+#: search_help.py:56
+msgid "Click to add this to the search"
+msgstr "单击以添加到搜索中"
+
+#: software_browser.py:29 tileview.py:717
 msgid "Yes"
 msgstr "是"
 
-#: software_browser.py:28
+#: software_browser.py:29
 msgid "Partially"
 msgstr "部分"
 
-#: software_browser.py:28 tileview.py:705
+#: software_browser.py:29 tileview.py:717
 msgid "No"
 msgstr "否"
 
-#: software_browser.py:26
+#: software_browser.py:27
 msgid "Have"
 msgstr "拥有"
 
-#: software_browser.py:26
+#: software_browser.py:27
 msgid "Title"
 msgstr "标题"
 
-#: software_browser.py:26
+#: software_browser.py:27
 msgid "Publisher"
 msgstr "发行商"
 
-#: software_browser.py:26
+#: software_browser.py:27
 msgid "Supported"
 msgstr "支持"
 
-#: software_browser.py:27
+#: software_browser.py:28
 msgid "Short name"
 msgstr "短名称"
 
-#: software_browser.py:27
+#: software_browser.py:28
 msgid "List"
 msgstr "列表"
 
-#: software_browser.py:91
+#: software_browser.py:114
 msgid "Search title, publisher, year"
 msgstr "搜索标题、发行商、年份"
 
-#: software_browser.py:92
+#: software_browser.py:115
 msgid "Only software I have"
 msgstr "仅显示我拥有的软件"
 
-#: software_browser.py:93
+#: software_browser.py:116
 msgid "Reading the software lists from MAME..."
 msgstr "正在从 MAME 读取软件列表..."
 
-#: software_browser.py:103
+#: software_browser.py:126
 msgid "Show in ROM list"
 msgstr "在 ROM 列表中显示"
 
-#: software_browser.py:104
-msgid "Play"
-msgstr "运行"
-
-#: software_browser.py:105
+#: software_browser.py:128
 msgid "Close"
 msgstr "关闭"
 
-#: software_browser.py:150
+#: software_browser.py:174
 msgid ""
 "MAME has no software lists for this system (or its HASH files are missing)."
 msgstr "MAME 没有此系统的软件列表（或缺少其 HASH 文件）。"
 
-#: software_browser.py:219
+#: software_browser.py:246
 msgid ""
 "This program is not in the ROM list with the current category selection."
 msgstr "在当前类别选择下，此程序不在 ROM 列表中。"
 
-#: software_browser.py:229
+#: software_browser.py:256
 msgid "You don't have this software in your system programs folder."
 msgstr "您的系统程序文件夹中没有此软件。"
 
-#: software_browser.py:96
+#: software_browser.py:119
 msgid "List:"
 msgstr "列表："
 
-#: software_browser.py:148
+#: software_browser.py:172
 msgid "No software lists"
 msgstr "无软件列表"
 
-#: software_browser.py:186
+#: software_browser.py:181
+msgid "Not in MAME's lists"
+msgstr "不在 MAME 列表中"
+
+#: software_browser.py:213
 msgid "{:,} shown, {:,} of them you have"
 msgstr "显示 {:,} 个，其中您拥有 {:,} 个"
 
-#: software_browser.py:75
+#: software_browser.py:96
 msgid "Software Lists - {}"
 msgstr "软件列表 - {}"
 
-#: software_browser.py:153
+#: software_browser.py:177
 msgid "All lists ({:,})"
 msgstr "全部列表（{:,}）"
 
-#: tileview.py:1917
+#: tileview.py:1888
 msgid ""
 "NAVIGATION:\n"
 "  LEFT = Move left\n"
@@ -4738,167 +5322,167 @@ msgstr ""
 "  5 = 调整图块亮度\n"
 "  6 = 调出取景器"
 
-#: tileview.py:677 tileview.py:804
-msgid "Recently played"
-msgstr "最近玩过"
-
-#: tileview.py:678 tileview.py:805
-msgid "Most played"
-msgstr "玩得最多的"
-
-#: tileview.py:679 tileview.py:805
+#: tileview.py:826 tileview.py:693
 msgid "Most runs"
 msgstr "大多数跑步"
 
-#: tileview.py:1409
+#: tileview.py:1439
 msgid "Switched back to standard view"
 msgstr "切换回标准视图"
 
-#: tileview.py:1939
-msgid "Selected ROM:"
-msgstr "选定的ROM："
-
-#: tileview.py:1940
-msgid "Number of runs:"
-msgstr "运行次数："
-
-#: tileview.py:1941
-msgid "Favorite:"
-msgstr "最喜欢的："
-
-#: tileview.py:1942
+#: tileview.py:1921 tileview.py:2002
 msgid "Available in this view:"
 msgstr "在此视图中可用："
 
-#: tileview.py:1943
+#: tileview.py:1921 tileview.py:2000
+msgid "Number of runs:"
+msgstr "运行次数："
+
+#: tileview.py:1999
+msgid "Selected ROM:"
+msgstr "选定的ROM："
+
+#: tileview.py:2001
+msgid "Favorite:"
+msgstr "最喜欢的："
+
+#: tileview.py:2003
 msgid "View mode:"
 msgstr "查看模式："
 
-#: tileview.py:376
+#: tileview.py:389
 msgid "Choose a category"
 msgstr "选择一个类别"
 
-#: tileview.py:383
+#: tileview.py:396
 msgid "Menu"
 msgstr "菜单"
 
-#: tileview.py:642
+#: tileview.py:655
 msgid "Video playback disable selected in preferences"
 msgstr "在首选项中选择禁用视频播放"
 
-#: tileview.py:645
+#: tileview.py:658
 msgid "Video autoload is off - no tile preview videos"
 msgstr "视频自动加载已关闭 - 无平铺预览视频"
 
-#: tileview.py:650
+#: tileview.py:663
 msgid "Trying to set up the video playback device"
 msgstr "尝试设置视频播放设备"
 
-#: tileview.py:676
+#: tileview.py:780
+msgid "Existing ROMs"
+msgstr "现有 ROM"
+
+#: tileview.py:781
 msgid "Favorite ROMs"
 msgstr "最喜欢的 ROM"
 
-#: tileview.py:676
-msgid "All available ROMs"
-msgstr "所有可用的 ROM"
+#: tileview.py:782
+msgid "Watchlist ROMs"
+msgstr "关注列表 ROM"
 
-#: tileview.py:814
+#: tileview.py:783
+msgid "Recently played"
+msgstr "最近玩过"
+
+#: tileview.py:784
+msgid "Most played"
+msgstr "玩得最多的"
+
+#: tileview.py:836
 msgid "Find a ROM"
 msgstr "查找ROM"
 
-#: tileview.py:817
+#: tileview.py:839
 msgid "Exit Tile View"
 msgstr "退出平铺视图"
 
-#: tileview.py:1741
+#: tileview.py:1767
 msgid "ROM Finder"
 msgstr "ROM查找器"
 
-#: tileview.py:1972
+#: tileview.py:2032
 msgid "ROM Information not available"
 msgstr "ROM 信息不可用"
 
-#: tileview.py:674
+#: tileview.py:687
 msgid "Search: \"{}\""
 msgstr "搜索：“{}”"
 
-#: tileview.py:811
-msgid "Show all ROMs"
-msgstr "显示所有 ROM"
+#: tileview.py:832
+msgid "View: {}"
+msgstr "视图：{}"
 
-#: tileview.py:811
-msgid "Show favorites"
-msgstr "显示收藏夹"
-
-#: tileview.py:812
-msgid "Sort order: {}"
-msgstr "排序顺序：{}"
-
-#: tileview.py:813
+#: tileview.py:835
 msgid "Category: {}"
 msgstr "类别：{}"
 
-#: tileview.py:813 tileview.py:931
+#: tileview.py:835 tileview.py:955
 msgid "All categories"
 msgstr "所有类别"
 
-#: tileview.py:965
+#: tileview.py:989
 msgid "ROM set {} removed from favorites"
 msgstr "ROM 集 {} 从收藏夹中删除"
 
-#: tileview.py:1009
+#: tileview.py:1033
 msgid "No ROMs match \"{}\""
 msgstr "没有 ROM 匹配“{}”"
 
-#: tileview.py:665
+#: tileview.py:678
 msgid "No media content player available on this system: {}"
 msgstr "此系统上没有可用的媒体内容播放器：{}"
 
-#: tileview.py:816
+#: tileview.py:834
+msgid "Sort order: {}"
+msgstr "排序顺序：{}"
+
+#: tileview.py:838
 msgid "Tile brightness: {}%"
 msgstr "瓷砖亮度：{}%"
 
-#: tileview.py:932
+#: tileview.py:956
 msgid "No category"
 msgstr "没有类别"
 
-#: video_class.py:1058
+#: video_class.py:1089
 msgid "Loading video..."
 msgstr "正在加载视频..."
 
-#: video_class.py:1131
+#: video_class.py:1162
 msgid "Failed to load video"
 msgstr "视频加载失败"
 
-#: video_class.py:1146
+#: video_class.py:1177
 msgid "Playing Video - Click To Stop"
 msgstr "播放视频 - 单击停止"
 
-#: video_class.py:927
+#: video_class.py:954
 msgid "OpenCV video player with audio support initialized"
 msgstr "已初始化支持音频的 OpenCV 视频播放器"
 
-#: video_class.py:1311
+#: video_class.py:1343
 msgid "Video Stopped"
 msgstr "视频停止"
 
-#: video_class.py:1113
+#: video_class.py:1144
 msgid "Audio extracted from video"
 msgstr "从视频中提取音频"
 
-#: video_class.py:1115
+#: video_class.py:1146
 msgid "No audio found in video or extraction failed"
 msgstr "视频中找不到音频或提取失败"
 
-#: video_class.py:1129
+#: video_class.py:1160
 msgid "Failed to load video: {}"
 msgstr "无法加载视频：{}"
 
-#: video_class.py:930
+#: video_class.py:957
 msgid "Failed to initialize OpenCV video player: {}"
 msgstr "无法初始化 OpenCV 视频播放器：{}"
 
-#: video_class.py:1094
+#: video_class.py:1125
 msgid "Error loading media: {}"
 msgstr "加载媒体时出错：{}"
 
@@ -4954,6 +5538,12 @@ msgstr "程序文件："
 msgid "Short name:"
 msgstr "简称："
 
+#: xmlinfo.py:264
+msgid ""
+"The files inside an archive cannot be compared here. MAME checks them when "
+"it starts the software"
+msgstr "此处无法比较压缩包内的文件。MAME 会在启动软件时进行检查"
+
 #: xmlinfo.py:159
 msgid "(no good dump known)"
 msgstr "（没有已知的好的转储）"
@@ -4990,15 +5580,15 @@ msgstr "SHA1："
 msgid "Files in this software:"
 msgstr "本软件中的文件："
 
-#: xmlinfo.py:325
+#: xmlinfo.py:330
 msgid "This program does not exist in an XML HASH file."
 msgstr "XML HASH 文件中不存在该程序。"
 
-#: xmlinfo.py:326
+#: xmlinfo.py:331
 msgid "Information"
 msgstr "信息"
 
-#: xmlinfo.py:355
+#: xmlinfo.py:360
 msgid "Analysing..."
 msgstr "正在分析..."
 
@@ -5022,16 +5612,16 @@ msgstr "实际的"
 msgid "Result:"
 msgstr "结果："
 
-#: xmlinfo.py:265
+#: xmlinfo.py:268
 msgid ""
 "There is no software called {software} in the software lists of {system}."
 msgstr "{system}的软件列表中没有名为{software}的软件。"
 
-#: xmlinfo.py:277
+#: xmlinfo.py:282
 msgid "Unable to find {file_name} in any of these folders: {folders}"
 msgstr "无法在以下任何文件夹中找到 {file_name}：{folders}"
 
-#: xmlinfo.py:284
+#: xmlinfo.py:289
 msgid "{} has no files that can be compared (it may be a disk image)."
 msgstr "{}没有可以比较的文件（可能是磁盘映像）。"
 
@@ -5043,220 +5633,14 @@ msgstr "预计"
 msgid "Actual"
 msgstr "实际"
 
-#: xmlinfo.py:297
+#: xmlinfo.py:302
 msgid "XML Information - {}"
 msgstr "XML 信息 - {}"
 
-#: xmlinfo.py:394
+#: xmlinfo.py:400
 msgid "Error: {}"
 msgstr "错误：{}"
 
 #: xmlinfo.py:227 xmlinfo.py:255
 msgid "(selected)"
 msgstr "（选定）"
-
-#: custom_drop_down.py:41
-msgid "Select an option..."
-msgstr "请选择一个选项..."
-
-#: tileview.py:770
-msgid "Existing ROMs"
-msgstr "现有 ROM"
-
-#: tileview.py:772
-msgid "Watchlist ROMs"
-msgstr "关注列表 ROM"
-
-#: tileview.py:815
-msgid "View: {}"
-msgstr "视图：{}"
-
-#: pfemame.py
-msgid "No saved ROMs database was found, so a new one will be built"
-msgstr "未找到已保存的 ROM 数据库，将新建一个"
-
-#: pfemame.py
-msgid "The saved ROMs database could not be read, so a new one will be built"
-msgstr "无法读取已保存的 ROM 数据库，将新建一个"
-
-#: pfemame.py
-msgid ""
-"{emulator} games are run by {emulator}, not MAME, so this option is not "
-"available for them"
-msgstr "{emulator} 游戏由 {emulator} 运行，而不是 MAME，因此此选项不适用于它们"
-
-#: pfemame.py
-msgid "A game is already running - close it before starting another one"
-msgstr "已有游戏正在运行 - 请先关闭它再启动另一个"
-
-#: pfemame.py
-msgid "Click to show or hide the messages"
-msgstr "单击以显示或隐藏消息"
-
-#: pfemame.py
-msgid "Click to show the messages"
-msgstr "单击以显示消息"
-
-#: search.py
-msgid "Search (try cat:shooter year:1985)"
-msgstr "搜索（试试 cat:shooter year:1985）"
-
-#: search.py
-msgid "Search help: every kind of search term, with examples"
-msgstr "搜索帮助：所有搜索词类型及示例"
-
-#: search.py
-msgid "Search terms"
-msgstr "搜索词"
-
-#: search.py
-msgid "Click to add this to the search"
-msgstr "单击以添加到搜索中"
-
-#: search.py
-msgid "Click an example to add it to the search.  Terms can be combined."
-msgstr "单击示例即可将其添加到搜索中。搜索词可以组合使用。"
-
-#: search.py
-msgid "Words"
-msgstr "单词"
-
-#: search.py
-msgid "Fields"
-msgstr "字段"
-
-#: search.py
-msgid "Flags"
-msgstr "标记"
-
-#: search.py
-msgid "Leaving things out"
-msgstr "排除"
-
-#: search.py
-msgid "every word is in the name, ROM, category, year or manufacturer"
-msgstr "每个单词都出现在名称、ROM、类别、年份或制造商中"
-
-#: search.py
-msgid "the name contains pac"
-msgstr "名称包含 pac"
-
-#: search.py
-msgid "the ROM (set) name contains pacm"
-msgstr "ROM（套装）名称包含 pacm"
-
-#: search.py
-msgid "a system program file name contains .tzx"
-msgstr "系统程序文件名包含 .tzx"
-
-#: search.py
-msgid "the category contains shooter"
-msgstr "类别包含 shooter"
-
-#: search.py
-msgid "the manufacturer contains namco"
-msgstr "制造商包含 namco"
-
-#: search.py
-msgid "made in 1984"
-msgstr "1984 年出品"
-
-#: search.py
-msgid "made in the 1980s"
-msgstr "1980 年代出品"
-
-#: search.py
-msgid "made from 1980 to 1985"
-msgstr "1980 至 1985 年出品"
-
-#: search.py
-msgid "made after 1990  (also <, >= and <=)"
-msgstr "1990 年以后出品（也可用 <、>= 和 <=）"
-
-#: search.py
-msgid "rated 4 stars or more"
-msgstr "评分 4 星及以上"
-
-#: search.py
-msgid "played more than 10 times"
-msgstr "玩过超过 10 次"
-
-#: search.py
-msgid "favorites"
-msgstr "收藏"
-
-#: search.py
-msgid "on the watchlist"
-msgstr "在关注列表中"
-
-#: search.py
-msgid "ROMs you don't have"
-msgstr "您没有的 ROM"
-
-#: search.py
-msgid "ROMs you have"
-msgstr "您拥有的 ROM"
-
-#: search.py
-msgid "system program files"
-msgstr "系统程序文件"
-
-#: search.py
-msgid "systems (computers and consoles)"
-msgstr "系统（电脑和游戏机）"
-
-#: search.py
-msgid "put - in front of any term to leave those ROMs out"
-msgstr "在任意搜索词前加 - 可排除这些 ROM"
-
-#: search.py
-msgid "use quotes round a value with spaces"
-msgstr "含空格的值请用引号括起来"
-
-#: search.py
-msgid "Hide clones"
-msgstr "隐藏克隆版"
-
-#: search.py
-msgid "Working only"
-msgstr "仅可运行"
-
-#: search.py
-msgid "Leave out clones (other versions of a game - regional versions, bootlegs...) and show only the parent sets"
-msgstr "不显示克隆版（游戏的其他版本，如地区版、盗版等），只显示母版"
-
-#: search.py
-msgid "Leave out the machines MAME marks as not working (those that work with some problems are still shown)"
-msgstr "不显示 MAME 标记为无法运行的机器（能运行但有些问题的仍会显示）"
-
-#: search.py
-msgid "parent sets (not clones)"
-msgstr "母版（非克隆版）"
-
-#: search.py
-msgid "clones (other versions of a game)"
-msgstr "克隆版（游戏的其他版本）"
-
-#: search.py
-msgid "working in MAME (including imperfect)"
-msgstr "可在 MAME 中运行（包括不完美的）"
-
-#: search.py
-msgid "working, with some problems"
-msgstr "可运行，但有一些问题"
-
-#: search.py
-msgid "not working in MAME"
-msgstr "无法在 MAME 中运行"
-
-#: pfemame.py
-msgid "Go to: {}"
-msgstr "转到：{}"
-
-#: pfemame.py
-msgid "No ROM name starts with \"{}\""
-msgstr "没有以“{}”开头的 ROM 名称"
-
-#: pfemame.py
-msgid "SourceForge did not give a checksum for this download, so pfeMAME cannot check that it arrives complete and unchanged before installing it.  If you would rather not install it unchecked, choose No and download it yourself from the pfeMAME SourceForge page."
-msgstr "SourceForge 没有为此下载提供校验和，因此 pfeMAME 无法在安装前检查它是否完整且未被更改。如果您不想在未经检查的情况下安装，请选择“否”，然后自行从 SourceForge 上的 pfeMAME 页面下载。"

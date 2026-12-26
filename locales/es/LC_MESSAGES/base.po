@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PFEMAME\n"
-"POT-Creation-Date: 2026-10-23 14:04\n"
-"PO-Revision-Date: 2026-10-23 14:04\n"
+"POT-Creation-Date: 2026-12-26 18:29\n"
+"PO-Revision-Date: 2026-12-26 18:29\n"
 "Last-Translator: GFINCH <pfemame@gmail.com>\n"
 "Language-Team: N/A\n"
 "Language: es\n"
@@ -25,7 +25,7 @@ msgid "License"
 msgstr "Licencia"
 
 #: aboutbox.py:264 alternate_emulators.py:602 alternate_emulators.py:1641
-#: rominfo.py:277 xmlinfo.py:151 xmlinfo.py:369
+#: rominfo.py:277 xmlinfo.py:151 xmlinfo.py:374
 msgid "OK"
 msgstr "DE ACUERDO"
 
@@ -308,13 +308,13 @@ msgstr ""
 #: alternate_emulators.py:1257 alternate_emulators.py:1517
 #: alternate_emulators.py:708 alternate_emulators.py:918
 #: alternate_emulators.py:1250 alternate_emulators.py:1286 checkall.py:596
-#: filepaths.py:489 filepaths.py:1357 filepaths.py:1393 filepaths.py:411
-#: filepaths.py:1207 filepaths.py:1373 pfemame.py:2889 pfemame.py:5143
-#: pfemame.py:2541 pfemame.py:3984 pfemame.py:5080 pfemame.py:5122
-#: pfemame.py:5161 pfemame.py:5310 pfemame.py:2377 pfemame.py:2389
-#: pfemame.py:3031 pfemame.py:5069 pfemame.py:5096 pfemame.py:5278
-#: pfemame.py:5331 rominfo.py:227 rominfo.py:363 scrolledwindow.py:88
-#: xmlinfo.py:321 xmlinfo.py:417
+#: filepaths.py:490 filepaths.py:1373 filepaths.py:1409 filepaths.py:412
+#: filepaths.py:1223 filepaths.py:1389 pfemame.py:3059 pfemame.py:5402
+#: pfemame.py:2709 pfemame.py:4211 pfemame.py:5339 pfemame.py:5381
+#: pfemame.py:5420 pfemame.py:5587 pfemame.py:2541 pfemame.py:2553
+#: pfemame.py:5328 pfemame.py:5355 pfemame.py:5555 pfemame.py:5608
+#: pfemame.py:3219 rominfo.py:227 rominfo.py:363 scrolledwindow.py:88
+#: xmlinfo.py:326 xmlinfo.py:423
 msgid "ERROR"
 msgstr "ERROR"
 
@@ -398,7 +398,7 @@ msgstr ""
 "Shift, haga clic para seleccionar varias ROM, luego presione Eliminar para "
 "eliminarlas."
 
-#: alternate_emulators.py:681 rom_grid.py:121
+#: alternate_emulators.py:681 rom_grid.py:124
 msgid "ROM Name"
 msgstr "Nombre de la ROM"
 
@@ -536,7 +536,7 @@ msgstr ""
 msgid "Default Settings Selection"
 msgstr "Selección de configuración predeterminada"
 
-#: alternate_emulators.py:1619 pfemame.py:1144
+#: alternate_emulators.py:1619 pfemame.py:1333
 msgid "ROM Info"
 msgstr "Información de la ROM"
 
@@ -667,7 +667,7 @@ msgstr "Espere por favor..."
 msgid "Cancelling..."
 msgstr "Cancelando..."
 
-#: busy_window.py:89 image_picker_dialog.py:173 pfemame.py:1035
+#: busy_window.py:89 image_picker_dialog.py:173 pfemame.py:1220
 #: rom_picker_dialog.py:92 rom_source_dialog.py:63 rom_source_dialog.py:153
 msgid "Cancel"
 msgstr "Cancelar"
@@ -684,7 +684,7 @@ msgstr ""
 msgid "No ROM sets match this filter."
 msgstr "Ningún conjunto de ROM coincide con este filtro."
 
-#: checkall.py:319 checkall.py:546 checkall.py:604 pfemame_ribbon_bar.py:623
+#: checkall.py:319 checkall.py:546 checkall.py:604 pfemame_ribbon_bar.py:625
 msgid "Check All ROMs"
 msgstr "Verificar todas las ROM"
 
@@ -832,7 +832,11 @@ msgstr "ERROR al abrir el archivo mylist.db: {}"
 msgid "Error running MAME: {}"
 msgstr "Error al ejecutar MAME: {}"
 
-#: filepaths.py:432
+#: custom_drop_down.py:41
+msgid "Select an option..."
+msgstr "Seleccione una opción..."
+
+#: filepaths.py:433
 msgid ""
 "Instructions\n"
 "-------------------------------\n"
@@ -864,15 +868,15 @@ msgstr ""
 "\n"
 "También puede seleccionar la opción BÚSQUEDA AUTOMÁTICA en la parte inferior de la ventana.  Le pedirá que seleccione la carpeta raíz MAME donde se encuentran sus ROM, etc., después de lo cual intentará determinar todas las ubicaciones de las carpetas y configurarlas automáticamente."
 
-#: filepaths.py:132
+#: filepaths.py:133
 msgid "double click to set"
 msgstr "doble clic para configurar"
 
-#: filepaths.py:210
+#: filepaths.py:211
 msgid "Edit File Paths"
 msgstr "Editar rutas de archivos"
 
-#: filepaths.py:494
+#: filepaths.py:495
 msgid ""
 "FILEPATHS ERROR: Not getting the right output from MAME.  Check that the "
 "path is defined correctly"
@@ -880,23 +884,23 @@ msgstr ""
 "ERROR DE ARCHIVOS: No se obtiene el resultado correcto de MAME.  Compruebe "
 "que la ruta esté definida correctamente"
 
-#: filepaths.py:646
+#: filepaths.py:648
 msgid "MAME version:  checking..."
 msgstr "Versión MAME: comprobando..."
 
-#: filepaths.py:885
+#: filepaths.py:902
 msgid "Clear path"
 msgstr "Camino claro"
 
-#: filepaths.py:1034
+#: filepaths.py:1054
 msgid "Drop one file or folder at a time."
 msgstr "Suelte un archivo o carpeta a la vez."
 
-#: filepaths.py:1074
+#: filepaths.py:1090
 msgid "Different mame.ini"
 msgstr "Diferente mame.ini"
 
-#: filepaths.py:1104
+#: filepaths.py:1120
 msgid ""
 "Are you sure you want to automatically look for all file & folder paths?  "
 "This will use the mame -createconfig command which will overwrite any "
@@ -906,73 +910,73 @@ msgstr ""
 " y carpetas?  Esto utilizará el comando mame -createconfig que sobrescribirá"
 " cualquier configuración existente de mame.ini."
 
-#: filepaths.py:1107
+#: filepaths.py:1123
 msgid "Auto Find file & folder paths"
 msgstr "Búsqueda automática de rutas de archivos y carpetas"
 
-#: filepaths.py:1233 filepaths.py:1232
+#: filepaths.py:1249 filepaths.py:1248
 msgid "Auto Find complete"
 msgstr "Búsqueda automática completa"
 
-#: filepaths.py:1294
+#: filepaths.py:1310
 msgid "Check the paths, then APPLY to save them or REVERT to undo."
 msgstr ""
 "Verifique las rutas, luego APLICAR para guardarlas o REVERTAR para "
 "deshacerlas."
 
-#: filepaths.py:1400
+#: filepaths.py:1416
 msgid "Done"
 msgstr "Hecho"
 
-#: filepaths.py:1404
+#: filepaths.py:1420
 msgid "Are you sure you want to clear all file & folder paths?"
 msgstr ""
 "¿Está seguro de que desea borrar todas las rutas de archivos y carpetas?"
 
-#: filepaths.py:1405
+#: filepaths.py:1421
 msgid "Clear all file paths"
 msgstr "Borrar todas las rutas de archivos"
 
-#: filepaths.py:333
+#: filepaths.py:334
 msgid "APPLY"
 msgstr "APLICAR"
 
-#: filepaths.py:333
+#: filepaths.py:334
 msgid "Apply the file path changes"
 msgstr "Aplicar los cambios de ruta del archivo"
 
-#: filepaths.py:334
+#: filepaths.py:335
 msgid "REVERT"
 msgstr "REVERTIR"
 
-#: filepaths.py:334
+#: filepaths.py:335
 msgid ""
 "Discard any unsaved changes and reload the file paths from the INI files."
 msgstr ""
 "Descarte cualquier cambio no guardado y vuelva a cargar las rutas de los "
 "archivos desde los archivos INI."
 
-#: filepaths.py:336
+#: filepaths.py:337
 msgid "CLEAR ALL"
 msgstr "BORRAR TODO"
 
-#: filepaths.py:336
+#: filepaths.py:337
 msgid "Clear all file & folder path input fields."
 msgstr "Borre todos los campos de entrada de ruta de archivos y carpetas."
 
-#: filepaths.py:337
+#: filepaths.py:338
 msgid "AUTO FIND"
 msgstr "ENCUENTRO AUTOMÁTICO"
 
-#: filepaths.py:337
+#: filepaths.py:338
 msgid "Search for all file & folder paths automatically."
 msgstr "Busque todas las rutas de archivos y carpetas automáticamente."
 
-#: filepaths.py:338
+#: filepaths.py:339
 msgid "MAKE INI"
 msgstr "HACER INI"
 
-#: filepaths.py:338
+#: filepaths.py:339
 msgid ""
 "Create the mame.ini file using the MAME executable - in the folder of the "
 "MAME INI File row if it is set, otherwise in the MAME folder on Windows and "
@@ -982,7 +986,7 @@ msgstr ""
 " Archivo INI de MAME si está configurada; de lo contrario, en la carpeta "
 "MAME en Windows y macOS, o en ~/.mame en Linux."
 
-#: filepaths.py:525
+#: filepaths.py:526
 msgid ""
 "The path to the mame.ini file is empty, so nothing has been saved.  Set the "
 "MAME INI File row (or use AUTO FIND or MAKE INI) and then apply again."
@@ -991,215 +995,219 @@ msgstr ""
 "Configure la fila del archivo MAME INI (o use AUTO FIND o MAKE INI) y luego "
 "aplique nuevamente."
 
-#: filepaths.py:527 filepaths.py:549
+#: filepaths.py:528 filepaths.py:550
 msgid "ERROR writing to mame.ini file"
 msgstr "ERROR al escribir en el archivo mame.ini"
 
-#: filepaths.py:548
+#: filepaths.py:549
 msgid ""
 "Unable to write to the mame.ini file. The file is most likely read-only."
 msgstr ""
 "No se puede escribir en el archivo mame.ini. Lo más probable es que el "
 "archivo sea de sólo lectura."
 
-#: filepaths.py:554
+#: filepaths.py:555
 msgid "Unable to write to the ui.ini file. The file is most likely read-only."
 msgstr ""
 "No se puede escribir en el archivo ui.ini. Lo más probable es que el archivo"
 " sea de sólo lectura."
 
-#: filepaths.py:555 filepaths.py:540
+#: filepaths.py:556 filepaths.py:541
 msgid "ERROR writing to ui.ini file"
 msgstr "ERROR al escribir en el archivo ui.ini"
 
-#: filepaths.py:560
+#: filepaths.py:561 preferences.py:363
 msgid ""
 "Unable to write to the pfemame.ini file. The file is most likely read-only."
 msgstr ""
 "No se puede escribir en el archivo pfemame.ini. Lo más probable es que el "
 "archivo sea de sólo lectura."
 
-#: filepaths.py:561
+#: filepaths.py:562 preferences.py:388 preferences.py:389 preferences.py:364
 msgid "ERROR writing to pfemame.ini file"
 msgstr "ERROR al escribir en el archivo pfemame.ini"
 
-#: filepaths.py:592
+#: filepaths.py:594
 msgid "File paths saved.  Restart pfeMAME now so all the changes take effect?"
 msgstr ""
 "Rutas de archivos guardadas.  ¿Reiniciar pfeMAME ahora para que todos los "
 "cambios surtan efecto?"
 
-#: filepaths.py:593 pfemame.py:1744
+#: filepaths.py:595 pfemame.py:1928
 msgid "Restart Required"
 msgstr "Se requiere reinicio"
 
-#: filepaths.py:607
+#: filepaths.py:609
 msgid "Are you sure you want to discard all unsaved file path changes?"
 msgstr ""
 "¿Está seguro de que desea descartar todos los cambios en la ruta de los "
 "archivos no guardados?"
 
-#: filepaths.py:608
+#: filepaths.py:610
 msgid "Revert file paths"
 msgstr "Revertir rutas de archivos"
 
-#: filepaths.py:614
+#: filepaths.py:616
 msgid "File paths reloaded"
 msgstr "Rutas de archivos recargadas"
 
-#: filepaths.py:673
+#: filepaths.py:675
 msgid "Required - pfeMAME needs this to be set."
 msgstr "Requerido: pfeMAME necesita que esto esté configurado."
 
-#: filepaths.py:783
+#: filepaths.py:799
 msgid "MAME INI File:"
 msgstr "Archivo MAME INI:"
 
-#: filepaths.py:784
+#: filepaths.py:800
 msgid "MAME Executable:"
 msgstr "MAME ejecutable:"
 
-#: filepaths.py:785
+#: filepaths.py:801
 msgid "History file:"
 msgstr "Archivo histórico:"
 
-#: filepaths.py:786
+#: filepaths.py:802
 msgid "MAME info file:"
 msgstr "Archivo de información MAME:"
 
-#: filepaths.py:787
+#: filepaths.py:803
 msgid "catver.ini file:"
 msgstr "Archivo catver.ini:"
 
-#: filepaths.py:788
+#: filepaths.py:804
 msgid "Roms folder:"
 msgstr "Carpeta de ROMs:"
 
-#: filepaths.py:789
+#: filepaths.py:805
+msgid "Loose software folder:"
+msgstr "Carpeta de software suelto:"
+
+#: filepaths.py:806
 msgid "Video folder:"
 msgstr "Carpeta de vídeos:"
 
-#: filepaths.py:790
+#: filepaths.py:807
 msgid "Samples folder:"
 msgstr "Carpeta de muestras:"
 
-#: filepaths.py:791
+#: filepaths.py:808
 msgid "Softwarelist HASH folder:"
 msgstr "Carpeta HASH de lista de software:"
 
-#: filepaths.py:792
+#: filepaths.py:809
 msgid "Plugins folder:"
 msgstr "Carpeta de complementos:"
 
-#: filepaths.py:793
+#: filepaths.py:810
 msgid "Artwork folder:"
 msgstr "Carpeta de ilustraciones:"
 
-#: filepaths.py:794
+#: filepaths.py:811
 msgid "Icon folder:"
 msgstr "Carpeta de iconos:"
 
-#: filepaths.py:795
+#: filepaths.py:812
 msgid "Snap folder:"
 msgstr "Carpeta instantánea:"
 
-#: filepaths.py:796
+#: filepaths.py:813
 msgid "PCBs folder:"
 msgstr "Carpeta de PCB:"
 
-#: filepaths.py:797
+#: filepaths.py:814
 msgid "Cabinets folder:"
 msgstr "Carpeta de gabinetes:"
 
-#: filepaths.py:798
+#: filepaths.py:815
 msgid "Control Panels folder:"
 msgstr "Carpeta Paneles de control:"
 
-#: filepaths.py:799
+#: filepaths.py:816
 msgid "Flyers folder:"
 msgstr "Carpeta de folletos:"
 
-#: filepaths.py:800
+#: filepaths.py:817
 msgid "Titles folder:"
 msgstr "Carpeta de títulos:"
 
-#: filepaths.py:801
+#: filepaths.py:818
 msgid "Ends folder:"
 msgstr "Carpeta final:"
 
-#: filepaths.py:802
+#: filepaths.py:819
 msgid "Marquees folder:"
 msgstr "Carpeta de marquesinas:"
 
-#: filepaths.py:803
+#: filepaths.py:820
 msgid "Bosses folder:"
 msgstr "Carpeta de jefes:"
 
-#: filepaths.py:804
+#: filepaths.py:821
 msgid "Controller folder:"
 msgstr "Carpeta del controlador:"
 
-#: filepaths.py:805
+#: filepaths.py:822
 msgid "INI folder:"
 msgstr "Carpeta INI:"
 
-#: filepaths.py:806
+#: filepaths.py:823
 msgid "Config folder:"
 msgstr "Carpeta de configuración:"
 
-#: filepaths.py:807
+#: filepaths.py:824
 msgid "Mapping folder:"
 msgstr "Carpeta de mapeo:"
 
-#: filepaths.py:808
+#: filepaths.py:825
 msgid "NVRAM folder:"
 msgstr "Carpeta NVRAM:"
 
-#: filepaths.py:809
+#: filepaths.py:826
 msgid "Difference folder:"
 msgstr "Carpeta de diferencia:"
 
-#: filepaths.py:810
+#: filepaths.py:827
 msgid "Cheat File folder:"
 msgstr "Carpeta de archivos de trucos:"
 
-#: filepaths.py:811
+#: filepaths.py:828
 msgid "Inputs folder:"
 msgstr "Carpeta de entradas:"
 
-#: filepaths.py:812
+#: filepaths.py:829
 msgid "States folder:"
 msgstr "Carpeta de estados:"
 
-#: filepaths.py:882
+#: filepaths.py:899
 msgid "Add extra path for this entry"
 msgstr "Agregar ruta adicional para esta entrada"
 
-#: filepaths.py:884
+#: filepaths.py:901
 msgid "Delete this path"
 msgstr "Eliminar esta ruta"
 
-#: filepaths.py:895
+#: filepaths.py:912
 msgid "Open folder"
 msgstr "Abrir carpeta"
 
-#: filepaths.py:913
+#: filepaths.py:930
 msgid "Are you sure you want to DELETE this row?"
 msgstr "¿Está seguro de que desea ELIMINAR esta fila?"
 
-#: filepaths.py:914
+#: filepaths.py:931
 msgid "Delete selected row"
 msgstr "Eliminar fila seleccionada"
 
-#: filepaths.py:920
+#: filepaths.py:937
 msgid "Are you sure you want to clear this row (set to empty)?"
 msgstr "¿Está seguro de que desea borrar esta fila (establecerla como vacía)?"
 
-#: filepaths.py:921
+#: filepaths.py:938
 msgid "Clear selected row"
 msgstr "Borrar fila seleccionada"
 
-#: filepaths.py:1117
+#: filepaths.py:1133
 msgid ""
 "Select the MAME folder where your various files & folders are located, e.g. "
 "ROMs, SNAPs, etc"
@@ -1207,47 +1215,47 @@ msgstr ""
 "Seleccione la carpeta MAME donde se encuentran sus diversos archivos y "
 "carpetas, p. ROM, SNAP, etc."
 
-#: filepaths.py:1130
+#: filepaths.py:1146
 msgid "Auto Find: searching for MAME paths..."
 msgstr "Búsqueda automática: buscando rutas MAME..."
 
-#: filepaths.py:1291
+#: filepaths.py:1307
 msgid "Changed:"
 msgstr "Cambiado:"
 
-#: filepaths.py:1293
+#: filepaths.py:1309
 msgid "Not found (left as they were):"
 msgstr "No encontrados (dejados como estaban):"
 
-#: filepaths.py:1357
+#: filepaths.py:1373
 msgid "The path to the MAME executable is invalid."
 msgstr "La ruta al ejecutable de MAME no es válida."
 
-#: filepaths.py:1400
+#: filepaths.py:1416
 msgid "Completed creating mame.ini"
 msgstr "Se completó la creación de mame.ini."
 
-#: filepaths.py:1418
+#: filepaths.py:1434
 msgid "All files"
 msgstr "Todos los archivos"
 
-#: filepaths.py:1425
+#: filepaths.py:1441
 msgid "Choose a file"
 msgstr "Elige un archivo"
 
-#: filepaths.py:1433
+#: filepaths.py:1449
 msgid "Choose a directory"
 msgstr "Elige un directorio"
 
-#: filepaths.py:139 rominfo.py:167 tileview.py:804 xmlinfo.py:220
+#: filepaths.py:140 rominfo.py:167 tileview.py:826 xmlinfo.py:220
 msgid "Name"
 msgstr "Nombre"
 
-#: filepaths.py:139
+#: filepaths.py:140
 msgid "Path"
 msgstr "Camino"
 
-#: filepaths.py:486
+#: filepaths.py:487
 msgid ""
 "Not getting the right output from MAME or cannot find the MAME executable.  "
 "Check that the path is defined correctly.  If the OS is Linux, try running "
@@ -1257,7 +1265,7 @@ msgstr ""
 "de MAME.  Compruebe que la ruta esté definida correctamente.  Si el sistema "
 "operativo es Linux, intente ejecutar \"mame\" desde la línea de comando."
 
-#: filepaths.py:536
+#: filepaths.py:537
 msgid ""
 "None of the INI folders exist, so there is nowhere to save the PCBs, "
 "Cabinets, Control Panels, Flyers, Titles, Ends, Marquees and Bosses folders "
@@ -1269,27 +1277,35 @@ msgstr ""
 "Marquees y Bosses (MAME las guarda en ui.ini).  No se ha salvado nada.  "
 "Configure la fila de la carpeta INI y luego aplique nuevamente."
 
-#: filepaths.py:581
+#: filepaths.py:583
 msgid "File paths saved"
 msgstr "Rutas de archivos guardadas"
 
-#: filepaths.py:661
+#: filepaths.py:663
 msgid "MAME version:  no MAME executable set"
 msgstr "Versión MAME: no hay conjunto ejecutable MAME"
 
-#: filepaths.py:679
+#: filepaths.py:684
 msgid "Folder not found:  {}"
 msgstr "Carpeta no encontrada: {}"
 
-#: filepaths.py:890
+#: filepaths.py:692
+msgid "{} needs a file, not a folder."
+msgstr "{} necesita un archivo, no una carpeta."
+
+#: filepaths.py:694
+msgid "{} needs a folder, not a file."
+msgstr "{} necesita una carpeta, no un archivo."
+
+#: filepaths.py:907
 msgid "Move up (searched earlier)"
 msgstr "Subir (buscado anteriormente)"
 
-#: filepaths.py:892
+#: filepaths.py:909
 msgid "Move down (searched later)"
 msgstr "Mover hacia abajo (buscado más tarde)"
 
-#: filepaths.py:1072
+#: filepaths.py:1088
 msgid ""
 "Load the folder paths from this mame.ini?\n"
 "\n"
@@ -1303,21 +1319,21 @@ msgstr ""
 "\n"
 "(No mantiene las rutas de las carpetas que se muestran ahora y se guardarán en él cuando SOLICITE)."
 
-#: filepaths.py:1143
+#: filepaths.py:1159
 msgid "Looking in {}"
 msgstr "Buscando en {}"
 
-#: filepaths.py:1179
+#: filepaths.py:1195
 msgid "Auto Find cancelled - nothing has been changed"
 msgstr "Búsqueda automática cancelada: no se ha cambiado nada"
 
-#: filepaths.py:1201
+#: filepaths.py:1217
 msgid "Unable to find the MAME executable so setting to default"
 msgstr ""
 "No se puede encontrar el ejecutable de MAME, por lo que se configura como "
 "predeterminado"
 
-#: filepaths.py:1203
+#: filepaths.py:1219
 msgid ""
 "Unable to auto-find the MAME executable.  Either I am looking in the wrong "
 "place, or you dont have MAME installed yet.  Setting it to the default "
@@ -1328,75 +1344,67 @@ msgstr ""
 "Establecerlo en el 'mame' predeterminado que puede funcionar.  Si no, "
 "tendrás que encontrarlo manualmente."
 
-#: filepaths.py:1288
+#: filepaths.py:1304
 msgid "Found {found} of {total} paths ({changed} changed)."
 msgstr "Se encontraron {found} de las rutas {total} ({changed} cambió)."
 
-#: filepaths.py:1386
+#: filepaths.py:1402
 msgid "MAME reported an error (exit code {})."
 msgstr "MAME informó un error (código de salida {})."
 
-#: filepaths.py:1392
+#: filepaths.py:1408
 msgid "Check the MAME executable path and that the folder is not read-only."
 msgstr ""
 "Verifique la ruta del ejecutable de MAME y que la carpeta no sea de solo "
 "lectura."
 
-#: filepaths.py:411
+#: filepaths.py:412
 msgid "Something went wrong:"
 msgstr "Algo salió mal:"
 
-#: filepaths.py:602
+#: filepaths.py:604
 msgid "File paths saved - restart pfeMAME for all the changes to take effect"
 msgstr ""
 "Rutas de archivos guardadas: reinicie pfeMAME para que todos los cambios "
 "surtan efecto"
 
-#: filepaths.py:659
+#: filepaths.py:661
 msgid "MAME version:  {}"
 msgstr "Versión MAME: {}"
 
-#: filepaths.py:678
+#: filepaths.py:683
 msgid "File not found:  {}"
 msgstr "Archivo no encontrado: {}"
 
-#: filepaths.py:1036
-msgid "{} needs a file, not a folder."
-msgstr "{} necesita un archivo, no una carpeta."
-
-#: filepaths.py:1161 filepaths.py:1276
+#: filepaths.py:1177 filepaths.py:1292
 msgid "Checking {}"
 msgstr "Comprobando {}"
 
-#: filepaths.py:1373
+#: filepaths.py:1389
 msgid "Unable to create the folder for mame.ini:"
 msgstr "No se puede crear la carpeta para mame.ini:"
 
-#: filepaths.py:1388
+#: filepaths.py:1404
 msgid "MAME ran, but no mame.ini was written to {}."
 msgstr "MAME se ejecutó, pero no se escribió ningún mame.ini en {}."
 
-#: filepaths.py:663
+#: filepaths.py:665
 msgid "MAME version:  not working ({})"
 msgstr "Versión MAME: no funciona ({})"
 
-#: filepaths.py:1038
-msgid "{} needs a folder, not a file."
-msgstr "{} necesita una carpeta, no un archivo."
-
-#: filepaths.py:1063
+#: filepaths.py:1079
 msgid "Unable to open {}"
 msgstr "No se puede abrir {}"
 
-#: filepaths.py:1338 rominfo.py:197
+#: filepaths.py:1354 rominfo.py:197
 msgid "MAME did not finish within {} seconds."
 msgstr "MAME no terminó en {} segundos."
 
-#: filepaths.py:1341
+#: filepaths.py:1357
 msgid "MAME could not be run:  {}"
 msgstr "MAME no se pudo ejecutar: {}"
 
-#: filepaths.py:1391
+#: filepaths.py:1407
 msgid "Unable to create the mame.ini file."
 msgstr "No se puede crear el archivo mame.ini."
 
@@ -1645,11 +1653,11 @@ msgstr "Error de metadatos: {}"
 msgid "Categories file loaded successfully"
 msgstr "Archivo de categorías cargado exitosamente"
 
-#: functions.py:824
+#: functions.py:776
 msgid "Reading history.xml file."
 msgstr "Leyendo el archivo historial.xml."
 
-#: functions.py:857
+#: functions.py:815
 msgid "No History file defined"
 msgstr "No hay ningún archivo de historial definido"
 
@@ -1661,23 +1669,23 @@ msgstr ""
 "No se puede localizar el archivo categorías.dat.  Seleccione algunas "
 "categorías de ROM marcando la casilla de la categoría."
 
-#: functions.py:827
+#: functions.py:779
 msgid "Reading mameinfo.dat file."
 msgstr "Leyendo el archivo mameinfo.dat."
 
-#: functions.py:1249
+#: functions.py:1210
 msgid "Total ROMs: "
 msgstr "ROM totales:"
 
-#: functions.py:1254
+#: functions.py:1215
 msgid "Exists: "
 msgstr "Existe:"
 
-#: functions.py:1259
+#: functions.py:1220
 msgid "In Current View: "
 msgstr "En vista actual:"
 
-#: functions.py:877
+#: functions.py:835
 msgid ""
 "No information in the History file for System: {rom} with system program "
 "{program}"
@@ -1685,19 +1693,19 @@ msgstr ""
 "No hay información en el archivo Historial para el Sistema: {rom} con el "
 "programa del sistema {program}"
 
-#: functions.py:887
+#: functions.py:848
 msgid "No information in the History file for {}"
 msgstr "No hay información en el archivo Historial de {}"
 
-#: functions.py:1333
+#: functions.py:1294
 msgid "Skipped {} as it does not exist\n"
 msgstr "Se omitió {} porque no existe\n"
 
-#: functions.py:834
+#: functions.py:786
 msgid "Unable to read the {file_type} file at \"{path}\": {error}"
 msgstr "No se puede leer el archivo {file_type} en \"{path}\": {error}"
 
-#: functions.py:863
+#: functions.py:821
 msgid ""
 "No information in the {file_type} file for System: {rom} with system program"
 " {program}"
@@ -1705,49 +1713,49 @@ msgstr ""
 "No hay información en el archivo {file_type} para el Sistema: {rom} con el "
 "programa del sistema {program}"
 
-#: functions.py:870
+#: functions.py:828
 msgid "No history text found between $mame and $end tags for ROM: {}"
 msgstr ""
 "No se encontró texto de historial entre las etiquetas $mame y $end para ROM:"
 " {}"
 
-#: functions.py:1021
+#: functions.py:982
 msgid "No joystick available for navigation"
 msgstr "No hay joystick disponible para la navegación."
 
-#: functions.py:993
+#: functions.py:954
 msgid "Using {} for navigation"
 msgstr "Usando {} para la navegación"
 
-#: global_defaults.py:50
+#: global_defaults.py:88
 msgid "English"
 msgstr "Inglés"
 
-#: global_defaults.py:51
+#: global_defaults.py:89
 msgid "German"
 msgstr "Alemán"
 
-#: global_defaults.py:52
+#: global_defaults.py:90
 msgid "Spanish"
 msgstr "Español"
 
-#: global_defaults.py:53
+#: global_defaults.py:91
 msgid "French"
 msgstr "Francés"
 
-#: global_defaults.py:54
+#: global_defaults.py:92
 msgid "Japanese"
 msgstr "Japonés"
 
-#: global_defaults.py:55
+#: global_defaults.py:93
 msgid "Chinese"
 msgstr "Chino"
 
-#: global_defaults.py:56
+#: global_defaults.py:94
 msgid "Russian"
 msgstr "Ruso"
 
-#: image_picker_dialog.py:75 software_browser.py:87
+#: image_picker_dialog.py:75 software_browser.py:110
 msgid "Loading..."
 msgstr "Cargando..."
 
@@ -1774,6 +1782,588 @@ msgstr "Seleccionar idioma"
 #: languagepicker.py:193
 msgid "pfeMAME will use the new language after it has been restarted."
 msgstr "pfeMAME usará el nuevo idioma después de reiniciarse."
+
+#: mame_options.py:60
+msgid "Rotation"
+msgstr "Rotación"
+
+#: mame_options.py:60
+msgid "Analog controls"
+msgstr "Controles analógicos"
+
+#: mame_options.py:60
+msgid "Debugging"
+msgstr "Depuración"
+
+#: mame_options.py:52
+msgid "Video"
+msgstr "Vídeo"
+
+#: mame_options.py:53
+msgid "Sound"
+msgstr "Sonido"
+
+#: mame_options.py:54
+msgid "Input"
+msgstr "Entrada"
+
+#: mame_options.py:55
+msgid "Performance"
+msgstr "Rendimiento"
+
+#: mame_options.py:56
+msgid "Saving"
+msgstr "Guardado"
+
+#: mame_options.py:57
+msgid "Computers"
+msgstr "Ordenadores"
+
+#: mame_options.py:58
+msgid "Miscellaneous"
+msgstr "Varios"
+
+#: mame_options.py:65
+msgid "Run in a window"
+msgstr "Ejecutar en una ventana"
+
+#: mame_options.py:66
+msgid "Run in a window instead of full screen"
+msgstr "Ejecutar en una ventana en vez de a pantalla completa"
+
+#: mame_options.py:67
+msgid "Start with a large window"
+msgstr "Empezar con una ventana grande"
+
+#: mame_options.py:68
+msgid "Otherwise the window is as small as the game"
+msgstr "Si no, la ventana es tan pequeña como el juego"
+
+#: mame_options.py:69
+msgid "Video system"
+msgstr "Sistema de vídeo"
+
+#: mame_options.py:70
+msgid "How MAME draws the picture"
+msgstr "Cómo dibuja MAME la imagen"
+
+#: mame_options.py:71
+msgid "Keep the shape of the picture"
+msgstr "Mantener la forma de la imagen"
+
+#: mame_options.py:72
+msgid "Do not stretch it to fill the screen"
+msgstr "No estirarla para llenar la pantalla"
+
+#: mame_options.py:73
+msgid "Enlarge to any size"
+msgstr "Ampliar a cualquier tamaño"
+
+#: mame_options.py:74
+msgid "Off = only whole multiples of the original, which looks more even"
+msgstr "No = solo múltiplos enteros del original, que se ve más uniforme"
+
+#: mame_options.py:75
+msgid "Smooth picture"
+msgstr "Suavizar la imagen"
+
+#: mame_options.py:76
+msgid "Off = hard edges between pixels"
+msgstr "No = bordes nítidos entre píxeles"
+
+#: mame_options.py:77
+msgid "Sharper enlarging"
+msgstr "Ampliación más nítida"
+
+#: mame_options.py:78
+msgid "Enlarge this many times before smoothing"
+msgstr "Ampliar estas veces antes de suavizar"
+
+#: mame_options.py:79
+msgid "Screen overlay"
+msgstr "Superposición de pantalla"
+
+#: mame_options.py:80
+msgid "Scan lines or a mask from the artwork folder"
+msgstr "Líneas de barrido o una máscara de la carpeta de artwork"
+
+#: mame_options.py:81
+msgid "Crop displayed artwork"
+msgstr "Recortar la obra de arte mostrada"
+
+#: mame_options.py:82
+msgid "Crop artwork to the game screen area only"
+msgstr "Recortar las ilustraciones a la zona de juego"
+
+#: mame_options.py:83
+msgid "Brightness"
+msgstr "Brillo"
+
+#: mame_options.py:85
+msgid "Contrast"
+msgstr "Contraste"
+
+#: mame_options.py:87
+msgid "Gamma"
+msgstr "Gamma"
+
+#: mame_options.py:89
+msgid "Vertical sync"
+msgstr "Sincronización vertical"
+
+#: mame_options.py:90
+msgid "Prevents torn pictures"
+msgstr "Evita imágenes partidas"
+
+#: mame_options.py:91
+msgid "Follow the screen's refresh rate"
+msgstr "Seguir la frecuencia de la pantalla"
+
+#: mame_options.py:92
+msgid "Smoother scrolling, but the game can run a little too fast or too slow"
+msgstr ""
+"Desplazamiento más suave, pero el juego puede ir algo más rápido o más lento"
+
+#: mame_options.py:93
+msgid "Low latency"
+msgstr "Baja latencia"
+
+#: mame_options.py:94
+msgid ""
+"Answers faster to the controls. Best with a screen that has a variable "
+"refresh rate"
+msgstr ""
+"Responde antes a los controles. Mejor con una pantalla de frecuencia "
+"variable"
+
+#: mame_options.py:95
+msgid "Change the screen resolution"
+msgstr "Cambiar la resolución de la pantalla"
+
+#: mame_options.py:96
+msgid "In full screen, use the resolution closest to the game's"
+msgstr "A pantalla completa, usar la resolución más parecida a la del juego"
+
+#: mame_options.py:97
+msgid "Windows"
+msgstr "Ventanas"
+
+#: mame_options.py:98
+msgid "For machines with several screens"
+msgstr "Para máquinas con varias pantallas"
+
+#: mame_options.py:99
+msgid "BGFX backend"
+msgstr "Motor BGFX"
+
+#: mame_options.py:100
+msgid "Rendering backend used by the bgfx video system"
+msgstr "Motor gráfico del sistema de vídeo bgfx"
+
+#: mame_options.py:101
+msgid "BGFX screen chains"
+msgstr "Cadenas de pantalla BGFX"
+
+#: mame_options.py:102
+msgid "Shader chain applied to each display"
+msgstr "Cadena de shaders de cada pantalla"
+
+#: mame_options.py:103
+msgid "BGFX shadow mask"
+msgstr "Máscara de sombra BGFX"
+
+#: mame_options.py:104
+msgid "Shadow mask effect picture"
+msgstr "Imagen del efecto de máscara de sombra"
+
+#: mame_options.py:105
+msgid "Line width of vector games"
+msgstr "Grosor de línea de los juegos vectoriales"
+
+#: mame_options.py:106
+msgid "For games such as Asteroids"
+msgstr "Para juegos como Asteroids"
+
+#: mame_options.py:107
+msgid "Flicker of vector games"
+msgstr "Parpadeo de los juegos vectoriales"
+
+#: mame_options.py:109
+msgid "Turn vertical games right"
+msgstr "Girar juegos verticales a la derecha"
+
+#: mame_options.py:110 mame_options.py:112
+msgid "For a screen that stands on its side"
+msgstr "Para una pantalla puesta de lado"
+
+#: mame_options.py:111
+msgid "Turn vertical games left"
+msgstr "Girar juegos verticales a la izquierda"
+
+#: mame_options.py:113
+msgid "Turn right"
+msgstr "Girar a la derecha"
+
+#: mame_options.py:115
+msgid "Turn left"
+msgstr "Girar a la izquierda"
+
+#: mame_options.py:117
+msgid "Mirror left to right"
+msgstr "Invertir izquierda y derecha"
+
+#: mame_options.py:119
+msgid "Mirror top to bottom"
+msgstr "Invertir arriba y abajo"
+
+#: mame_options.py:120
+msgid "For cocktail tables"
+msgstr "Para máquinas de mesa"
+
+#: mame_options.py:121
+msgid "Use sample files"
+msgstr "Usar archivos de muestras"
+
+#: mame_options.py:122
+msgid "Use sound samples if they are available"
+msgstr "Usar muestras de sonido si las hay"
+
+#: mame_options.py:123
+msgid "Sample rate"
+msgstr "Frecuencia de muestreo"
+
+#: mame_options.py:124
+msgid "Lower rates need less processing power"
+msgstr "Las frecuencias bajas exigen menos potencia"
+
+#: mame_options.py:125
+msgid "Volume (dB)"
+msgstr "Volumen (dB)"
+
+#: mame_options.py:126
+msgid "Startup volume in decibels"
+msgstr "Volumen inicial en decibelios"
+
+#: mame_options.py:127
+msgid "Sound system"
+msgstr "Sistema de sonido"
+
+#: mame_options.py:128
+msgid "Which sound output to use"
+msgstr "Qué salida de sonido usar"
+
+#: mame_options.py:129
+msgid "Audio latency"
+msgstr "Latencia de audio"
+
+#: mame_options.py:130
+msgid "Raise this if the sound crackles"
+msgstr "Súbelo si el sonido crepita"
+
+#: mame_options.py:131
+msgid "Use joystick"
+msgstr "Usar joystick"
+
+#: mame_options.py:132
+msgid "Enable joysticks and gamepads"
+msgstr "Activar joysticks y mandos"
+
+#: mame_options.py:133
+msgid "Joystick dead zone"
+msgstr "Zona muerta del joystick"
+
+#: mame_options.py:134
+msgid "How far a stick has to move before it counts"
+msgstr "Cuánto hay que mover la palanca para que cuente"
+
+#: mame_options.py:135
+msgid "Joystick end zone"
+msgstr "Zona final del joystick"
+
+#: mame_options.py:136
+msgid "Where a stick counts as fully pushed"
+msgstr "Dónde cuenta la palanca como empujada al máximo"
+
+#: mame_options.py:138
+msgid "Allow opposite directions together"
+msgstr "Permitir direcciones opuestas a la vez"
+
+#: mame_options.py:138
+msgid "Left with right, or up with down"
+msgstr "Izquierda con derecha, o arriba con abajo"
+
+#: mame_options.py:139
+msgid "Use mouse"
+msgstr "Usar el ratón"
+
+#: mame_options.py:140
+msgid "Enable the mouse for games that can use it"
+msgstr "Activar el ratón en los juegos que lo admiten"
+
+#: mame_options.py:141
+msgid "Tell several mice apart"
+msgstr "Distinguir varios ratones"
+
+#: mame_options.py:142
+msgid "For two trackballs or spinners"
+msgstr "Para dos trackballs o spinners"
+
+#: mame_options.py:143
+msgid "Tell several keyboards apart"
+msgstr "Distinguir varios teclados"
+
+#: mame_options.py:144
+msgid "For arcade controls that work as keyboards"
+msgstr "Para controles arcade que funcionan como teclados"
+
+#: mame_options.py:145
+msgid "Use lightgun"
+msgstr "Usar pistola de luz"
+
+#: mame_options.py:146
+msgid "Enable a lightgun. Do not combine with the mouse"
+msgstr "Activar la pistola de luz. No combinar con el ratón"
+
+#: mame_options.py:147
+msgid "Controller file"
+msgstr "Archivo de controlador"
+
+#: mame_options.py:148
+msgid "Ready-made controls from the controller files folder"
+msgstr "Controles ya preparados de la carpeta de archivos de controlador"
+
+#: mame_options.py:149
+msgid "Easier button combinations"
+msgstr "Combinaciones de botones más fáciles"
+
+#: mame_options.py:150
+msgid ""
+"For keyboards that miss buttons pressed together. Controls answer a little "
+"slower"
+msgstr ""
+"Para teclados que pierden botones pulsados a la vez. Los controles responden"
+" algo más lento"
+
+#: mame_options.py:151
+msgid "Length of a coin pulse"
+msgstr "Duración del pulso de moneda"
+
+#: mame_options.py:152
+msgid "Raise this if coins are not counted. 0 = as the game wants, -1 = off"
+msgstr "Súbelo si no cuentan las monedas. 0 = según el juego, -1 = no"
+
+#: mame_options.py:153
+msgid "Controls work in the background"
+msgstr "Controles activos en segundo plano"
+
+#: mame_options.py:154
+msgid "Also when another window is in front"
+msgstr "También cuando otra ventana está delante"
+
+#: mame_options.py:155
+msgid "UI mode key"
+msgstr "Tecla del modo de interfaz"
+
+#: mame_options.py:156
+msgid "Key that toggles MAME's own keys in computer systems"
+msgstr "Tecla que activa las teclas propias de MAME en ordenadores"
+
+#: mame_options.py:157
+msgid "Paddle"
+msgstr "Paleta"
+
+#: mame_options.py:158 mame_options.py:160 mame_options.py:162
+#: mame_options.py:164 mame_options.py:166 mame_options.py:168
+#: mame_options.py:170 mame_options.py:172
+msgid "Switched on by itself for games with this control"
+msgstr "Se activa solo en los juegos con este control"
+
+#: mame_options.py:159
+msgid "Analog stick"
+msgstr "Palanca analógica"
+
+#: mame_options.py:161
+msgid "Pedal"
+msgstr "Pedal"
+
+#: mame_options.py:163
+msgid "Dial or spinner"
+msgstr "Dial o spinner"
+
+#: mame_options.py:165
+msgid "Trackball"
+msgstr "Trackball"
+
+#: mame_options.py:167
+msgid "Light gun"
+msgstr "Pistola de luz"
+
+#: mame_options.py:170
+msgid "Positional control"
+msgstr "Control de posición"
+
+#: mame_options.py:171
+msgid "Mouse"
+msgstr "Ratón"
+
+#: mame_options.py:173
+msgid "Normal speed"
+msgstr "Velocidad normal"
+
+#: mame_options.py:174
+msgid "Off = as fast as this computer can"
+msgstr "No = tan rápido como pueda este ordenador"
+
+#: mame_options.py:175
+msgid "Speed"
+msgstr "Velocidad"
+
+#: mame_options.py:176
+msgid "0.5 = half as fast, 2 = twice as fast"
+msgstr "0,5 = la mitad de rápido, 2 = el doble"
+
+#: mame_options.py:177
+msgid "Automatic frame skip"
+msgstr "Salto de fotogramas automático"
+
+#: mame_options.py:178
+msgid "Skip frames to keep full speed on slow machines"
+msgstr "Saltar fotogramas para mantener la velocidad en equipos lentos"
+
+#: mame_options.py:179
+msgid "Frame skip"
+msgstr "Salto de fotogramas"
+
+#: mame_options.py:180
+msgid "Pictures left out of every 12"
+msgstr "Imágenes omitidas de cada 12"
+
+#: mame_options.py:181
+msgid "Go on where I stopped"
+msgstr "Seguir donde lo dejé"
+
+#: mame_options.py:182
+msgid "Save on exit and load at the next start, for games that can"
+msgstr ""
+"Guardar al salir y cargar al volver a empezar, en los juegos que pueden"
+
+#: mame_options.py:183
+msgid "Keep high scores and settings"
+msgstr "Conservar récords y ajustes"
+
+#: mame_options.py:184
+msgid "The machine's own memory (NVRAM)"
+msgstr "La memoria propia de la máquina (NVRAM)"
+
+#: mame_options.py:185
+msgid "Rewind"
+msgstr "Rebobinar"
+
+#: mame_options.py:186
+msgid "Pause and go back picture by picture with Left Shift and ~"
+msgstr "Pausa y retrocede imagen a imagen con Mayús izquierda y ~"
+
+#: mame_options.py:187
+msgid "Memory for rewinding (MB)"
+msgstr "Memoria para rebobinar (MB)"
+
+#: mame_options.py:189
+msgid "Natural keyboard"
+msgstr "Teclado natural"
+
+#: mame_options.py:190
+msgid "Keys type what is printed on this computer's keyboard"
+msgstr "Las teclas escriben lo que pone en el teclado de este ordenador"
+
+#: mame_options.py:191
+msgid "MAME's own keys at the start"
+msgstr "Teclas propias de MAME desde el inicio"
+
+#: mame_options.py:192
+msgid "Such as Tab and Esc, on computers with a keyboard"
+msgstr "Como Tab y Esc, en ordenadores con teclado"
+
+#: mame_options.py:193
+msgid "Type at the start"
+msgstr "Escribir al empezar"
+
+#: mame_options.py:194
+msgid "For example  LOAD \"\"\\n  where \\n is the Enter key"
+msgstr "Por ejemplo  LOAD \"\"\\n  donde \\n es la tecla Intro"
+
+#: mame_options.py:195
+msgid "Seconds before typing"
+msgstr "Segundos antes de escribir"
+
+#: mame_options.py:197
+msgid "Enable cheats"
+msgstr "Activar trucos"
+
+#: mame_options.py:198
+msgid "Load cheats from the cheat folder"
+msgstr "Cargar trucos de la carpeta de trucos"
+
+#: mame_options.py:199
+msgid "Allow plugins"
+msgstr "Permitir plugins"
+
+#: mame_options.py:201
+msgid "Plugins"
+msgstr "Complementos"
+
+#: mame_options.py:202
+msgid ""
+"Extras such as hiscore, which keeps high scores of games that forget them"
+msgstr ""
+"Extras como hiscore, que conserva los récords de juegos que los olvidan"
+
+#: mame_options.py:203
+msgid "Skip game information"
+msgstr "Omitir la información del juego"
+
+#: mame_options.py:204
+msgid "Skip the information screen when a game starts"
+msgstr "Omitir la pantalla de información al empezar"
+
+#: mame_options.py:205
+msgid "Ask before closing"
+msgstr "Preguntar antes de cerrar"
+
+#: mame_options.py:207
+msgid "Language of MAME's menus"
+msgstr "Idioma de los menús de MAME"
+
+#: mame_options.py:209
+msgid "Write MAME log file"
+msgstr "Escribir el registro de MAME"
+
+#: mame_options.py:210
+msgid "Write MAME's log messages to error.log"
+msgstr "Escribir los mensajes de MAME en error.log"
+
+#: mame_options.py:211
+msgid "Show diagnostic messages"
+msgstr "Mostrar mensajes de diagnóstico"
+
+#: mame_options.py:212
+msgid "Show MAME's diagnostics in the messages window"
+msgstr "Mostrar los diagnósticos de MAME en la ventana de mensajes"
+
+#: mame_options.py:213
+msgid "BIOS"
+msgstr "BIOS"
+
+#: mame_options.py:214
+msgid "BIOS set used by this machine"
+msgstr "Set de BIOS que usa esta máquina"
+
+#: mame_options.py:215 PanelSlots.py:183
+msgid "Memory"
+msgstr "Memoria"
+
+#: mame_options.py:216 PanelSlots.py:180
+msgid "Size of the RAM of this machine"
+msgstr "Tamaño de la RAM de esta máquina"
 
 #: online_rom_search.py:297
 msgid "Searching archive.org for {}.zip"
@@ -1804,109 +2394,6 @@ msgstr ""
 #: online_rom_search.py:457
 msgid "archive.org login failed"
 msgstr "Error al iniciar sesión en archive.org"
-
-#: PanelDebug.py:30
-msgid "Write MAME log messages to file"
-msgstr "Escribir mensajes de registro de MAME en un archivo"
-
-#: PanelDebug.py:32
-msgid "Display debug messages"
-msgstr "Mostrar mensajes de depuración"
-
-#: PanelDebug.py:36
-msgid "Write MAME messages to the log file"
-msgstr "Escribe mensajes MAME en el archivo de registro."
-
-#: PanelDebug.py:37
-msgid "Displays MAME diagnostics messages.  Can be useful for debugging."
-msgstr ""
-"Muestra mensajes de diagnóstico MAME.  Puede resultar útil para la "
-"depuración."
-
-#: PanelInput.py:35
-msgid "Use Mouse"
-msgstr "Usar el ratón"
-
-#: PanelInput.py:37
-msgid "Use Joystick"
-msgstr "Usar palanca de mando"
-
-#: PanelInput.py:39
-msgid "Use Lightgun (Don't use with Use Mouse)"
-msgstr "Use Lightgun (No lo use con Use Mouse)"
-
-#: PanelInput.py:41
-msgid "Offscreen Reload"
-msgstr "Recarga fuera de pantalla"
-
-#: PanelInput.py:45
-msgid ""
-"Enables the mouse for ROMs that can use it - typically lightgun ROMs that "
-"just use the mouse."
-msgstr ""
-"Habilita el mouse para las ROM que pueden usarlo, generalmente ROM de "
-"pistola ligera que solo usan el mouse."
-
-#: PanelInput.py:47
-msgid "Enables the joystick for ROMs that can use it"
-msgstr "Habilita el joystick para ROM que puedan usarlo"
-
-#: PanelInput.py:48
-msgid ""
-"Enables the lightgun controller if present.  Most lightgun ROMs just use the"
-" mouse.  If you have to enable this, disable the Use Mouse."
-msgstr ""
-"Habilita el controlador de pistola de luz si está presente.  La mayoría de "
-"las ROM de Lightgun solo usan el mouse.  Si tiene que habilitar esto, "
-"deshabilite Usar mouse."
-
-#: PanelInput.py:51
-msgid "Reload when pointer is out of bounds by simulating offscreen"
-msgstr ""
-"Recargar cuando el puntero esté fuera de los límites simulando fuera de "
-"pantalla"
-
-#: PanelMisc.py:36
-msgid "Enable Cheats"
-msgstr "Habilitar trucos"
-
-#: PanelMisc.py:38
-msgid "Skip ROM Info on startup"
-msgstr "Saltar información de ROM al iniciar"
-
-#: PanelMisc.py:42
-msgid ""
-"This enables ROMs cheats.  The cheat file must exist and MAME must know "
-"where it is."
-msgstr ""
-"Esto permite hacer trampas en ROM.  El archivo de trucos debe existir y MAME"
-" debe saber dónde está."
-
-#: PanelMisc.py:44
-msgid "Skips the ROM information screen when MAME launches."
-msgstr "Omite la pantalla de información de la ROM cuando se inicia MAME."
-
-#: PanelOSD.py:33
-msgid "OSD UI Key"
-msgstr "Tecla de interfaz de usuario OSD"
-
-#: PanelOSD.py:36
-msgid "Select the key used to toggle the OSD UI mode for systems"
-msgstr ""
-"Seleccione la tecla utilizada para alternar el modo de interfaz de usuario "
-"OSD para sistemas"
-
-#: PanelPerformance.py:29
-msgid "Auto Frame skip"
-msgstr "Salto automático de fotogramas"
-
-#: PanelPerformance.py:33
-msgid ""
-"Automatically skip frames to improve ROM speed.  Can be useful for slow "
-"ROMs."
-msgstr ""
-"Saltar fotogramas automáticamente para mejorar la velocidad de la ROM.  "
-"Puede resultar útil para ROM lentas."
 
 #: PanelPfeMame.py:58
 msgid "Startup"
@@ -1940,13 +2427,13 @@ msgstr "Elementos de la interfaz de usuario"
 msgid "Special UI"
 msgstr "IU especial"
 
-#: PanelPfeMame.py:254
+#: PanelPfeMame.py:253
 msgid "Set the size of the ROM image tiles in 'Tile View'."
 msgstr ""
 "Establezca el tamaño de los mosaicos de la imagen ROM en 'Vista de "
 "mosaicos'."
 
-#: PanelPfeMame.py:257
+#: PanelPfeMame.py:256
 msgid ""
 "This sets the default view that the ROMs list will show when the application"
 " starts up."
@@ -1954,7 +2441,7 @@ msgstr ""
 "Esto establece la vista predeterminada que mostrará la lista de ROM cuando "
 "se inicie la aplicación."
 
-#: PanelPfeMame.py:260
+#: PanelPfeMame.py:259
 msgid ""
 "This sets the number of days after which a prompt is produced at startup to "
 "refresh the ROMs cache."
@@ -1962,7 +2449,7 @@ msgstr ""
 "Esto establece el número de días después de los cuales se produce un mensaje"
 " al inicio para actualizar la memoria caché de la ROM."
 
-#: PanelPfeMame.py:263
+#: PanelPfeMame.py:262
 msgid ""
 "Number of minutes of inactivity before the screensaver is activated.  Set to"
 " Zero to disable."
@@ -1970,7 +2457,7 @@ msgstr ""
 "Número de minutos de inactividad antes de que se active el salvapantallas.  "
 "Establezca en Cero para desactivarlo."
 
-#: PanelPfeMame.py:267
+#: PanelPfeMame.py:266
 msgid ""
 "This sets the scaling size for the ROM icons (if any exist and they are "
 "enabled).  16 pixels is the default."
@@ -1978,17 +2465,17 @@ msgstr ""
 "Esto establece el tamaño de escala para los íconos de la ROM (si existen y "
 "están habilitados).  16 píxeles es el valor predeterminado."
 
-#: PanelPfeMame.py:273
+#: PanelPfeMame.py:272
 msgid "The joystick or gamepad used to navigate the Main View and Tile View."
 msgstr ""
 "El joystick o gamepad utilizado para navegar por la Vista principal y la "
 "Vista en mosaico."
 
-#: PanelPfeMame.py:276
+#: PanelPfeMame.py:275
 msgid "* - Requires restart  ** - Requires database refresh"
 msgstr "* - Requiere reinicio ** - Requiere actualización de la base de datos"
 
-#: PanelPfeMame.py:290
+#: PanelPfeMame.py:289
 msgid ""
 "Choose the language pfeMAME uses.  pfeMAME must be restarted for the change "
 "to take effect."
@@ -1996,65 +2483,65 @@ msgstr ""
 "Elija el idioma que utiliza pfeMAME.  Se debe reiniciar pfeMAME para que el "
 "cambio surta efecto."
 
-#: PanelPfeMame.py:293
+#: PanelPfeMame.py:292
 msgid "Language (*)"
 msgstr "Idioma (*)"
 
-#: PanelPfeMame.py:337
+#: PanelPfeMame.py:336
 msgid "Number of days to check ROM cache"
 msgstr "Número de días para comprobar el caché de la ROM"
 
-#: PanelPfeMame.py:338
+#: PanelPfeMame.py:337
 msgid "Minutes for Screensaver"
 msgstr "Minutos para salvapantallas"
 
-#: PanelPfeMame.py:339
+#: PanelPfeMame.py:338
 msgid "Default ROM list view at startup"
 msgstr "Vista de lista de ROM predeterminada al inicio"
 
-#: PanelPfeMame.py:340
+#: PanelPfeMame.py:339
 msgid "Icons Size for ROMs list (*)"
 msgstr "Tamaño de iconos para lista de ROM (*)"
 
-#: PanelPfeMame.py:341
+#: PanelPfeMame.py:340
 msgid "Tile Size in Tile View"
 msgstr "Tamaño de mosaico en la vista de mosaico"
 
-#: PanelPfeMame.py:342
+#: PanelPfeMame.py:341
 msgid "Joystick Selected For Navigation (*)"
 msgstr "Joystick seleccionado para navegación (*)"
 
-#: PanelPfeMame.py:532
+#: PanelPfeMame.py:537
 msgid "Are you sure you want to reset all colors?"
 msgstr "¿Estás seguro de que quieres restablecer todos los colores?"
 
-#: PanelPfeMame.py:532
+#: PanelPfeMame.py:537
 msgid "Reset all colors to default"
 msgstr "Restablecer todos los colores a los valores predeterminados"
 
-#: PanelPfeMame.py:537
+#: PanelPfeMame.py:542
 msgid "Are you sure you want to change all colors to the Dark Theme?"
 msgstr "¿Estás seguro de que deseas cambiar todos los colores al tema oscuro?"
 
-#: PanelPfeMame.py:538
+#: PanelPfeMame.py:543
 msgid "Select Dark Theme"
 msgstr "Seleccionar tema oscuro"
 
-#: PanelPfeMame.py:693
+#: PanelPfeMame.py:698
 msgid "DEFAULT ALL COLORS"
 msgstr "POR DEFECTO TODOS LOS COLORES"
 
-#: PanelPfeMame.py:694
+#: PanelPfeMame.py:699
 msgid "Set all color values to their application default."
 msgstr ""
 "Establezca todos los valores de color en los valores predeterminados de su "
 "aplicación."
 
-#: PanelPfeMame.py:701
+#: PanelPfeMame.py:706
 msgid "SELECT DARK THEME"
 msgstr "SELECCIONAR TEMA OSCURO"
 
-#: PanelPfeMame.py:702
+#: PanelPfeMame.py:707
 msgid "Set the application colors to Dark Theme."
 msgstr "Establezca los colores de la aplicación en Tema oscuro."
 
@@ -2433,71 +2920,67 @@ msgstr "Color del control deslizante de la barra de desplazamiento:"
 msgid "Scrollbar Track Color:"
 msgstr "Color de pista de la barra de desplazamiento:"
 
-#: PanelPfeMame.py:670
+#: PanelPfeMame.py:675
 msgid "Click here to change the color"
 msgstr "Haga clic aquí para cambiar el color"
 
-#: PanelSlots.py:113
+#: PanelSlots.py:156
 msgid "Slots Configuration"
 msgstr "Configuración de ranuras"
 
-#: PanelSlots.py:177
+#: PanelSlots.py:241
 msgid "Manual Configuration:"
 msgstr "Configuración manual:"
 
-#: PanelSlots.py:265
+#: PanelSlots.py:331
 msgid "Slots Configuration: Slots From INI File"
 msgstr "Configuración de ranuras: ranuras desde archivo INI"
 
-#: PanelSlots.py:411
+#: PanelSlots.py:478
 msgid "Slots Configuration: Slots Empty"
 msgstr "Configuración de ranuras: Ranuras vacías"
 
-#: PanelSlots.py:465
+#: PanelSlots.py:533
 msgid "Load Slot Preset"
 msgstr "Cargar configuración de ranuras"
 
-#: PanelSlots.py:476 PanelSlots.py:477
+#: PanelSlots.py:544 PanelSlots.py:545
 msgid "Delete Slot Preset"
 msgstr "Eliminar configuración de ranuras"
 
-#: PanelSlots.py:547
+#: PanelSlots.py:613
 msgid "Remove the device from this slot"
 msgstr "Quitar el dispositivo de esta ranura"
 
-#: PanelSlots.py:586
+#: PanelSlots.py:659
 msgid "Slot Name"
 msgstr "Nombre de la ranura"
 
-#: PanelSlots.py:586
+#: PanelSlots.py:659
 msgid "Device Name"
 msgstr "Nombre del dispositivo"
 
-#: PanelSlots.py:587
+#: PanelSlots.py:660
 msgid "Slot Option Name"
 msgstr "Nombre de la opción de ranura"
 
-#: PanelSlots.py:587
+#: PanelSlots.py:660
 msgid "Slot Parent"
 msgstr "Ranura principal"
 
-#: PanelSlots.py:137
+#: PanelSlots.py:198
 msgid "Clear All Selections"
 msgstr "Borrar todas las selecciones"
 
-#: PanelSlots.py:139
-msgid ""
-"This removes the device from every slot.  Note that MAME uses its own "
-"default for any slot that is left empty here."
-msgstr ""
-"Quita el dispositivo de todas las ranuras.  Nota: MAME usa su propio valor "
-"predeterminado para cualquier ranura que quede vacía aquí."
+#: PanelSlots.py:200
+msgid "This removes the device from every slot."
+msgstr "Quita el dispositivo de todas las ranuras."
 
-#: PanelSlots.py:147
+#: PanelSlots.py:209
 msgid "Load MAME Defaults"
 msgstr "Cargar valores predeterminados de MAME"
 
-#: PanelSlots.py:149
+#: PanelSlots.py:211
 msgid ""
 "This sets the slot controls, including the sub-slots of each default device,"
 " to their MAME DEFAULT values found in the systems XML data."
@@ -2506,27 +2989,27 @@ msgstr ""
 "predeterminado, en sus valores PREDETERMINADOS de MAME según los datos XML "
 "del sistema."
 
-#: PanelSlots.py:260 PanelSlots.py:422
+#: PanelSlots.py:326 PanelSlots.py:490
 msgid "Slots Configuration: Slots Set To Default from XML"
 msgstr "Configuración de ranuras: ranuras configuradas por defecto desde XML"
 
-#: PanelSlots.py:447
+#: PanelSlots.py:515
 msgid "Choose a slot preset:"
 msgstr "Elija una configuración:"
 
-#: PanelSlots.py:451
+#: PanelSlots.py:519
 msgid "Name for this slot setup:"
 msgstr "Nombre para esta configuración de ranuras:"
 
-#: PanelSlots.py:451 PanelSlots.py:458
+#: PanelSlots.py:519 PanelSlots.py:526
 msgid "Save Slot Preset"
 msgstr "Guardar configuración de ranuras"
 
-#: PanelSlots.py:157
+#: PanelSlots.py:221
 msgid "Save Preset..."
 msgstr "Guardar configuración..."
 
-#: PanelSlots.py:158
+#: PanelSlots.py:222
 msgid ""
 "Save the current slot setup under a name, so you can switch back to it "
 "later."
@@ -2534,27 +3017,27 @@ msgstr ""
 "Guarda la configuración actual de ranuras con un nombre para poder volver a "
 "ella más tarde."
 
-#: PanelSlots.py:159
+#: PanelSlots.py:223
 msgid "Load Preset..."
 msgstr "Cargar configuración..."
 
-#: PanelSlots.py:159
+#: PanelSlots.py:223
 msgid "Replace the current slot setup with a saved one."
 msgstr "Reemplaza la configuración actual de ranuras por una guardada."
 
-#: PanelSlots.py:160
+#: PanelSlots.py:224
 msgid "Delete Preset..."
 msgstr "Eliminar configuración..."
 
-#: PanelSlots.py:160
+#: PanelSlots.py:224
 msgid "Delete a saved slot setup."
 msgstr "Elimina una configuración de ranuras guardada."
 
-#: PanelSlots.py:161
+#: PanelSlots.py:225
 msgid "Copy MAME Command Line"
 msgstr "Copiar línea de comandos de MAME"
 
-#: PanelSlots.py:162
+#: PanelSlots.py:226
 msgid ""
 "Copy the slot and BIOS options as MAME command-line arguments (e.g. for "
 "sharing)."
@@ -2562,194 +3045,44 @@ msgstr ""
 "Copia las opciones de ranuras y BIOS como argumentos de línea de comandos de"
 " MAME (p. ej. para compartirlas)."
 
-#: PanelSlots.py:472
+#: PanelSlots.py:540
 msgid "Slots Configuration: Preset \"{}\""
 msgstr "Configuración de ranuras: configuración \"{}\""
 
-#: PanelSlots.py:444
+#: PanelSlots.py:512
 msgid "There are no saved slot presets for {} yet."
 msgstr "Todavía no hay configuraciones de ranuras guardadas para {}."
 
-#: PanelSlots.py:462
+#: PanelSlots.py:530
 msgid "Slot preset \"{}\" saved"
 msgstr "Configuración \"{}\" guardada"
 
-#: PanelSlots.py:458
+#: PanelSlots.py:526
 msgid "Replace the existing preset \"{}\"?"
 msgstr "¿Reemplazar la configuración existente \"{}\"?"
 
-#: PanelSlots.py:477
+#: PanelSlots.py:545
 msgid "Delete the preset \"{}\"?"
 msgstr "¿Eliminar la configuración \"{}\"?"
 
-#: PanelSlots.py:486
+#: PanelSlots.py:556
 msgid "Copied: {}"
 msgstr "Copiado: {}"
 
-#: PanelSlots.py:486
+#: PanelSlots.py:556
 msgid "(no slot options)"
 msgstr "(sin opciones de ranuras)"
 
-#: PanelSound.py:48
-msgid "Sample Rate"
-msgstr "Frecuencia de muestreo"
-
-#: PanelSound.py:52
-msgid "Volume"
-msgstr "Volumen"
-
-#: PanelSound.py:58
-msgid "Sound SubSystem"
-msgstr "Subsistema de sonido"
-
-#: PanelSound.py:62
-msgid "Audio Latency"
-msgstr "Latencia de audio"
-
-#: PanelSound.py:64
-msgid "Use Sample Files"
-msgstr "Usar archivos de muestra"
-
-#: PanelSound.py:68
-msgid ""
-"Sets the audio sample rate. Smaller values (e.g. 11025) cause lower audio "
-"quality but faster emulation speed."
-msgstr ""
-"Establece la frecuencia de muestreo de audio. Los valores más pequeños (por "
-"ejemplo, 11025) provocan una calidad de audio más baja pero una velocidad de"
-" emulación más rápida."
-
-#: PanelSound.py:70
-msgid ""
-"Sets the startup volume. It can later be changed with the user interface "
-"(see Keys section). The volume is an attenuation in dB: e.g., \"-12\" will "
-"start with -12dB attenuation.  Allowable values are from 0 to -30."
-msgstr ""
-"Establece el volumen de inicio. Posteriormente se puede cambiar con la "
-"interfaz de usuario (consulte la sección Teclas). El volumen es una "
-"atenuación en dB: por ejemplo, \"-12\" comenzará con una atenuación de -12 "
-"dB.  Los valores permitidos son de 0 a -30."
-
-#: PanelSound.py:74
-msgid ""
-"Specifies which sound subsystem to use. Selecting none disables sound output"
-" altogether (sound hardware is still emulated).  On Windows and Linux, "
-"portaudio is likely to give the lowest possible latency, while Mac users "
-"will find coreaudio provides the best results."
-msgstr ""
-"Especifica qué subsistema de sonido utilizar. Al seleccionar ninguno, se "
-"desactiva la salida de sonido por completo (el hardware de sonido aún se "
-"emula).  En Windows y Linux, es probable que portaudio proporcione la "
-"latencia más baja posible, mientras que los usuarios de Mac encontrarán que "
-"coreaudio proporciona los mejores resultados."
-
-#: PanelSound.py:78
-msgid ""
-"The exact behavior depends on the selected audio output module. Smaller "
-"values provide less audio delay while requiring better system performance. "
-"Higher values increase audio delay but may help avoid buffer under-runs and "
-"audio interruptions.  Allowable values are 1 to 5."
-msgstr ""
-"El comportamiento exacto depende del módulo de salida de audio seleccionado."
-" Los valores más pequeños proporcionan menos retraso de audio y requieren un"
-" mejor rendimiento del sistema. Los valores más altos aumentan el retraso "
-"del audio, pero pueden ayudar a evitar la insuficiencia de datos del búfer y"
-" las interrupciones del audio.  Los valores permitidos son del 1 al 5."
-
-#: PanelSound.py:83
-msgid "Use samples if available."
-msgstr "Utilice muestras si están disponibles."
-
-#: PanelVideo.py:49
-msgid "Enable Window Mode"
-msgstr "Habilitar el modo de ventana"
-
-#: PanelVideo.py:52
-msgid "Crop displayed artwork"
-msgstr "Recortar la obra de arte mostrada"
-
-#: PanelVideo.py:55
-msgid "Disable the display of artwork"
-msgstr "Desactivar la visualización de obras de arte."
-
-#: PanelVideo.py:61
-msgid "Video System for Drawing"
-msgstr "Sistema de vídeo para dibujo."
-
-#: PanelVideo.py:66
-msgid "BGFX Backend"
-msgstr "Servidor BGFX"
-
-#: PanelVideo.py:71
-msgid "BGFX Screen Chains"
-msgstr "Cadenas de pantalla BGFX"
-
-#: PanelVideo.py:76
-msgid "BGFX Shadow Mask"
-msgstr "Máscara de sombra BGFX"
-
-#: PanelVideo.py:79
-msgid ""
-"Select this to run the ROM in windowed mode, otherwise it will run "
-"fullscreen."
-msgstr ""
-"Seleccione esto para ejecutar la ROM en modo ventana; de lo contrario, se "
-"ejecutará en pantalla completa."
-
-#: PanelVideo.py:81
-msgid ""
-"Enable cropping of artwork to the system screen area only. This means that "
-"vertically oriented systems running full screen can display their artwork to"
-" the left and right sides of the screen."
-msgstr ""
-"Habilite el recorte de ilustraciones únicamente en el área de la pantalla "
-"del sistema. Esto significa que los sistemas orientados verticalmente que se"
-" ejecutan en pantalla completa pueden mostrar sus ilustraciones en los lados"
-" izquierdo y derecho de la pantalla."
-
-#: PanelVideo.py:85
-msgid ""
-"This will disable the displaying of ROM artwork defined by the artwork path."
-"  It is not a MAME option but is handled by pfeMAME."
-msgstr ""
-"Esto deshabilitará la visualización de las ilustraciones de la ROM definidas"
-" por la ruta de las ilustraciones.  No es una opción de MAME pero lo maneja "
-"pfeMAME."
-
-#: PanelVideo.py:88
-msgid ""
-"Select the video system that is used for rendering the ROM.  In Linux: "
-"OpenGL can speed things up but may have compatibility issues.  OpenGL16 may "
-"be even faster.  In Windows:  recommend d3d for Direct3D performance.  Use "
-"soft for software rendering if you are having issues."
-msgstr ""
-"Seleccione el sistema de vídeo que se utiliza para renderizar la ROM.  En "
-"Linux: OpenGL puede acelerar las cosas pero puede tener problemas de "
-"compatibilidad.  OpenGL16 puede ser incluso más rápido.  En Windows: "
-"recomiende d3d para el rendimiento de Direct3D.  Utilice software para "
-"renderizado de software si tiene problemas."
-
-#: PanelVideo.py:92
-msgid "Selects a rendering backend for BGFX to use."
-msgstr "Selecciona un backend de renderizado para que lo use BGFX."
-
-#: PanelVideo.py:93
-msgid "This dictates how to handle BGFX rendering on a per-display basis."
-msgstr "Esto dicta cómo manejar la representación BGFX por pantalla."
-
-#: PanelVideo.py:95
-msgid "This specifies the shadow mask effect PNG file."
-msgstr "Esto especifica el archivo PNG con efecto de máscara de sombra."
-
-#: pfemame.py:953 pfemame.py:713 pfemame.py:731 pfemame.py:978 pfemame.py:1619
+#: pfemame.py:1138 pfemame.py:803 pfemame.py:821 pfemame.py:1163
+#: pfemame.py:1803
 msgid "Unknown"
 msgstr "Desconocido"
 
-#: pfemame.py:1258
+#: pfemame.py:1447
 msgid "pfeMAME was restarted automatically"
 msgstr "pfeMAME se reinició automáticamente"
 
-#: pfemame.py:2943
+#: pfemame.py:3136
 msgid ""
 "pfeMAME doesn't know where MAME and your ROMs are yet.  This is normal the first time you run pfeMAME.\n"
 "\n"
@@ -2767,102 +3100,111 @@ msgstr ""
 "\n"
 "Más adelante, al añadir ROM o actualizar MAME, pulse F5 o haga clic en «Refresh» en la pestaña «File» para actualizar la base de datos de ROM."
 
-#: pfemame.py:2959
+#: pfemame.py:3145
 msgid "MAME file path or ROMS folder not found"
 msgstr "Ruta del archivo MAME o carpeta ROMS no encontrada"
 
-#: pfemame.py:3173
+#: pfemame.py:3393
 msgid "Confirm Remove From Favorites"
 msgstr "Confirmar eliminar de favoritos"
 
-#: pfemame.py:462
+#: pfemame.py:5957
+msgid ""
+"SourceForge did not give a checksum for this download, so pfeMAME cannot "
+"check that it arrives complete and unchanged before installing it.  If you "
+"would rather not install it unchecked, choose No and download it yourself "
+"from the pfeMAME SourceForge page."
+msgstr ""
+"SourceForge no proporcionó una suma de comprobación para esta descarga, así "
+"que pfeMAME no puede comprobar que llega completa y sin cambios antes de "
+"instalarla.  Si prefiere no instalarla sin comprobar, elija No y descárguela"
+" usted mismo desde la página de pfeMAME en SourceForge."
+
+#: pfemame.py:507
 msgid "Application Started"
 msgstr "Solicitud iniciada"
 
-#: pfemame.py:640
+#: pfemame.py:685
 msgid "View:"
 msgstr "Vista:"
 
-#: pfemame.py:709
+#: pfemame.py:766
+msgid ""
+"Leave out clones (other versions of a game - regional versions, bootlegs...)"
+" and show only the parent sets"
+msgstr ""
+"Omitir los clones (otras versiones de un juego: versiones regionales, "
+"piratas...) y mostrar solo los sets padre"
+
+#: pfemame.py:769
+msgid ""
+"Leave out the machines MAME marks as not working (those that work with some "
+"problems are still shown)"
+msgstr ""
+"Omitir las máquinas que MAME marca como no funcionales (las que funcionan "
+"con algunos problemas se siguen mostrando)"
+
+#: pfemame.py:799
 msgid "MAME Version: "
 msgstr "Versión MAME:"
 
-#: pfemame.py:727
+#: pfemame.py:817
 msgid "Database Age: "
 msgstr "Edad de la base de datos:"
 
-#: pfemame.py:779
+#: pfemame.py:869
 msgid "ROMs List"
 msgstr "Lista de ROM"
 
-#: pfemame.py:783
+#: pfemame.py:873
 msgid "File Paths"
 msgstr "Rutas de archivos"
 
-#: pfemame.py:792
+#: pfemame.py:882
 msgid "pfeMAME Preferences"
 msgstr "pfeMAME Preferencias"
 
-#: pfemame.py:847
+#: pfemame.py:939
 msgid "Messages:"
 msgstr "Mensajes:"
 
-#: pfemame.py:966
+#: pfemame.py:953
+msgid "Click to show the messages"
+msgstr "Haga clic para mostrar los mensajes"
+
+#: pfemame.py:1151
 msgid "Deployment build is frozen (cx_freeze)"
 msgstr "La compilación de implementación está congelada (cx_freeze)"
 
-#: pfemame.py:968
+#: pfemame.py:1153
 msgid "Deployment build is source (i.e. not frozen)"
 msgstr ""
 "La compilación de implementación es fuente (es decir, no está congelada)"
 
-#: pfemame.py:970
+#: pfemame.py:1155
 msgid "Retrieved MAME & pfeMAME version"
 msgstr "Versión recuperada de MAME y pfeMAME"
 
-#: pfemame.py:1037
+#: pfemame.py:1222
 msgid "Stop rebuilding the ROMs database"
 msgstr "Detener la reconstrucción de la base de datos de ROM"
 
-#: pfemame.py:1052
+#: pfemame.py:1237
 msgid "ROM Categories:"
 msgstr "Categorías ROM:"
 
-#: pfemame.py:1145
+#: pfemame.py:1334
 msgid "MAME Info"
 msgstr "MAME Información"
 
-#: pfemame.py:1688 pfemame.py:2927 pfemame.py:3520 pfemame.py:3811
-#: pfemame.py:3853 pfemame.py:5853 pfemame.py:3942 pfemame.py:2129
-#: pfemame.py:2186 pfemame.py:3550 pfemame.py:3561 pfemame.py:3573
-#: pfemame.py:3871 pfemame.py:4283
+#: pfemame.py:1872 pfemame.py:3118 pfemame.py:3745 pfemame.py:4038
+#: pfemame.py:4080 pfemame.py:6194 pfemame.py:4169 pfemame.py:2291
+#: pfemame.py:2350 pfemame.py:3775 pfemame.py:3786 pfemame.py:3798
+#: pfemame.py:4098 pfemame.py:4527
 msgid "Ready"
 msgstr "Listo"
 
-#: pfemame.py:1855
-msgid ""
-"Reset the pfeMAME INI file to its default settings?  WARNING:  This resets "
-"any changes you have made!"
-msgstr ""
-"¿Restablecer el archivo pfeMAME INI a su configuración predeterminada?  "
-"ADVERTENCIA: ¡Esto restablece cualquier cambio que haya realizado!"
-
-#: pfemame.py:1857
-msgid "Reset pfeMAME INI file"
-msgstr "Restablecer el archivo pfeMAME INI"
-
-#: pfemame.py:1861
-msgid ""
-"Please restart pfeMAME for the new default INI file settings to be used."
-msgstr ""
-"Reinicie pfeMAME para utilizar la nueva configuración predeterminada del "
-"archivo INI."
-
-#: pfemame.py:1862
-msgid "Restart pfeMAME"
-msgstr "Reiniciar pfeMAME"
-
-#: pfemame.py:1874
+#: pfemame.py:2040
 msgid ""
 "IMPORTANT NOTIFICATION:  Please check this window for the ERROR message.  "
 "Double-click to cancel alert."
@@ -2870,31 +3212,31 @@ msgstr ""
 "NOTIFICACIÓN IMPORTANTE: verifique esta ventana para ver el mensaje de "
 "ERROR.  Haga doble clic para cancelar la alerta."
 
-#: pfemame.py:1897
+#: pfemame.py:2065
 msgid "Reading INI file settings"
 msgstr "Lectura de la configuración del archivo INI"
 
-#: pfemame.py:2147
+#: pfemame.py:2309
 msgid "Received data from sourceforge"
 msgstr "Datos recibidos de sourceforge"
 
-#: pfemame.py:2504
+#: pfemame.py:2670
 msgid "Clipboard does not contain a supported image format"
 msgstr "El portapapeles no contiene un formato de imagen compatible"
 
-#: pfemame.py:2525
+#: pfemame.py:2691
 msgid "File saved successfully"
 msgstr "Archivo guardado exitosamente"
 
-#: pfemame.py:2529
+#: pfemame.py:2695
 msgid "Unable to access the clipboard image"
 msgstr "No se puede acceder a la imagen del portapapeles"
 
-#: pfemame.py:2532 pfemame.py:2506
+#: pfemame.py:2698 pfemame.py:2672
 msgid "Image Saving Message"
 msgstr "Mensaje de guardar imagen"
 
-#: pfemame.py:2578
+#: pfemame.py:2746
 msgid ""
 "The INI Folder path is not valid.  Please select EDIT > File Paths and set a"
 " valid path for this folder."
@@ -2902,39 +3244,39 @@ msgstr ""
 "La ruta de la carpeta INI no es válida.  Seleccione EDITAR > Rutas de "
 "archivos y establezca una ruta válida para esta carpeta."
 
-#: pfemame.py:2580
+#: pfemame.py:2748
 msgid "No INI folder path set"
 msgstr "No se ha establecido ninguna ruta de carpeta INI"
 
-#: pfemame.py:2590
+#: pfemame.py:2758
 msgid "Switching to tile view"
 msgstr "Cambiar a vista en mosaico"
 
-#: pfemame.py:2678
+#: pfemame.py:2846
 msgid "Building ROM list. Please Wait........."
 msgstr "Lista de ROM de construcción. Espere por favor........."
 
-#: pfemame.py:2679
+#: pfemame.py:2847
 msgid "Started building full ROMs database"
 msgstr "Comenzó a construir una base de datos ROM completa"
 
-#: pfemame.py:2778 pfemame.py:2760 pfemame.py:2776 pfemame.py:2762
+#: pfemame.py:2946 pfemame.py:2928 pfemame.py:2944 pfemame.py:2930
 msgid "What's New in MAME"
 msgstr "Novedades de MAME"
 
-#: pfemame.py:2822
+#: pfemame.py:2990
 msgid "ROMs database rebuild cancelled"
 msgstr "Reconstrucción de la base de datos de ROM cancelada"
 
-#: pfemame.py:2889
+#: pfemame.py:3059
 msgid "Unable to find the MAME executable."
 msgstr "No se puede encontrar el ejecutable de MAME."
 
-#: pfemame.py:2892
+#: pfemame.py:3075
 msgid "Started reading the temporary ROMs database file"
 msgstr "Comenzó a leer el archivo de base de datos ROM temporal"
 
-#: pfemame.py:2911
+#: pfemame.py:3102
 msgid ""
 "Looks like your ROMs list is empty. Please check that you have at least one "
 "ROM category selected."
@@ -2942,55 +3284,59 @@ msgstr ""
 "Parece que tu lista de ROM está vacía. Verifique que tenga al menos una "
 "categoría de ROM seleccionada."
 
-#: pfemame.py:2912
+#: pfemame.py:3103
 msgid "Empty ROMs list"
 msgstr "Lista de ROM vacías"
 
-#: pfemame.py:2926
+#: pfemame.py:3117
 msgid "0 days"
 msgstr "0 días"
 
-#: pfemame.py:2934
+#: pfemame.py:3125
 msgid "File Paths need to be set up"
 msgstr "Es necesario configurar las rutas de archivo"
 
-#: pfemame.py:2970
+#: pfemame.py:3156
 msgid "Writing the temporary ROMs database file"
 msgstr "Escribir el archivo de base de datos de ROM temporal"
 
-#: pfemame.py:2990
+#: pfemame.py:3176
 msgid "Reading categories from catver.ini"
 msgstr "Lectura de categorías de catver.ini"
 
-#: pfemame.py:3039
+#: pfemame.py:3227
 msgid "Completed reading categories from catver.ini"
 msgstr "Categorías de lectura completadas de catver.ini"
 
-#: pfemame.py:3229
+#: pfemame.py:3449
 msgid "Confirm Remove From Watchlist"
 msgstr "Confirmar eliminar de la lista de seguimiento"
 
-#: pfemame.py:3540
+#: pfemame.py:3765
 msgid "Downloading image..."
 msgstr "Descargando imagen..."
 
-#: pfemame.py:3581 pfemame.py:5653
+#: pfemame.py:3806 pfemame.py:5942
 msgid "Image updated"
 msgstr "Imagen actualizada"
 
-#: pfemame.py:3686
+#: pfemame.py:3913
 msgid "ROM search cancelled"
 msgstr "Búsqueda de ROM cancelada"
 
-#: pfemame.py:3948
+#: pfemame.py:4175
 msgid "ROM downloaded"
 msgstr "ROM descargada"
 
-#: pfemame.py:4125
+#: pfemame.py:4284
+msgid "A game is already running - close it before starting another one"
+msgstr "Ya hay un juego en ejecución: ciérrelo antes de iniciar otro"
+
+#: pfemame.py:4369
 msgid "Important Notification"
 msgstr "Notificación importante"
 
-#: pfemame.py:5142
+#: pfemame.py:5401
 msgid ""
 "Please select a valid ROMs folder and path to the MAME executable from the "
 "File Paths window."
@@ -2998,7 +3344,7 @@ msgstr ""
 "Seleccione una carpeta ROM válida y una ruta al ejecutable MAME en la "
 "ventana Rutas de archivos."
 
-#: pfemame.py:5447
+#: pfemame.py:5733
 msgid ""
 "You have not set a Mapping folder under File Paths.  This is not a standard "
 "MAME folder.  You need to create a folder (Suggest within your MAME folder) "
@@ -3010,11 +3356,11 @@ msgstr ""
 "carpeta MAME) llamada Mapping, y luego, en la ventana Rutas de archivos, "
 "debe configurar la carpeta de Mapeo de entrada en la carpeta que ha creado."
 
-#: pfemame.py:5451
+#: pfemame.py:5737
 msgid "Mapping Folder Not Defined"
 msgstr "Carpeta de mapeo no definida"
 
-#: pfemame.py:5455
+#: pfemame.py:5741
 msgid ""
 "You have not set a Config Folder under file paths.  This needs to be defined"
 " so that the default.cfg file can be copied."
@@ -3022,11 +3368,11 @@ msgstr ""
 "No ha configurado una carpeta de configuración en las rutas de archivo.  "
 "Esto debe definirse para que se pueda copiar el archivo default.cfg."
 
-#: pfemame.py:5457
+#: pfemame.py:5743
 msgid "Config Folder Not Defined"
 msgstr "Carpeta de configuración no definida"
 
-#: pfemame.py:5461
+#: pfemame.py:5747
 msgid ""
 "I am unable to find the default.cfg file within the Config folder set in "
 "File Paths.  Check that the folder exists and that within it there is a "
@@ -3039,832 +3385,11 @@ msgstr ""
 "presente, es posible que no haya ejecutado MAME por primera vez, así que "
 "ejecútelo y verifique nuevamente si el archivo existe."
 
-#: pfemame.py:5465
+#: pfemame.py:5751
 msgid "ERROR - cant find default.cfg"
 msgstr "ERROR: no puedo encontrar default.cfg"
 
-#: pfemame.py:5909
-msgid "Replace image from online..."
-msgstr "Reemplazar imagen desde en línea..."
-
-#: pfemame.py:305
-msgid "Developer mode enabled\n"
-msgstr "Modo de desarrollador habilitado\n"
-
-#: pfemame.py:320
-msgid "Application startup complete in {:.2f} seconds"
-msgstr "El inicio de la aplicación se completa en {:.2f} segundos"
-
-#: pfemame.py:786
-msgid "Default Preferences"
-msgstr "Preferencias predeterminadas"
-
-#: pfemame.py:817 pfemame.py:4811 pfemame.py:3310 pfemame.py:3328
-msgid "No Video Available"
-msgstr "No hay vídeo disponible"
-
-#: pfemame.py:1057
-msgid "Toggle All"
-msgstr "Alternar todo"
-
-#: pfemame.py:1187
-msgid "Empty"
-msgstr "Vacío"
-
-#: pfemame.py:1317
-msgid ""
-"pfeMAME is a cross-platform front-end for the widely popular MAME emulation engine.\n"
-"Please read the manual for a full description of the application and how to use it.\n"
-"Please also rate pfeMAME at the SourceForge page you downloaded it from.\n"
-"For additional requests, you can email pfemame@gmail.com."
-msgstr ""
-"pfeMAME es una interfaz multiplataforma para el popular motor de emulación MAME.\n"
-"Lea el manual para obtener una descripción completa de la aplicación y cómo usarla.\n"
-"Califique también pfeMAME en la página de SourceForge donde lo descargó.\n"
-"Para solicitudes adicionales, puede enviar un correo electrónico a pfemame@gmail.com."
-
-#: pfemame.py:1465
-msgid ""
-"Restored the default.cfg file left over from an unfinished game with an "
-"inputs mapping"
-msgstr ""
-"Se restauró el archivo default.cfg que quedó de una partida sin terminar con"
-" asignación de controles"
-
-#: pfemame.py:1637
-msgid "None of your favorites were found in the ROM folders."
-msgstr "No se encontró ninguno de sus favoritos en las carpetas de ROM."
-
-#: pfemame.py:1638 pfemame.py:1699
-msgid "Export Complete"
-msgstr "Exportación completa"
-
-#: pfemame.py:1691
-msgid "{} favorite file(s) successfully exported."
-msgstr "{} archivo(s) favorito(s) exportado(s) exitosamente."
-
-#: pfemame.py:1697
-msgid "The export was cancelled."
-msgstr "Se canceló la exportación."
-
-#: pfemame.py:1708 pfemame.py:4224
-msgid "Unapplied FilePath changes – are you sure you wish to discard changes?"
-msgstr ""
-"Cambios de FilePath no aplicados: ¿está seguro de que desea descartar los "
-"cambios?"
-
-#: pfemame.py:1709 pfemame.py:4225
-msgid "Unapplied Changes"
-msgstr "Cambios no aplicados"
-
-#: pfemame.py:1902
-msgid "New pfeMAME.ini file created as existing one not found"
-msgstr "Nuevo archivo pfeMAME.ini creado como existente no encontrado"
-
-#: pfemame.py:2079
-msgid "New Version Available"
-msgstr "Nueva versión disponible"
-
-#: pfemame.py:2082
-msgid "Don't check for updates on startup"
-msgstr "No busque actualizaciones al iniciar"
-
-#: pfemame.py:2121
-msgid "Checking for Software Updates"
-msgstr "Buscando actualizaciones de software"
-
-#: pfemame.py:2124
-msgid "Checking for software update - requesting data from sourceforge"
-msgstr ""
-"Comprobando actualizaciones de software: solicitando datos de sourceforge"
-
-#: pfemame.py:2429 rominfo.py:363 xmlinfo.py:417
-msgid "Unable to open the clipboard"
-msgstr "No se puede abrir el portapapeles"
-
-#: pfemame.py:2429 pfemame.py:2222
-msgid "Error"
-msgstr "Error"
-
-#: pfemame.py:2492
-msgid "File Already Exists"
-msgstr "El archivo ya existe"
-
-#: pfemame.py:2540 preferences.py:154
-msgid ""
-"Unable to find the MAME executable path.  Check the file path settings."
-msgstr ""
-"No se puede encontrar la ruta ejecutable de MAME.  Verifique la "
-"configuración de la ruta del archivo."
-
-#: pfemame.py:2623
-msgid "The ROMs database is already being rebuilt - please wait"
-msgstr "La base de datos de ROM ya se está reconstruyendo; espere"
-
-#: pfemame.py:2725
-msgid "Cancelling the ROMs database rebuild..."
-msgstr "Cancelando la reconstrucción de la base de datos de ROM..."
-
-#: pfemame.py:2774
-msgid ""
-"No MAME upgrade has been recorded yet.  The list of new, now-working and "
-"removed machines is made the first time the ROMs database is rebuilt after "
-"MAME is updated."
-msgstr ""
-"Aún no se ha registrado ninguna actualización de MAME.  La lista de máquinas"
-" nuevas, que ahora funcionan y eliminadas se crea la primera vez que se "
-"reconstruye la base de datos de ROM tras actualizar MAME."
-
-#: pfemame.py:2789 software_browser.py:220 software_browser.py:229
-msgid "Software Lists"
-msgstr "Listas de software"
-
-#: pfemame.py:2837
-msgid "ERROR WITH MAME XML"
-msgstr "ERROR CON MAME XML"
-
-#: pfemame.py:2862
-msgid ""
-"Errors detected when building ROMs database.  Check the build_errors.txt "
-"file."
-msgstr ""
-"Errores detectados al construir la base de datos de ROM.  Verifique el "
-"archivo build_errors.txt."
-
-#: pfemame.py:2869
-msgid ""
-"Errors were detected when building the ROMs database.  Please check the "
-"build_errors.txt file for information."
-msgstr ""
-"Se detectaron errores al construir la base de datos de ROM.  Consulte el "
-"archivo build_errors.txt para obtener información."
-
-#: pfemame.py:2871
-msgid "Errors during Database Build"
-msgstr "Errores durante la creación de la base de datos"
-
-#: pfemame.py:2900
-msgid "Completed reading the temporary ROMs database file"
-msgstr "Se completó la lectura del archivo de base de datos de ROM temporal."
-
-#: pfemame.py:3172
-msgid "Are you sure you want to remove {} from favorites?"
-msgstr "¿Estás seguro de que quieres eliminar {} de favoritos?"
-
-#: pfemame.py:3192
-msgid "ERROR: Unable to find the favorites.dat file in the pfemame folder"
-msgstr ""
-"ERROR: No se puede encontrar el archivo favoritos.dat en la carpeta pfemame"
-
-#: pfemame.py:3201
-msgid "Romset {} removed from favorites"
-msgstr "Romset {} eliminado de favoritos"
-
-#: pfemame.py:3252
-msgid "ERROR: Unable to find the watchlist.dat file in the pfeMAME folder"
-msgstr ""
-"ERROR: No se puede encontrar el archivo watchlist.dat en la carpeta pfeMAME"
-
-#: pfemame.py:3261
-msgid "Romset {} removed from watchlist"
-msgstr "Romset {} eliminado de la lista de vigilancia"
-
-#: pfemame.py:3449 pfemame.py:5608
-msgid "No image folders are configured"
-msgstr "No hay carpetas de imágenes configuradas."
-
-#: pfemame.py:3454 pfemame.py:3612 pfemame.py:5613
-msgid "Select a ROM first"
-msgstr "Seleccione una ROM primero"
-
-#: pfemame.py:3524
-msgid "No suitable images were found online for this ROM."
-msgstr "No se encontraron imágenes adecuadas en línea para esta ROM."
-
-#: pfemame.py:3525
-msgid "No Images Found"
-msgstr "No se encontraron imágenes"
-
-#: pfemame.py:3528
-msgid "Select a {0} image for {1}"
-msgstr "Seleccione una imagen {0} para {1}"
-
-#: pfemame.py:3559 pfemame.py:5633
-msgid "Replace Existing Image"
-msgstr "Reemplazar imagen existente"
-
-#: pfemame.py:3605
-msgid "No ROM folder (rompath) is configured"
-msgstr "No hay ninguna carpeta ROM (rompath) configurada"
-
-#: pfemame.py:3606
-msgid ""
-"No ROM folder is configured in mame.ini (rompath), so the ROM cannot be "
-"saved."
-msgstr ""
-"No hay ninguna carpeta ROM configurada en mame.ini (rompath), por lo que la "
-"ROM no se puede guardar."
-
-#: pfemame.py:3607
-msgid "No ROM Folder"
-msgstr "Sin carpeta ROM"
-
-#: pfemame.py:3816
-msgid "No downloadable ROM ZIP was found online for this ROM."
-msgstr "No se encontró ninguna ROM ZIP descargable en línea para esta ROM."
-
-#: pfemame.py:3817
-msgid "No ROM Found"
-msgstr "No se encontró ninguna ROM"
-
-#: pfemame.py:3824
-msgid "Select a ROM ZIP to download for {}"
-msgstr "Seleccione una ROM ZIP para descargar para {}"
-
-#: pfemame.py:3869
-msgid "Replace Existing ROM"
-msgstr "Reemplazar ROM existente"
-
-#: pfemame.py:3936
-msgid "ROM download cancelled"
-msgstr "Descarga de ROM cancelada"
-
-#: pfemame.py:3944 pfemame.py:3552
-msgid "Download Failed"
-msgstr "Descarga fallida"
-
-#: pfemame.py:3983
-msgid ""
-"I am having trouble finding a ROM to play that exists. Do you actually have "
-"any?"
-msgstr ""
-"Tengo problemas para encontrar una ROM para jugar que exista. ¿Realmente "
-"tienes alguno?"
-
-#: pfemame.py:4075
-msgid "Tried running a ROM without a file name selected"
-msgstr "Intenté ejecutar una ROM sin un nombre de archivo seleccionado"
-
-#: pfemame.py:4442 tileview.py:969
-msgid "ROM set {} added to favorites"
-msgstr "Conjunto de ROM {} agregado a favoritos"
-
-#: pfemame.py:4465
-msgid "You cannot add a favourite file to the watchlist"
-msgstr "No puedes agregar un archivo favorito a la lista de seguimiento"
-
-#: pfemame.py:4466
-msgid "ERROR - Already Favourite"
-msgstr "ERROR - Ya es favorito"
-
-#: pfemame.py:4494
-msgid "ROM set {} added to watchlist"
-msgstr "Conjunto de ROM {} agregado a la lista de seguimiento"
-
-#: pfemame.py:4811 pfemame.py:3317
-msgid "Video Available - Click to Play"
-msgstr "Vídeo disponible: haga clic para reproducir"
-
-#: pfemame.py:4972
-msgid "WARNING:  The MAME samples folder has not been set in filepaths\n"
-msgstr ""
-"ADVERTENCIA: La carpeta de muestras de MAME no se ha configurado en las "
-"rutas de archivo\n"
-
-#: pfemame.py:5024
-msgid "MAME Controls"
-msgstr "Controles MAME"
-
-#: pfemame.py:5033
-msgid "pfeMAME Log File"
-msgstr "Archivo de registro pfeMAME"
-
-#: pfemame.py:5078
-msgid ""
-"Unable to find the pfeMAME_Manual.pdf file!  Please check that it exists in "
-"the pfeMAME folder."
-msgstr ""
-"¡No se puede encontrar el archivo pfeMAME_Manual.pdf!  Verifique que exista "
-"en la carpeta pfeMAME."
-
-#: pfemame.py:5108
-msgid ""
-"pfeMAME could not find out which version of MAME you have, so the artwork "
-"files cannot be checked.  Please check the path to the MAME executable in "
-"the File Paths window."
-msgstr ""
-"pfeMAME no pudo averiguar qué versión de MAME tiene, por lo que no se pueden"
-" comprobar los archivos de ilustraciones.  Compruebe la ruta del ejecutable "
-"de MAME en la ventana Rutas de archivos."
-
-#: pfemame.py:5110
-msgid "Unknown MAME Version"
-msgstr "Versión de MAME desconocida"
-
-#: pfemame.py:5115
-msgid "Incorrect Mame Version"
-msgstr "Versión incorrecta de Mame"
-
-#: pfemame.py:5121
-msgid ""
-"No artwork folder was found.  Please set the Artwork folder in the File "
-"Paths window."
-msgstr ""
-"No se encontró ninguna carpeta de ilustraciones.  Defina la carpeta de "
-"ilustraciones en la ventana Rutas de archivos."
-
-#: pfemame.py:5160
-msgid "Please set a valid Inputs folder under the File Paths"
-msgstr "Configure una carpeta de Entradas válida en Rutas de archivo"
-
-#: pfemame.py:5281
-msgid "Application preferences and DAT files backed up to {path}"
-msgstr "Preferencias de aplicaciones y archivos DAT respaldados en {path}"
-
-#: pfemame.py:5308 pfemame.py:5329
-msgid ""
-"Unable to restore the preferences and DAT files from the selected folder.  "
-"Check this is the correct folder and check folder & file permissions."
-msgstr ""
-"No se pueden restaurar las preferencias y los archivos DAT de la carpeta "
-"seleccionada.  Verifique que esta sea la carpeta correcta y verifique los "
-"permisos de carpetas y archivos."
-
-#: pfemame.py:5317
-msgid "Restore"
-msgstr "Restaurar"
-
-#: pfemame.py:5334
-msgid "Application preferences and DAT files restored from {path}"
-msgstr "Preferencias de aplicaciones y archivos DAT restaurados desde {path}"
-
-#: pfemame.py:5481
-msgid "ERROR - cant write map file"
-msgstr "ERROR: no puedo escribir el archivo de mapa"
-
-#: pfemame.py:5497
-msgid ""
-"Unable to reset the INI file as the INI folder has not been correctly "
-"defined\n"
-msgstr ""
-"No se puede restablecer el archivo INI porque la carpeta INI no se ha "
-"definido correctamente\n"
-
-#: pfemame.py:5754 pfemame_ribbon_bar.py:585
-msgid "Play ROM"
-msgstr "Reproducir ROM"
-
-#: pfemame.py:5754 tileview.py:808
-msgid "Play the selected ROM"
-msgstr "Reproduce la ROM seleccionada"
-
-#: pfemame.py:5755
-msgid "Play ROM with MAME rather than alternate engine"
-msgstr "Juega ROM con MAME en lugar de un motor alternativo"
-
-#: pfemame.py:5756
-msgid "Play the selected ROM with MAME"
-msgstr "Reproduce la ROM seleccionada con MAME"
-
-#: pfemame.py:5757
-msgid "Play ROM without softlist HASH support"
-msgstr "Reproduzca ROM sin soporte HASH de lista suave"
-
-#: pfemame.py:5758
-msgid ""
-"Play the system program directly without using the softwarelist HASH file"
-msgstr ""
-"Reproduzca el programa del sistema directamente sin utilizar el archivo HASH"
-" de la lista de software"
-
-#: pfemame.py:5762
-msgid "ROM information"
-msgstr "información de la ROM"
-
-#: pfemame.py:5762
-msgid "Information on the selected ROM"
-msgstr "Información sobre la ROM seleccionada"
-
-#: pfemame.py:5763
-msgid "View media types"
-msgstr "Ver tipos de medios"
-
-#: pfemame.py:5763
-msgid "View supported media types"
-msgstr "Ver tipos de medios admitidos"
-
-#: pfemame.py:5765
-msgid "Browse software lists..."
-msgstr "Explorar listas de software..."
-
-#: pfemame.py:5766
-msgid "Browse all the software MAME knows for this system, and what you have"
-msgstr "Ver todo el software que MAME conoce para este sistema y el que tiene"
-
-#: pfemame.py:5767
-msgid "Analyse XML info"
-msgstr "Analizar información XML"
-
-#: pfemame.py:5767
-msgid "Check XML info for this program"
-msgstr "Verifique la información XML para este programa"
-
-#: pfemame.py:5770 tileview.py:810
-msgid "Add to favorites"
-msgstr "Añadir a favoritos"
-
-#: pfemame.py:5770
-msgid "Add ROM to favorites"
-msgstr "Añadir ROM a favoritos"
-
-#: pfemame.py:5771 tileview.py:810
-msgid "Remove from favorites"
-msgstr "Quitar de favoritos"
-
-#: pfemame.py:5771
-msgid "Remove ROM from favorites"
-msgstr "Quitar ROM de favoritos"
-
-#: pfemame.py:5772
-msgid "Add to watchlist"
-msgstr "Añadir a la lista de seguimiento"
-
-#: pfemame.py:5772
-msgid "Add ROM to watch list"
-msgstr "Agregar ROM a la lista de observación"
-
-#: pfemame.py:5773
-msgid "Remove from watchlist"
-msgstr "Eliminar de la lista de seguimiento"
-
-#: pfemame.py:5773
-msgid "Remove ROM from watch list"
-msgstr "Eliminar ROM de la lista de vigilancia"
-
-#: pfemame.py:5774
-msgid "Set ROM rating..."
-msgstr "Establecer clasificación de ROM..."
-
-#: pfemame.py:5774
-msgid "Set star rating for this ROM"
-msgstr "Establecer calificación de estrellas para esta ROM"
-
-#: pfemame.py:5777
-msgid "ROM preferences"
-msgstr "Preferencias de ROM"
-
-#: pfemame.py:5777
-msgid "Set MAME preferences for this ROM"
-msgstr "Establecer preferencias MAME para esta ROM"
-
-#: pfemame.py:5779
-msgid "Copy controller mapping to this ROM"
-msgstr "Copie la asignación del controlador a esta ROM"
-
-#: pfemame.py:5780
-msgid "Copy default.cfg to this ROM for per-ROM input mapping"
-msgstr "Copie default.cfg a esta ROM para la asignación de entrada por ROM"
-
-#: pfemame.py:5781
-msgid "Reset INI file"
-msgstr "Restablecer archivos INI"
-
-#: pfemame.py:5781
-msgid "Reset the INI config file for this program"
-msgstr "Restablecer el archivo de configuración INI para este programa"
-
-#: pfemame.py:5785
-msgid "Verify ROM"
-msgstr "Verificar ROM"
-
-#: pfemame.py:5785
-msgid "Verify the integrity of the selected ROM"
-msgstr "Verificar la integridad de la ROM seleccionada"
-
-#: pfemame.py:5787
-msgid "Search for ROM online..."
-msgstr "Buscar ROM en línea..."
-
-#: pfemame.py:5788
-msgid ""
-"Search online for this ROM's ZIP file and download it to the ROMs folder"
-msgstr ""
-"Busque en línea el archivo ZIP de esta ROM y descárguelo en la carpeta ROM"
-
-#: pfemame.py:1581
-msgid "MAME and catver version mismatch"
-msgstr "La versión de MAME y catver no coincide"
-
-#: pfemame.py:1584
-msgid "Don't show this message again"
-msgstr "No mostrar este mensaje nuevamente"
-
-#: pfemame.py:1630
-msgid "Choose a path to export the file to"
-msgstr "Elija una ruta para exportar el archivo a"
-
-#: pfemame.py:1649
-msgid "Export Favorites"
-msgstr "Exportar favoritos"
-
-#: pfemame.py:1671
-msgid "Exporting favorite {number} of {count}: {name}"
-msgstr "Exportando favorito {number} de {count}: {name}"
-
-#: pfemame.py:1742
-msgid ""
-"A setting has been changed that will only take effect when pfeMAME is "
-"restarted.  Would you like it to restart now?"
-msgstr ""
-"Se ha cambiado una configuración que solo tendrá efecto cuando se reinicie "
-"pfeMAME.  ¿Quieres que se reinicie ahora?"
-
-#: pfemame.py:2109
-msgid "Don't check software on startup"
-msgstr "No verifique el software al iniciar"
-
-#: pfemame.py:2125
-msgid "Checking for software update\n"
-msgstr "Buscando actualizaciones de software\n"
-
-#: pfemame.py:2376
-msgid "Please set up a valid Videos folder in Filepaths"
-msgstr "Configure una carpeta de videos válida en Filepaths"
-
-#: pfemame.py:2388
-msgid ""
-"It doesn't look like there are any valid video files in the Video folder"
-msgstr ""
-"No parece que haya ningún archivo de vídeo válido en la carpeta Vídeo."
-
-#: pfemame.py:2500
-msgid "Trying to save clipboard image as file {}"
-msgstr "Intentando guardar la imagen del portapapeles como archivo {}"
-
-#: pfemame.py:2834
-msgid ""
-"ERROR:  Can't read XML cache file and unable to get MAME to create a new "
-"one.  Check that the MAME executable is working correctly and the MAME path "
-"is correct in FilePaths."
-msgstr ""
-"ERROR: No puedo leer el archivo de caché XML y no puedo hacer que MAME cree "
-"uno nuevo.  Verifique que el ejecutable MAME esté funcionando correctamente "
-"y que la ruta MAME sea correcta en FilePaths."
-
-#: pfemame.py:2878
-msgid "ROMs database refresh completed in {} seconds."
-msgstr ""
-"La actualización de la base de datos de ROM se completó en {} segundos."
-
-#: pfemame.py:2897
-msgid "The ROMs database is empty. Forcing full rebuild."
-msgstr ""
-"La base de datos de ROM está vacía. Se fuerza una reconstrucción completa."
-
-#: pfemame.py:2975
-msgid "Unable to write the temporary ROMs database file"
-msgstr "No se puede escribir el archivo de base de datos de ROM temporal"
-
-#: pfemame.py:3024
-msgid ""
-"Parsing error in the catver.ini file. Please revert to a previous version."
-msgstr ""
-"Error de análisis en el archivo catver.ini. Vuelva a una versión anterior."
-
-#: pfemame.py:3228
-msgid "Are you sure you want to remove {} from watchlist?"
-msgstr "¿Estás seguro de que deseas eliminar {} de la lista de seguimiento?"
-
-#: pfemame.py:3310
-msgid "Video Playback Disabled"
-msgstr "Reproducción de vídeo deshabilitada"
-
-#: pfemame.py:3483
-msgid "Searching online for {} images..."
-msgstr "Buscando en línea imágenes {}..."
-
-#: pfemame.py:3484
-msgid "Searching online for {0} images for \"{1}\"\n"
-msgstr "Búsqueda en línea de imágenes {0} para \"{1}\"\n"
-
-#: pfemame.py:3548
-msgid "Failed to download the selected image\n"
-msgstr "No se pudo descargar la imagen seleccionada\n"
-
-#: pfemame.py:3551
-msgid "The selected image could not be downloaded."
-msgstr "La imagen seleccionada no se pudo descargar."
-
-#: pfemame.py:3575 pfemame.py:5647
-msgid "Save Failed"
-msgstr "Error al guardar"
-
-#: pfemame.py:3580 pfemame.py:5652
-msgid "Saved new image to {}\n"
-msgstr "Nueva imagen guardada en {}\n"
-
-#: pfemame.py:3636
-msgid "Searching online for ROM \"{}\"..."
-msgstr "Buscando en línea la ROM \"{}\"..."
-
-#: pfemame.py:3637
-msgid "Searching online for ROM \"{0}\" ({1})\n"
-msgstr "Buscando en línea la ROM \"{0}\" ({1})\n"
-
-#: pfemame.py:3685
-msgid "Online ROM search for \"{}\" cancelled\n"
-msgstr "Búsqueda en línea de la ROM \"{}\" cancelada\n"
-
-#: pfemame.py:3743
-msgid "Downloading result {number} of {count} from {source} to check it"
-msgstr ""
-"Descargando el resultado {number} de {count} desde {source} para comprobarlo"
-
-#: pfemame.py:3769
-msgid "Checking result {number} of {count} with MAME"
-msgstr "Comprobando el resultado {number} de {count} con MAME"
-
-#: pfemame.py:3875
-msgid "Saving ROM {}..."
-msgstr "Guardando ROM {}..."
-
-#: pfemame.py:3887
-msgid "Downloading {file_name} from {source} ({done} of {total})"
-msgstr "Descargando {file_name} desde {source} ({done} de {total})"
-
-#: pfemame.py:3947
-msgid "Downloaded ROM to {}\n"
-msgstr "ROM descargada a {}\n"
-
-#: pfemame.py:4079
-msgid "System {rom} started with program {program} selected"
-msgstr "El sistema {rom} comenzó con el programa {program} seleccionado"
-
-#: pfemame.py:4082
-msgid "Romset {} started"
-msgstr "Romset {} iniciado"
-
-#: pfemame.py:4235
-msgid "Application Ended after {}"
-msgstr "La solicitud finalizó después de {}"
-
-#: pfemame.py:4308
-msgid "Updating number of runs info for ROM {}"
-msgstr "Actualizando la información del número de ejecuciones para ROM {}"
-
-#: pfemame.py:4328
-msgid "ERROR: Unable to write to runs.dat file"
-msgstr "ERROR: No se puede escribir en el archivo run.dat"
-
-#: pfemame.py:4384
-msgid "Romset {} rating updated"
-msgstr "Calificación de Romset {} actualizada"
-
-#: pfemame.py:4409
-msgid "Adding ROM {} to favorites"
-msgstr "Agregar ROM {} a favoritos"
-
-#: pfemame.py:4421 tileview.py:971
-msgid "ERROR: Unable to write to favorites.dat file"
-msgstr "ERROR: No se puede escribir en el archivo favoritos.dat"
-
-#: pfemame.py:4429
-msgid ""
-"The selected ROM currently exists in the watchlist.  Would you like it "
-"removed?"
-msgstr ""
-"La ROM seleccionada existe actualmente en la lista de vigilancia.  ¿Quieres "
-"que lo eliminen?"
-
-#: pfemame.py:4431
-msgid "File In Watchlist"
-msgstr "Archivo en lista de seguimiento"
-
-#: pfemame.py:4469
-msgid "Adding ROM {} to watchlist"
-msgstr "Agregar ROM {} a la lista de seguimiento"
-
-#: pfemame.py:4480
-msgid "WARNING: Unable to read from watchlist.dat file"
-msgstr "ADVERTENCIA: No se puede leer el archivo watchlist.dat"
-
-#: pfemame.py:4490
-msgid "ERROR: Unable to write to watchlist.dat file"
-msgstr "ERROR: No se puede escribir en el archivo watchlist.dat"
-
-#: pfemame.py:4555
-msgid "Reading ROM {} flags"
-msgstr "Leyendo banderas ROM {}"
-
-#: pfemame.py:4556
-msgid "Reading ROM {} flags.  Please Wait........."
-msgstr "Leyendo banderas ROM {}.  Espere por favor........."
-
-#: pfemame.py:4647
-msgid "Completed reading ROM {} flags"
-msgstr "Lectura completa de banderas ROM {}"
-
-#: pfemame.py:4950
-msgid "Verifying ROM image for {}\n"
-msgstr "Verificando la imagen ROM para {}\n"
-
-#: pfemame.py:4960
-msgid "Verifying sample files for {}\n"
-msgstr "Verificando archivos de muestra para {}\n"
-
-#: pfemame.py:5061
-msgid "pfeMAME Changelog File"
-msgstr "Archivo de registro de cambios pfeMAME"
-
-#: pfemame.py:5067
-msgid ""
-"Unable to find the changelog.docx file.  Please check that it exists in the "
-"pfeMAME folder."
-msgstr ""
-"No se puede encontrar el archivo changelog.docx.  Verifique que exista en la"
-" carpeta pfeMAME."
-
-#: pfemame.py:5244
-msgid "Choose a directory for backup:"
-msgstr "Elija un directorio para la copia de seguridad:"
-
-#: pfemame.py:5248 pfemame.py:5265
-msgid "Backup process canceled"
-msgstr "Proceso de copia de seguridad cancelado"
-
-#: pfemame.py:5248 pfemame.py:5265 pfemame.py:5294 pfemame.py:5320
-msgid "INFORMATION"
-msgstr "INFORMACIÓN"
-
-#: pfemame.py:5261
-msgid "Backup ROM Source Logins?"
-msgstr "¿Hacer copia de los inicios de sesión de fuentes de ROM?"
-
-#: pfemame.py:5276
-msgid ""
-"Unable to copy the application files to the selected folder.  Check the "
-"folder permissions."
-msgstr ""
-"No se pueden copiar los archivos de la aplicación a la carpeta seleccionada."
-"  Verifique los permisos de la carpeta."
-
-#: pfemame.py:5288
-msgid ""
-"Choose the backup to restore application preferences and DAT files from:"
-msgstr ""
-"Elija la copia de seguridad desde la que restaurar las preferencias y los "
-"archivos DAT:"
-
-#: pfemame.py:5294 pfemame.py:5320
-msgid "Restore process canceled"
-msgstr "Proceso de restauración cancelado"
-
-#: pfemame.py:1458
-msgid ""
-"Restored the INI file for {} left over from an unfinished system program run"
-msgstr ""
-"Se restauró el archivo INI de {} tras una ejecución de programa de sistema "
-"que no terminó"
-
-#: pfemame.py:1535
-msgid "ROMs Database Cache out of date"
-msgstr "Caché de base de datos ROM desactualizado"
-
-#: pfemame.py:1538
-msgid "Don’t show this message again"
-msgstr "No volver a mostrar este mensaje"
-
-#: pfemame.py:1549
-msgid ""
-"Unable to check age of ROMs cache. Please check the Preferences and then "
-"refresh the ROMs cache"
-msgstr ""
-"No se puede verificar la antigüedad del caché de ROM. Verifique las "
-"Preferencias y luego actualice la caché de ROM"
-
-#: pfemame.py:1550
-msgid "ROMs Database Cache check error"
-msgstr "Error de comprobación de caché de base de datos de ROM"
-
-#: pfemame.py:1572
-msgid ""
-"Your MAME version is {mame_version} while your catver.ini file version is "
-"{catver_version}.  Suggest you find an updated copy of the catver.ini file "
-"if it is older than the MAME version."
-msgstr ""
-"Su versión de MAME es {mame_version} mientras que la versión de su archivo "
-"catver.ini es {catver_version}.  Le sugerimos que busque una copia "
-"actualizada del archivo catver.ini si es anterior a la versión MAME."
-
-#: pfemame.py:1693
-msgid "{} file(s) were already in the folder and were left as they were."
-msgstr "{} archivo(s) ya estaban en la carpeta y se dejaron como estaban."
-
-#: pfemame.py:1695
-msgid "{} file(s) could not be copied - see the log file."
-msgstr "No se pudieron copiar {} archivo(s): consulte el archivo de registro."
-
-#: pfemame.py:2077
+#: pfemame.py:5953
 msgid ""
 "A newer version of pfeMAME is available.\n"
 "\n"
@@ -3878,33 +3403,889 @@ msgstr ""
 "\n"
 "orte¿Quieres descargarlo e instalarlo ahora?"
 
-#: pfemame.py:2141
+#: pfemame.py:6250
+msgid "Replace image from online..."
+msgstr "Reemplazar imagen desde en línea..."
+
+#: pfemame.py:315
+msgid "Developer mode enabled\n"
+msgstr "Modo de desarrollador habilitado\n"
+
+#: pfemame.py:330
+msgid "Application startup complete in {:.2f} seconds"
+msgstr "El inicio de la aplicación se completa en {:.2f} segundos"
+
+#: pfemame.py:757
+msgid "Search help: every kind of search term, with examples"
+msgstr ""
+"Ayuda de búsqueda: todos los tipos de términos de búsqueda, con ejemplos"
+
+#: pfemame.py:765 tileview.py:695
+msgid "Hide clones"
+msgstr "Ocultar clones"
+
+#: pfemame.py:768 tileview.py:697
+msgid "Working only"
+msgstr "Solo funcionales"
+
+#: pfemame.py:876
+msgid "Default Preferences"
+msgstr "Preferencias predeterminadas"
+
+#: pfemame.py:907 pfemame.py:5064 pfemame.py:3532 pfemame.py:3550
+msgid "No Video Available"
+msgstr "No hay vídeo disponible"
+
+#: pfemame.py:950
+msgid "Click to show or hide the messages"
+msgstr "Haga clic para mostrar u ocultar los mensajes"
+
+#: pfemame.py:1242
+msgid "Toggle All"
+msgstr "Alternar todo"
+
+#: pfemame.py:1376
+msgid "Empty"
+msgstr "Vacío"
+
+#: pfemame.py:1506
+msgid ""
+"pfeMAME is a cross-platform front-end for the widely popular MAME emulation engine.\n"
+"Please read the manual for a full description of the application and how to use it.\n"
+"Please also rate pfeMAME at the SourceForge page you downloaded it from.\n"
+"For additional requests, you can email pfemame@gmail.com."
+msgstr ""
+"pfeMAME es una interfaz multiplataforma para el popular motor de emulación MAME.\n"
+"Lea el manual para obtener una descripción completa de la aplicación y cómo usarla.\n"
+"Califique también pfeMAME en la página de SourceForge donde lo descargó.\n"
+"Para solicitudes adicionales, puede enviar un correo electrónico a pfemame@gmail.com."
+
+#: pfemame.py:1654
+msgid ""
+"Restored the default.cfg file left over from an unfinished game with an "
+"inputs mapping"
+msgstr ""
+"Se restauró el archivo default.cfg que quedó de una partida sin terminar con"
+" asignación de controles"
+
+#: pfemame.py:1821
+msgid "None of your favorites were found in the ROM folders."
+msgstr "No se encontró ninguno de sus favoritos en las carpetas de ROM."
+
+#: pfemame.py:1822 pfemame.py:1883
+msgid "Export Complete"
+msgstr "Exportación completa"
+
+#: pfemame.py:1875
+msgid "{} favorite file(s) successfully exported."
+msgstr "{} archivo(s) favorito(s) exportado(s) exitosamente."
+
+#: pfemame.py:1881
+msgid "The export was cancelled."
+msgstr "Se canceló la exportación."
+
+#: pfemame.py:1892 pfemame.py:4468
+msgid "Unapplied FilePath changes – are you sure you wish to discard changes?"
+msgstr ""
+"Cambios de FilePath no aplicados: ¿está seguro de que desea descartar los "
+"cambios?"
+
+#: pfemame.py:1893 pfemame.py:4469
+msgid "Unapplied Changes"
+msgstr "Cambios no aplicados"
+
+#: pfemame.py:2070
+msgid "New pfeMAME.ini file created as existing one not found"
+msgstr "Nuevo archivo pfeMAME.ini creado como existente no encontrado"
+
+#: pfemame.py:2243
+msgid "New Version Available"
+msgstr "Nueva versión disponible"
+
+#: pfemame.py:2244 pfemame.py:2271
+msgid "Don't check for updates on startup"
+msgstr "No busque actualizaciones al iniciar"
+
+#: pfemame.py:2283
+msgid "Checking for Software Updates"
+msgstr "Buscando actualizaciones de software"
+
+#: pfemame.py:2286
+msgid "Checking for software update - requesting data from sourceforge"
+msgstr ""
+"Comprobando actualizaciones de software: solicitando datos de sourceforge"
+
+#: pfemame.py:2595 rominfo.py:363 xmlinfo.py:423
+msgid "Unable to open the clipboard"
+msgstr "No se puede abrir el portapapeles"
+
+#: pfemame.py:2595 pfemame.py:2386
+msgid "Error"
+msgstr "Error"
+
+#: pfemame.py:2658
+msgid "File Already Exists"
+msgstr "El archivo ya existe"
+
+#: pfemame.py:2708 preferences.py:151
+msgid ""
+"Unable to find the MAME executable path.  Check the file path settings."
+msgstr ""
+"No se puede encontrar la ruta ejecutable de MAME.  Verifique la "
+"configuración de la ruta del archivo."
+
+#: pfemame.py:2791
+msgid "The ROMs database is already being rebuilt - please wait"
+msgstr "La base de datos de ROM ya se está reconstruyendo; espere"
+
+#: pfemame.py:2893
+msgid "Cancelling the ROMs database rebuild..."
+msgstr "Cancelando la reconstrucción de la base de datos de ROM..."
+
+#: pfemame.py:2942
+msgid ""
+"No MAME upgrade has been recorded yet.  The list of new, now-working and "
+"removed machines is made the first time the ROMs database is rebuilt after "
+"MAME is updated."
+msgstr ""
+"Aún no se ha registrado ninguna actualización de MAME.  La lista de máquinas"
+" nuevas, que ahora funcionan y eliminadas se crea la primera vez que se "
+"reconstruye la base de datos de ROM tras actualizar MAME."
+
+#: pfemame.py:2957 software_browser.py:247 software_browser.py:256
+msgid "Software Lists"
+msgstr "Listas de software"
+
+#: pfemame.py:3005
+msgid "ERROR WITH MAME XML"
+msgstr "ERROR CON MAME XML"
+
+#: pfemame.py:3032
+msgid ""
+"Errors detected when building ROMs database.  Check the build_errors.txt "
+"file."
+msgstr ""
+"Errores detectados al construir la base de datos de ROM.  Verifique el "
+"archivo build_errors.txt."
+
+#: pfemame.py:3039
+msgid ""
+"Errors were detected when building the ROMs database.  Please check the "
+"build_errors.txt file for information."
+msgstr ""
+"Se detectaron errores al construir la base de datos de ROM.  Consulte el "
+"archivo build_errors.txt para obtener información."
+
+#: pfemame.py:3041
+msgid "Errors during Database Build"
+msgstr "Errores durante la creación de la base de datos"
+
+#: pfemame.py:3084
+msgid "Completed reading the temporary ROMs database file"
+msgstr "Se completó la lectura del archivo de base de datos de ROM temporal."
+
+#: pfemame.py:3324
+msgid "Go to: {}"
+msgstr "Ir a: {}"
+
+#: pfemame.py:3391
+msgid "Are you sure you want to remove {} from favorites?"
+msgstr "¿Estás seguro de que quieres eliminar {} de favoritos?"
+
+#: pfemame.py:3412
+msgid "ERROR: Unable to find the favorites.dat file in the pfemame folder"
+msgstr ""
+"ERROR: No se puede encontrar el archivo favoritos.dat en la carpeta pfemame"
+
+#: pfemame.py:3421
+msgid "Romset {} removed from favorites"
+msgstr "Romset {} eliminado de favoritos"
+
+#: pfemame.py:3472
+msgid "ERROR: Unable to find the watchlist.dat file in the pfeMAME folder"
+msgstr ""
+"ERROR: No se puede encontrar el archivo watchlist.dat en la carpeta pfeMAME"
+
+#: pfemame.py:3481
+msgid "Romset {} removed from watchlist"
+msgstr "Romset {} eliminado de la lista de vigilancia"
+
+#: pfemame.py:3673 pfemame.py:5897
+msgid "No image folders are configured"
+msgstr "No hay carpetas de imágenes configuradas."
+
+#: pfemame.py:3678 pfemame.py:3839 pfemame.py:5902
+msgid "Select a ROM first"
+msgstr "Seleccione una ROM primero"
+
+#: pfemame.py:3749
+msgid "No suitable images were found online for this ROM."
+msgstr "No se encontraron imágenes adecuadas en línea para esta ROM."
+
+#: pfemame.py:3750
+msgid "No Images Found"
+msgstr "No se encontraron imágenes"
+
+#: pfemame.py:3753
+msgid "Select a {0} image for {1}"
+msgstr "Seleccione una imagen {0} para {1}"
+
+#: pfemame.py:3784 pfemame.py:5922
+msgid "Replace Existing Image"
+msgstr "Reemplazar imagen existente"
+
+#: pfemame.py:3832
+msgid "No ROM folder (rompath) is configured"
+msgstr "No hay ninguna carpeta ROM (rompath) configurada"
+
+#: pfemame.py:3833
+msgid ""
+"No ROM folder is configured in mame.ini (rompath), so the ROM cannot be "
+"saved."
+msgstr ""
+"No hay ninguna carpeta ROM configurada en mame.ini (rompath), por lo que la "
+"ROM no se puede guardar."
+
+#: pfemame.py:3834
+msgid "No ROM Folder"
+msgstr "Sin carpeta ROM"
+
+#: pfemame.py:4043
+msgid "No downloadable ROM ZIP was found online for this ROM."
+msgstr "No se encontró ninguna ROM ZIP descargable en línea para esta ROM."
+
+#: pfemame.py:4044
+msgid "No ROM Found"
+msgstr "No se encontró ninguna ROM"
+
+#: pfemame.py:4051
+msgid "Select a ROM ZIP to download for {}"
+msgstr "Seleccione una ROM ZIP para descargar para {}"
+
+#: pfemame.py:4096
+msgid "Replace Existing ROM"
+msgstr "Reemplazar ROM existente"
+
+#: pfemame.py:4163
+msgid "ROM download cancelled"
+msgstr "Descarga de ROM cancelada"
+
+#: pfemame.py:4171 pfemame.py:3777
+msgid "Download Failed"
+msgstr "Descarga fallida"
+
+#: pfemame.py:4210
+msgid ""
+"I am having trouble finding a ROM to play that exists. Do you actually have "
+"any?"
+msgstr ""
+"Tengo problemas para encontrar una ROM para jugar que exista. ¿Realmente "
+"tienes alguno?"
+
+#: pfemame.py:4316
+msgid "Tried running a ROM without a file name selected"
+msgstr "Intenté ejecutar una ROM sin un nombre de archivo seleccionado"
+
+#: pfemame.py:4686 tileview.py:993
+msgid "ROM set {} added to favorites"
+msgstr "Conjunto de ROM {} agregado a favoritos"
+
+#: pfemame.py:4709
+msgid "You cannot add a favourite file to the watchlist"
+msgstr "No puedes agregar un archivo favorito a la lista de seguimiento"
+
+#: pfemame.py:4710
+msgid "ERROR - Already Favourite"
+msgstr "ERROR - Ya es favorito"
+
+#: pfemame.py:4738
+msgid "ROM set {} added to watchlist"
+msgstr "Conjunto de ROM {} agregado a la lista de seguimiento"
+
+#: pfemame.py:5064 pfemame.py:3539
+msgid "Video Available - Click to Play"
+msgstr "Vídeo disponible: haga clic para reproducir"
+
+#: pfemame.py:5227
+msgid "WARNING:  The MAME samples folder has not been set in filepaths\n"
+msgstr ""
+"ADVERTENCIA: La carpeta de muestras de MAME no se ha configurado en las "
+"rutas de archivo\n"
+
+#: pfemame.py:5283
+msgid "MAME Controls"
+msgstr "Controles MAME"
+
+#: pfemame.py:5292
+msgid "pfeMAME Log File"
+msgstr "Archivo de registro pfeMAME"
+
+#: pfemame.py:5337
+msgid ""
+"Unable to find the pfeMAME_Manual.pdf file!  Please check that it exists in "
+"the pfeMAME folder."
+msgstr ""
+"¡No se puede encontrar el archivo pfeMAME_Manual.pdf!  Verifique que exista "
+"en la carpeta pfeMAME."
+
+#: pfemame.py:5367
+msgid ""
+"pfeMAME could not find out which version of MAME you have, so the artwork "
+"files cannot be checked.  Please check the path to the MAME executable in "
+"the File Paths window."
+msgstr ""
+"pfeMAME no pudo averiguar qué versión de MAME tiene, por lo que no se pueden"
+" comprobar los archivos de ilustraciones.  Compruebe la ruta del ejecutable "
+"de MAME en la ventana Rutas de archivos."
+
+#: pfemame.py:5369
+msgid "Unknown MAME Version"
+msgstr "Versión de MAME desconocida"
+
+#: pfemame.py:5374
+msgid "Incorrect Mame Version"
+msgstr "Versión incorrecta de Mame"
+
+#: pfemame.py:5380
+msgid ""
+"No artwork folder was found.  Please set the Artwork folder in the File "
+"Paths window."
+msgstr ""
+"No se encontró ninguna carpeta de ilustraciones.  Defina la carpeta de "
+"ilustraciones en la ventana Rutas de archivos."
+
+#: pfemame.py:5419
+msgid "Please set a valid Inputs folder under the File Paths"
+msgstr "Configure una carpeta de Entradas válida en Rutas de archivo"
+
+#: pfemame.py:5558
+msgid "Application preferences and DAT files backed up to {path}"
+msgstr "Preferencias de aplicaciones y archivos DAT respaldados en {path}"
+
+#: pfemame.py:5585 pfemame.py:5606
+msgid ""
+"Unable to restore the preferences and DAT files from the selected folder.  "
+"Check this is the correct folder and check folder & file permissions."
+msgstr ""
+"No se pueden restaurar las preferencias y los archivos DAT de la carpeta "
+"seleccionada.  Verifique que esta sea la carpeta correcta y verifique los "
+"permisos de carpetas y archivos."
+
+#: pfemame.py:5594
+msgid "Restore"
+msgstr "Restaurar"
+
+#: pfemame.py:5611
+msgid "Application preferences and DAT files restored from {path}"
+msgstr "Preferencias de aplicaciones y archivos DAT restaurados desde {path}"
+
+#: pfemame.py:5767
+msgid "ERROR - cant write map file"
+msgstr "ERROR: no puedo escribir el archivo de mapa"
+
+#: pfemame.py:5785
+msgid ""
+"Unable to reset the INI file as the INI folder has not been correctly "
+"defined\n"
+msgstr ""
+"No se puede restablecer el archivo INI porque la carpeta INI no se ha "
+"definido correctamente\n"
+
+#: pfemame.py:6083 pfemame_ribbon_bar.py:585
+msgid "Play ROM"
+msgstr "Reproducir ROM"
+
+#: pfemame.py:6083 tileview.py:829
+msgid "Play the selected ROM"
+msgstr "Reproduce la ROM seleccionada"
+
+#: pfemame.py:6084
+msgid "Play ROM with MAME rather than alternate engine"
+msgstr "Juega ROM con MAME en lugar de un motor alternativo"
+
+#: pfemame.py:6085
+msgid "Play the selected ROM with MAME"
+msgstr "Reproduce la ROM seleccionada con MAME"
+
+#: pfemame.py:6086
+msgid "Play ROM without softlist HASH support"
+msgstr "Reproduzca ROM sin soporte HASH de lista suave"
+
+#: pfemame.py:6087
+msgid ""
+"Play the system program directly without using the softwarelist HASH file"
+msgstr ""
+"Reproduzca el programa del sistema directamente sin utilizar el archivo HASH"
+" de la lista de software"
+
+#: pfemame.py:6089
+msgid "Play with options..."
+msgstr "Jugar con opciones..."
+
+#: pfemame.py:6090 pfemame_ribbon_bar.py:600
+msgid "Start with a saved state, record or play back inputs, or save a video"
+msgstr ""
+"Empezar con un estado guardado, grabar o reproducir los controles, o guardar"
+" un vídeo"
+
+#: pfemame.py:6093
+msgid "ROM information"
+msgstr "información de la ROM"
+
+#: pfemame.py:6093
+msgid "Information on the selected ROM"
+msgstr "Información sobre la ROM seleccionada"
+
+#: pfemame.py:6094
+msgid "View media types"
+msgstr "Ver tipos de medios"
+
+#: pfemame.py:6094
+msgid "View supported media types"
+msgstr "Ver tipos de medios admitidos"
+
+#: pfemame.py:6096
+msgid "Browse software lists..."
+msgstr "Explorar listas de software..."
+
+#: pfemame.py:6097
+msgid "Browse all the software MAME knows for this system, and what you have"
+msgstr "Ver todo el software que MAME conoce para este sistema y el que tiene"
+
+#: pfemame.py:6098
+msgid "Analyse XML info"
+msgstr "Analizar información XML"
+
+#: pfemame.py:6098
+msgid "Check XML info for this program"
+msgstr "Verifique la información XML para este programa"
+
+#: pfemame.py:6101 tileview.py:831
+msgid "Add to favorites"
+msgstr "Añadir a favoritos"
+
+#: pfemame.py:6101
+msgid "Add ROM to favorites"
+msgstr "Añadir ROM a favoritos"
+
+#: pfemame.py:6102 tileview.py:831
+msgid "Remove from favorites"
+msgstr "Quitar de favoritos"
+
+#: pfemame.py:6102
+msgid "Remove ROM from favorites"
+msgstr "Quitar ROM de favoritos"
+
+#: pfemame.py:6103
+msgid "Add to watchlist"
+msgstr "Añadir a la lista de seguimiento"
+
+#: pfemame.py:6103
+msgid "Add ROM to watch list"
+msgstr "Agregar ROM a la lista de observación"
+
+#: pfemame.py:6104
+msgid "Remove from watchlist"
+msgstr "Eliminar de la lista de seguimiento"
+
+#: pfemame.py:6104
+msgid "Remove ROM from watch list"
+msgstr "Eliminar ROM de la lista de vigilancia"
+
+#: pfemame.py:6105
+msgid "Set ROM rating..."
+msgstr "Establecer clasificación de ROM..."
+
+#: pfemame.py:6105
+msgid "Set star rating for this ROM"
+msgstr "Establecer calificación de estrellas para esta ROM"
+
+#: pfemame.py:6108
+msgid "ROM preferences"
+msgstr "Preferencias de ROM"
+
+#: pfemame.py:6108
+msgid "Set MAME preferences for this ROM"
+msgstr "Establecer preferencias MAME para esta ROM"
+
+#: pfemame.py:6110
+msgid "Copy controller mapping to this ROM"
+msgstr "Copie la asignación del controlador a esta ROM"
+
+#: pfemame.py:6111
+msgid "Copy default.cfg to this ROM for per-ROM input mapping"
+msgstr "Copie default.cfg a esta ROM para la asignación de entrada por ROM"
+
+#: pfemame.py:6112
+msgid "Reset INI file"
+msgstr "Restablecer archivos INI"
+
+#: pfemame.py:6112
+msgid "Reset the INI config file for this program"
+msgstr "Restablecer el archivo de configuración INI para este programa"
+
+#: pfemame.py:6116
+msgid "Verify ROM"
+msgstr "Verificar ROM"
+
+#: pfemame.py:6116
+msgid "Verify the integrity of the selected ROM"
+msgstr "Verificar la integridad de la ROM seleccionada"
+
+#: pfemame.py:6118
+msgid "Search for ROM online..."
+msgstr "Buscar ROM en línea..."
+
+#: pfemame.py:6119
+msgid ""
+"Search online for this ROM's ZIP file and download it to the ROMs folder"
+msgstr ""
+"Busque en línea el archivo ZIP de esta ROM y descárguelo en la carpeta ROM"
+
+#: pfemame.py:499
+msgid ""
+"{emulator} games are run by {emulator}, not MAME, so this option is not "
+"available for them"
+msgstr ""
+"Los juegos de {emulator} los ejecuta {emulator}, no MAME, así que esta "
+"opción no está disponible para ellos"
+
+#: pfemame.py:1765
+msgid "MAME and catver version mismatch"
+msgstr "La versión de MAME y catver no coincide"
+
+#: pfemame.py:1768
+msgid "Don't show this message again"
+msgstr "No mostrar este mensaje nuevamente"
+
+#: pfemame.py:1814
+msgid "Choose a path to export the file to"
+msgstr "Elija una ruta para exportar el archivo a"
+
+#: pfemame.py:1833
+msgid "Export Favorites"
+msgstr "Exportar favoritos"
+
+#: pfemame.py:1855
+msgid "Exporting favorite {number} of {count}: {name}"
+msgstr "Exportando favorito {number} de {count}: {name}"
+
+#: pfemame.py:1926
+msgid ""
+"A setting has been changed that will only take effect when pfeMAME is "
+"restarted.  Would you like it to restart now?"
+msgstr ""
+"Se ha cambiado una configuración que solo tendrá efecto cuando se reinicie "
+"pfeMAME.  ¿Quieres que se reinicie ahora?"
+
+#: pfemame.py:2287
+msgid "Checking for software update\n"
+msgstr "Buscando actualizaciones de software\n"
+
+#: pfemame.py:2540
+msgid "Please set up a valid Videos folder in Filepaths"
+msgstr "Configure una carpeta de videos válida en Filepaths"
+
+#: pfemame.py:2552
+msgid ""
+"It doesn't look like there are any valid video files in the Video folder"
+msgstr ""
+"No parece que haya ningún archivo de vídeo válido en la carpeta Vídeo."
+
+#: pfemame.py:2666
+msgid "Trying to save clipboard image as file {}"
+msgstr "Intentando guardar la imagen del portapapeles como archivo {}"
+
+#: pfemame.py:3002
+msgid ""
+"ERROR:  Can't read XML cache file and unable to get MAME to create a new "
+"one.  Check that the MAME executable is working correctly and the MAME path "
+"is correct in FilePaths."
+msgstr ""
+"ERROR: No puedo leer el archivo de caché XML y no puedo hacer que MAME cree "
+"uno nuevo.  Verifique que el ejecutable MAME esté funcionando correctamente "
+"y que la ruta MAME sea correcta en FilePaths."
+
+#: pfemame.py:3048
+msgid "ROMs database refresh completed in {} seconds."
+msgstr ""
+"La actualización de la base de datos de ROM se completó en {} segundos."
+
+#: pfemame.py:3079
+msgid "The ROMs database is empty. Forcing full rebuild."
+msgstr ""
+"La base de datos de ROM está vacía. Se fuerza una reconstrucción completa."
+
+#: pfemame.py:3161
+msgid "Unable to write the temporary ROMs database file"
+msgstr "No se puede escribir el archivo de base de datos de ROM temporal"
+
+#: pfemame.py:3210
+msgid ""
+"Parsing error in the catver.ini file. Please revert to a previous version."
+msgstr ""
+"Error de análisis en el archivo catver.ini. Vuelva a una versión anterior."
+
+#: pfemame.py:3448
+msgid "Are you sure you want to remove {} from watchlist?"
+msgstr "¿Estás seguro de que deseas eliminar {} de la lista de seguimiento?"
+
+#: pfemame.py:3532
+msgid "Video Playback Disabled"
+msgstr "Reproducción de vídeo deshabilitada"
+
+#: pfemame.py:3708
+msgid "Searching online for {} images..."
+msgstr "Buscando en línea imágenes {}..."
+
+#: pfemame.py:3709
+msgid "Searching online for {0} images for \"{1}\"\n"
+msgstr "Búsqueda en línea de imágenes {0} para \"{1}\"\n"
+
+#: pfemame.py:3773
+msgid "Failed to download the selected image\n"
+msgstr "No se pudo descargar la imagen seleccionada\n"
+
+#: pfemame.py:3776
+msgid "The selected image could not be downloaded."
+msgstr "La imagen seleccionada no se pudo descargar."
+
+#: pfemame.py:3800 pfemame.py:5936
+msgid "Save Failed"
+msgstr "Error al guardar"
+
+#: pfemame.py:3805 pfemame.py:5941
+msgid "Saved new image to {}\n"
+msgstr "Nueva imagen guardada en {}\n"
+
+#: pfemame.py:3863
+msgid "Searching online for ROM \"{}\"..."
+msgstr "Buscando en línea la ROM \"{}\"..."
+
+#: pfemame.py:3864
+msgid "Searching online for ROM \"{0}\" ({1})\n"
+msgstr "Buscando en línea la ROM \"{0}\" ({1})\n"
+
+#: pfemame.py:3912
+msgid "Online ROM search for \"{}\" cancelled\n"
+msgstr "Búsqueda en línea de la ROM \"{}\" cancelada\n"
+
+#: pfemame.py:3970
+msgid "Downloading result {number} of {count} from {source} to check it"
+msgstr ""
+"Descargando el resultado {number} de {count} desde {source} para comprobarlo"
+
+#: pfemame.py:3996
+msgid "Checking result {number} of {count} with MAME"
+msgstr "Comprobando el resultado {number} de {count} con MAME"
+
+#: pfemame.py:4102
+msgid "Saving ROM {}..."
+msgstr "Guardando ROM {}..."
+
+#: pfemame.py:4114
+msgid "Downloading {file_name} from {source} ({done} of {total})"
+msgstr "Descargando {file_name} desde {source} ({done} de {total})"
+
+#: pfemame.py:4174
+msgid "Downloaded ROM to {}\n"
+msgstr "ROM descargada a {}\n"
+
+#: pfemame.py:4320
+msgid "System {rom} started with program {program} selected"
+msgstr "El sistema {rom} comenzó con el programa {program} seleccionado"
+
+#: pfemame.py:4323
+msgid "Romset {} started"
+msgstr "Romset {} iniciado"
+
+#: pfemame.py:4479
+msgid "Application Ended after {}"
+msgstr "La solicitud finalizó después de {}"
+
+#: pfemame.py:4552
+msgid "Updating number of runs info for ROM {}"
+msgstr "Actualizando la información del número de ejecuciones para ROM {}"
+
+#: pfemame.py:4572
+msgid "ERROR: Unable to write to runs.dat file"
+msgstr "ERROR: No se puede escribir en el archivo run.dat"
+
+#: pfemame.py:4628
+msgid "Romset {} rating updated"
+msgstr "Calificación de Romset {} actualizada"
+
+#: pfemame.py:4653
+msgid "Adding ROM {} to favorites"
+msgstr "Agregar ROM {} a favoritos"
+
+#: pfemame.py:4665 tileview.py:995
+msgid "ERROR: Unable to write to favorites.dat file"
+msgstr "ERROR: No se puede escribir en el archivo favoritos.dat"
+
+#: pfemame.py:4673
+msgid ""
+"The selected ROM currently exists in the watchlist.  Would you like it "
+"removed?"
+msgstr ""
+"La ROM seleccionada existe actualmente en la lista de vigilancia.  ¿Quieres "
+"que lo eliminen?"
+
+#: pfemame.py:4675
+msgid "File In Watchlist"
+msgstr "Archivo en lista de seguimiento"
+
+#: pfemame.py:4713
+msgid "Adding ROM {} to watchlist"
+msgstr "Agregar ROM {} a la lista de seguimiento"
+
+#: pfemame.py:4724
+msgid "WARNING: Unable to read from watchlist.dat file"
+msgstr "ADVERTENCIA: No se puede leer el archivo watchlist.dat"
+
+#: pfemame.py:4734
+msgid "ERROR: Unable to write to watchlist.dat file"
+msgstr "ERROR: No se puede escribir en el archivo watchlist.dat"
+
+#: pfemame.py:4799
+msgid "Reading ROM {} flags"
+msgstr "Leyendo banderas ROM {}"
+
+#: pfemame.py:4800
+msgid "Reading ROM {} flags.  Please Wait........."
+msgstr "Leyendo banderas ROM {}.  Espere por favor........."
+
+#: pfemame.py:4891
+msgid "Completed reading ROM {} flags"
+msgstr "Lectura completa de banderas ROM {}"
+
+#: pfemame.py:5205
+msgid "Verifying ROM image for {}\n"
+msgstr "Verificando la imagen ROM para {}\n"
+
+#: pfemame.py:5215
+msgid "Verifying sample files for {}\n"
+msgstr "Verificando archivos de muestra para {}\n"
+
+#: pfemame.py:5320
+msgid "pfeMAME Changelog File"
+msgstr "Archivo de registro de cambios pfeMAME"
+
+#: pfemame.py:5326
+msgid ""
+"Unable to find the changelog.docx file.  Please check that it exists in the "
+"pfeMAME folder."
+msgstr ""
+"No se puede encontrar el archivo changelog.docx.  Verifique que exista en la"
+" carpeta pfeMAME."
+
+#: pfemame.py:5521
+msgid "Choose a directory for backup:"
+msgstr "Elija un directorio para la copia de seguridad:"
+
+#: pfemame.py:5525 pfemame.py:5542
+msgid "Backup process canceled"
+msgstr "Proceso de copia de seguridad cancelado"
+
+#: pfemame.py:5525 pfemame.py:5542 pfemame.py:5571 pfemame.py:5597
+msgid "INFORMATION"
+msgstr "INFORMACIÓN"
+
+#: pfemame.py:5538
+msgid "Backup ROM Source Logins?"
+msgstr "¿Hacer copia de los inicios de sesión de fuentes de ROM?"
+
+#: pfemame.py:5553
+msgid ""
+"Unable to copy the application files to the selected folder.  Check the "
+"folder permissions."
+msgstr ""
+"No se pueden copiar los archivos de la aplicación a la carpeta seleccionada."
+"  Verifique los permisos de la carpeta."
+
+#: pfemame.py:5565
+msgid ""
+"Choose the backup to restore application preferences and DAT files from:"
+msgstr ""
+"Elija la copia de seguridad desde la que restaurar las preferencias y los "
+"archivos DAT:"
+
+#: pfemame.py:5571 pfemame.py:5597
+msgid "Restore process canceled"
+msgstr "Proceso de restauración cancelado"
+
+#: pfemame.py:1647
+msgid ""
+"Restored the INI file for {} left over from an unfinished system program run"
+msgstr ""
+"Se restauró el archivo INI de {} tras una ejecución de programa de sistema "
+"que no terminó"
+
+#: pfemame.py:1719
+msgid "ROMs Database Cache out of date"
+msgstr "Caché de base de datos ROM desactualizado"
+
+#: pfemame.py:1722
+msgid "Don’t show this message again"
+msgstr "No volver a mostrar este mensaje"
+
+#: pfemame.py:1733
+msgid ""
+"Unable to check age of ROMs cache. Please check the Preferences and then "
+"refresh the ROMs cache"
+msgstr ""
+"No se puede verificar la antigüedad del caché de ROM. Verifique las "
+"Preferencias y luego actualice la caché de ROM"
+
+#: pfemame.py:1734
+msgid "ROMs Database Cache check error"
+msgstr "Error de comprobación de caché de base de datos de ROM"
+
+#: pfemame.py:1756
+msgid ""
+"Your MAME version is {mame_version} while your catver.ini file version is "
+"{catver_version}.  Suggest you find an updated copy of the catver.ini file "
+"if it is older than the MAME version."
+msgstr ""
+"Su versión de MAME es {mame_version} mientras que la versión de su archivo "
+"catver.ini es {catver_version}.  Le sugerimos que busque una copia "
+"actualizada del archivo catver.ini si es anterior a la versión MAME."
+
+#: pfemame.py:1877
+msgid "{} file(s) were already in the folder and were left as they were."
+msgstr "{} archivo(s) ya estaban en la carpeta y se dejaron como estaban."
+
+#: pfemame.py:1879
+msgid "{} file(s) could not be copied - see the log file."
+msgstr "No se pudieron copiar {} archivo(s): consulte el archivo de registro."
+
+#: pfemame.py:2303
 msgid "Connection timed out - server is taking too long to respond"
 msgstr ""
 "Se agotó el tiempo de conexión: el servidor tarda demasiado en responder"
 
-#: pfemame.py:2144
+#: pfemame.py:2306
 msgid "Unable to access network connection or update version file not found"
 msgstr ""
 "No se puede acceder a la conexión de red o no se encuentra el archivo de "
 "versión de actualización"
 
-#: pfemame.py:2152
+#: pfemame.py:2314
 msgid "Trying to calculate version"
 msgstr "Intentando calcular la versión"
 
-#: pfemame.py:2165
+#: pfemame.py:2329
 msgid "You already have the latest version"
 msgstr "Ya tienes la última versión."
 
-#: pfemame.py:2490
+#: pfemame.py:2656
 msgid ""
 "The file name {}.png already exists in the Snapshots folder.  Would you like"
 " to continue?"
 msgstr ""
 "El archivo {}.png ya existe en la carpeta de capturas.  ¿Desea continuar?"
 
-#: pfemame.py:2759
+#: pfemame.py:2927
 msgid ""
 "{}\n"
 "\n"
@@ -3914,27 +4295,25 @@ msgstr ""
 "\n"
 "¿Quiere ver la lista?"
 
-#: pfemame.py:2788
+#: pfemame.py:2956
 msgid "{} is not a system with software lists."
 msgstr "{} no es un sistema con listas de software."
 
-#: pfemame.py:2852 pfemame.py:4887
+#: pfemame.py:3022 pfemame.py:5140
 msgid "ERROR:  "
 msgstr "ERROR:  "
 
-#: pfemame.py:2867
+#: pfemame.py:3037
 msgid "Unable to write to the build_errors.txt file"
 msgstr "No se puede escribir en el archivo build_errors.txt"
 
-#: pfemame.py:3026
-msgid ""
-"Unable to read the catver.ini file. Please check file and folder "
-"permissions."
+#: pfemame.py:3072
+msgid "No saved ROMs database was found, so a new one will be built"
 msgstr ""
-"No se puede leer el archivo catver.ini. Verifique los permisos de archivos y"
-" carpetas."
+"No se encontró ninguna base de datos de ROM guardada, así que se creará una "
+"nueva"
 
-#: pfemame.py:3028
+#: pfemame.py:3213
 msgid ""
 "Cannot find the catver.ini file. Please check file path settings.  All ROMs "
 "will default to Not Classified."
@@ -3943,11 +4322,23 @@ msgstr ""
 "la ruta del archivo.  Todas las ROM estarán predeterminadas en No "
 "clasificadas."
 
-#: pfemame.py:3523
+#: pfemame.py:3216
+msgid ""
+"Unable to read the catver.ini file. Please check file and folder "
+"permissions."
+msgstr ""
+"No se puede leer el archivo catver.ini. Verifique los permisos de archivos y"
+" carpetas."
+
+#: pfemame.py:3321
+msgid "No ROM name starts with \"{}\""
+msgstr "Ningún nombre de ROM empieza por “{}”"
+
+#: pfemame.py:3748
 msgid "No online images were found for \"{}\"\n"
 msgstr "No se encontraron imágenes en línea para \"{}\"\n"
 
-#: pfemame.py:3558
+#: pfemame.py:3783
 msgid ""
 "An image already exists at:\n"
 "{}\n"
@@ -3959,11 +4350,11 @@ msgstr ""
 "\n"
 "¿Reemplazarla con la imagen seleccionada?"
 
-#: pfemame.py:3815
+#: pfemame.py:4042
 msgid "No online ROM downloads were found for \"{}\"\n"
 msgstr "No se encontraron descargas de ROM en línea para \"{}\"\n"
 
-#: pfemame.py:3868
+#: pfemame.py:4095
 msgid ""
 "A ROM already exists at:\n"
 "{}\n"
@@ -3975,19 +4366,19 @@ msgstr ""
 "\n"
 "¿Reemplazarlo con la ROM descargada?"
 
-#: pfemame.py:3905
+#: pfemame.py:4132
 msgid "Downloading {file_name} from {source}"
 msgstr "Descargando {file_name} desde {source}"
 
-#: pfemame.py:3935
+#: pfemame.py:4162
 msgid "Download of ROM \"{}\" cancelled\n"
 msgstr "Descarga de la ROM \"{}\" cancelada\n"
 
-#: pfemame.py:3940
+#: pfemame.py:4167
 msgid "Failed to download ROM \"{}\"\n"
 msgstr "No se pudo descargar la ROM \"{}\"\n"
 
-#: pfemame.py:3943
+#: pfemame.py:4170
 msgid ""
 "The ROM could not be downloaded:\n"
 "{}"
@@ -3995,15 +4386,15 @@ msgstr ""
 "No se pudo descargar la ROM:\n"
 "{}"
 
-#: pfemame.py:4363
+#: pfemame.py:4607
 msgid "Romset {rom} rated as {stars} stars"
 msgstr "Romset {rom} calificado con {stars} estrellas"
 
-#: pfemame.py:4594
+#: pfemame.py:4838
 msgid "Unsupported data file: {}"
 msgstr "Archivo de datos no compatible: {}"
 
-#: pfemame.py:4644
+#: pfemame.py:4888
 msgid ""
 "{count} error(s) found in {file} file.  See logfile.log for more "
 "information.\n"
@@ -4011,11 +4402,11 @@ msgstr ""
 "Se encontraron {count} errores en el archivo {file}. Consulte logfile.log "
 "para obtener más información.\n"
 
-#: pfemame.py:4985
+#: pfemame.py:5242
 msgid "Media types associated with ROM {}:\n"
 msgstr "Tipos de medios asociados con ROM {}:\n"
 
-#: pfemame.py:5113
+#: pfemame.py:5372
 msgid ""
 "The artwork files can only be updated for MAME {minimum} or newer.  You have"
 " MAME {version}."
@@ -4023,15 +4414,15 @@ msgstr ""
 "Los archivos de ilustraciones solo se pueden actualizar con MAME {minimum} o"
 " posterior.  Usted tiene MAME {version}."
 
-#: pfemame.py:5191
+#: pfemame.py:5450
 msgid "Recording playback for the rom using {}"
 msgstr "Grabación de reproducción para la rom usando {}"
 
-#: pfemame.py:5192
+#: pfemame.py:5451
 msgid "Playing the rom using recorded input from {}"
 msgstr "Reproduciendo la rom usando la entrada grabada de {}"
 
-#: pfemame.py:5314
+#: pfemame.py:5591
 msgid ""
 "The following files will be restored, replacing your current ones:\n"
 "\n"
@@ -4049,16 +4440,16 @@ msgstr ""
 "\n"
 "¿Continuar?"
 
-#: pfemame.py:5474
+#: pfemame.py:5760
 msgid "Configuration file copied across for ROM file {}\n"
 msgstr "Archivo de configuración copiado para el archivo ROM {}\n"
 
-#: pfemame.py:5475
+#: pfemame.py:5761
 msgid "Configuration file copied to Mapping folder for ROM file {}"
 msgstr ""
 "Archivo de configuración copiado a la carpeta Mapping para el archivo ROM {}"
 
-#: pfemame.py:5477
+#: pfemame.py:5763
 msgid ""
 "I am unable to write the {}.map file into the Mapping folder.  Check the "
 "folder permissions and that the folder and files within are not Read Only or"
@@ -4070,31 +4461,31 @@ msgstr ""
 "de solo lectura ni estén protegidos contra escritura.  En Linux, verifique "
 "que todos tengan permisos para escribir en el archivo/carpeta."
 
-#: pfemame.py:5522
+#: pfemame.py:5809
 msgid "INI file for system program \"{}\" removed\n"
 msgstr "Archivo INI para el programa de sistema \"{}\" eliminado\n"
 
-#: pfemame.py:5524
+#: pfemame.py:5811
 msgid "INI file for ROM \"{}\" removed\n"
 msgstr "Archivo INI para la ROM \"{}\" eliminado\n"
 
-#: pfemame.py:5527
+#: pfemame.py:5814
 msgid "No INI file for system program \"{}\" exists so it can’t be removed\n"
 msgstr ""
 "No existe ningún archivo INI para el programa de sistema \"{}\", por lo que "
 "no se puede eliminar\n"
 
-#: pfemame.py:5529
+#: pfemame.py:5816
 msgid "No INI file for ROM \"{}\" exists so it can’t be removed\n"
 msgstr ""
 "No existe ningún archivo INI para la ROM \"{}\", por lo que no se puede "
 "eliminar\n"
 
-#: pfemame.py:5620
+#: pfemame.py:5909
 msgid "{} is not a valid image file\n"
 msgstr "{} no es un archivo de imagen válido\n"
 
-#: pfemame.py:5632
+#: pfemame.py:5921
 msgid ""
 "An image already exists at:\n"
 "{}\n"
@@ -4106,7 +4497,7 @@ msgstr ""
 "\n"
 "¿Reemplazarla por la imagen soltada?"
 
-#: pfemame.py:1645
+#: pfemame.py:1829
 msgid ""
 "{existing} of the {count} favorite file(s) are already in the folder.  Replace them?\n"
 "\n"
@@ -4116,11 +4507,11 @@ msgstr ""
 "\n"
 "Sí los reemplaza, No solo copia los demás."
 
-#: pfemame.py:2156
+#: pfemame.py:2318
 msgid "New pfeMAME version exists"
 msgstr "Existe una nueva versión de pfeMAME"
 
-#: pfemame.py:2222
+#: pfemame.py:2386
 msgid ""
 "Failed to launch updater:\n"
 "{}"
@@ -4128,19 +4519,25 @@ msgstr ""
 "No se pudo iniciar el actualizador:\n"
 "{}"
 
-#: pfemame.py:2273
+#: pfemame.py:2437
 msgid "Unable to write to the categories.dat file: {}"
 msgstr "No se puede escribir en el archivo categories.dat: {}"
 
-#: pfemame.py:2573
+#: pfemame.py:2741
 msgid "{} Preferences"
 msgstr "{} Preferencias"
 
-#: pfemame.py:3571 pfemame.py:5644
+#: pfemame.py:3094
+msgid "The saved ROMs database could not be read, so a new one will be built"
+msgstr ""
+"No se pudo leer la base de datos de ROM guardada, así que se creará una "
+"nueva"
+
+#: pfemame.py:3796 pfemame.py:5933
 msgid "Failed to save the image to {}\n"
 msgstr "No se pudo guardar la imagen en {}\n"
 
-#: pfemame.py:3574 pfemame.py:5646
+#: pfemame.py:3799 pfemame.py:5935
 msgid ""
 "The image could not be saved to:\n"
 "{}"
@@ -4148,33 +4545,33 @@ msgstr ""
 "La imagen no se pudo guardar en:\n"
 "{}"
 
-#: pfemame.py:3754
+#: pfemame.py:3981
 msgid ""
 "Downloading result {number} of {count} from {source} ({done} of {total})"
 msgstr ""
 "Descargando el resultado {number} de {count} desde {source} ({done} de "
 "{total})"
 
-#: pfemame.py:4641
+#: pfemame.py:4885
 msgid "WARNING: {} file does not exist"
 msgstr "ADVERTENCIA: el archivo {} no existe"
 
-#: pfemame.py:5094
+#: pfemame.py:5353
 msgid ""
 "Sorry, but I was unable to open the pfeMAME manual. Please open it manually:"
 " {}"
 msgstr ""
 "Lo siento, pero no pude abrir el manual de pfeMAME. Ábralo manualmente: {}"
 
-#: pfemame.py:5176
+#: pfemame.py:5435
 msgid "Create the file for recording inputs for {}"
 msgstr "Cree el archivo para grabar entradas para {}"
 
-#: pfemame.py:5177
+#: pfemame.py:5436
 msgid "Select the file to play back inputs for {}"
 msgstr "Seleccione el archivo para reproducir las entradas de {}"
 
-#: pfemame.py:5258
+#: pfemame.py:5535
 msgid ""
 "Include your saved online ROM source logins ({}) in the backup?\n"
 "\n"
@@ -4184,19 +4581,19 @@ msgstr ""
 "\n"
 "Se guardan ofuscados, no cifrados, así que cualquiera con el archivo de copia y pfeMAME podría recuperarlos."
 
-#: pfemame.py:5290
+#: pfemame.py:5567
 msgid "pfeMAME backup"
 msgstr "Copia de seguridad de pfeMAME"
 
-#: pfemame.py:5291
+#: pfemame.py:5568
 msgid "Older backup folder"
 msgstr "Carpeta de copia antigua"
 
-#: pfemame.py:5518
+#: pfemame.py:5805
 msgid "Unable to remove the INI file {path}: {error}\n"
 msgstr "No se puede eliminar el archivo INI {path}: {error}\n"
 
-#: pfemame.py:1533
+#: pfemame.py:1717
 msgid ""
 "The database cache is {} days old. I suggest you refresh the ROMs database "
 "cache manually."
@@ -4204,19 +4601,19 @@ msgstr ""
 "La caché de la base de datos tiene {} días. Le sugiero que actualice "
 "manualmente el caché de la base de datos de ROM."
 
-#: pfemame.py:3324 pfemame.py:2332
+#: pfemame.py:3546 pfemame.py:2496
 msgid "Auto loading video in {} seconds"
 msgstr "Carga automática de vídeo en {} segundos"
 
-#: pfemame.py:4375
+#: pfemame.py:4619
 msgid "WARNING: Failed to read {}"
 msgstr "ADVERTENCIA: No se pudo leer {}"
 
-#: pfemame.py:4382
+#: pfemame.py:4626
 msgid "ERROR: Unable to write to {}"
 msgstr "ERROR: No se puede escribir en {}"
 
-#: pfemame.py:4637
+#: pfemame.py:4881
 msgid ""
 "A file name called {rom} in the {file} file does not exist in the MAME ROM "
 "list"
@@ -4224,19 +4621,19 @@ msgstr ""
 "Un nombre de archivo llamado {rom} en el archivo {file} no existe en la "
 "lista de ROM MAME"
 
-#: pfemame.py:4885
+#: pfemame.py:5138
 msgid "The snapshot image {} could not be loaded.  It may be corrupted."
 msgstr "No se pudo cargar la imagen {}.  Puede que esté dañada."
 
-#: pfemame.py:2172
+#: pfemame.py:2336
 msgid "You already have the latest version of pfeMAME installed."
 msgstr "Ya tienes instalada la última versión de pfeMAME."
 
-#: pfemame.py:2173
+#: pfemame.py:2337
 msgid "Check for software update"
 msgstr "Buscar actualización de software"
 
-#: pfemame.py:2176
+#: pfemame.py:2340
 msgid ""
 "Unable to get version information from Sourceforge.  Request returned: {}. "
 "It should have returned three numbers separated by a dot (e.g. 2.2.2)"
@@ -4245,7 +4642,7 @@ msgstr ""
 "devuelta: {}. Debería haber devuelto tres números separados por un punto "
 "(por ejemplo, 2.2.2)"
 
-#: pfemame.py:2182
+#: pfemame.py:2346
 msgid ""
 "An error has occurred and I am unable to check the online version. Check the"
 " logfile for more information."
@@ -4253,15 +4650,15 @@ msgstr ""
 "Se produjo un error y no puedo verificar la versión en línea. Consulte el "
 "archivo de registro para obtener más información."
 
-#: pfemame.py:2184
+#: pfemame.py:2348
 msgid "Error retrieving version"
 msgstr "Error al recuperar la versión"
 
-#: pfemame.py:2566
+#: pfemame.py:2734
 msgid "ROM Preferences - {}"
 msgstr "Preferencias de ROM: {}"
 
-#: pfemame.py:3008
+#: pfemame.py:3194
 msgid "catver.ini file version: {}"
 msgstr "Versión del archivo catver.ini: {}"
 
@@ -4277,119 +4674,163 @@ msgstr "Grabar entradas de usuario"
 msgid "Playback User Inputs"
 msgstr "Reproducción de entradas de usuario"
 
-#: pfemame_ribbon_bar.py:602
+#: pfemame_ribbon_bar.py:604
 msgid "Backup All User Settings"
 msgstr "Copia de seguridad de todas las configuraciones del usuario"
 
-#: pfemame_ribbon_bar.py:603
+#: pfemame_ribbon_bar.py:605
 msgid "Restore All User Settings"
 msgstr "Restaurar todas las configuraciones del usuario"
 
-#: pfemame_ribbon_bar.py:604
+#: pfemame_ribbon_bar.py:606
 msgid "Export Favorite ROMs"
 msgstr "Exportar ROM favoritas"
 
-#: pfemame_ribbon_bar.py:607
+#: pfemame_ribbon_bar.py:609
 msgid "Quit"
 msgstr "Abandonar"
 
-#: pfemame_ribbon_bar.py:611
+#: pfemame_ribbon_bar.py:613
 msgid "Add the selected ROM to Favorite list"
 msgstr "Agregue la ROM seleccionada a la lista de favoritos"
 
-#: pfemame_ribbon_bar.py:612
+#: pfemame_ribbon_bar.py:614
 msgid "Set Rating for selected ROM"
 msgstr "Establecer clasificación para la ROM seleccionada"
 
-#: pfemame_ribbon_bar.py:613
+#: pfemame_ribbon_bar.py:615
 msgid "Copy image to clipboard"
 msgstr "Copiar imagen al portapapeles"
 
-#: pfemame_ribbon_bar.py:614
+#: pfemame_ribbon_bar.py:616
 msgid "Find"
 msgstr "Encontrar"
 
-#: pfemame_ribbon_bar.py:615
+#: pfemame_ribbon_bar.py:617
 msgid "Clear the messages window"
 msgstr "Limpiar la ventana de mensajes"
 
-#: pfemame_ribbon_bar.py:616
+#: pfemame_ribbon_bar.py:618
 msgid "Copy messages window to clipboard"
 msgstr "Copiar ventana de mensajes al portapapeles"
 
-#: pfemame_ribbon_bar.py:617
+#: pfemame_ribbon_bar.py:619
 msgid "Reset the ROMs list column spacing to default"
 msgstr ""
 "Restablecer el espacio entre columnas de la lista de ROM al valor "
 "predeterminado"
 
-#: pfemame_ribbon_bar.py:618
+#: pfemame_ribbon_bar.py:620
 msgid "Setup alternate emulator engines"
 msgstr "Configurar motores de emulador alternativos"
 
-#: pfemame_ribbon_bar.py:622
+#: pfemame_ribbon_bar.py:624
 msgid "Verify the selected ROM files"
 msgstr "Verifique los archivos ROM seleccionados"
 
-#: pfemame_ribbon_bar.py:624
+#: pfemame_ribbon_bar.py:626
 msgid "Check the artwork files"
 msgstr "Consulta los archivos de arte"
 
-#: pfemame_ribbon_bar.py:625
+#: pfemame_ribbon_bar.py:627
 msgid "Reset the ROM specific INI file to its default settings"
 msgstr ""
 "Restablezca el archivo INI específico de la ROM a su configuración "
 "predeterminada"
 
-#: pfemame_ribbon_bar.py:626
+#: pfemame_ribbon_bar.py:628
 msgid "Browse the software lists of the selected system"
 msgstr "Explorar las listas de software del sistema seleccionado"
 
-#: pfemame_ribbon_bar.py:630
+#: pfemame_ribbon_bar.py:632
 msgid "Display ROM files information"
 msgstr "Mostrar información de archivos ROM"
 
-#: pfemame_ribbon_bar.py:631
+#: pfemame_ribbon_bar.py:633
 msgid "Full screen video player"
 msgstr "Reproductor de vídeo en pantalla completa"
 
-#: pfemame_ribbon_bar.py:632
+#: pfemame_ribbon_bar.py:634
 msgid "View the pfeMAME log file"
 msgstr "Ver el archivo de registro pfeMAME"
 
-#: pfemame_ribbon_bar.py:633
+#: pfemame_ribbon_bar.py:635
 msgid "View the selected file media types supported"
 msgstr "Ver los tipos de medios de archivos seleccionados admitidos"
 
-#: pfemame_ribbon_bar.py:634
+#: pfemame_ribbon_bar.py:636
 msgid "What's new in the latest MAME (new, now working and removed machines)"
 msgstr ""
 "Novedades del último MAME (máquinas nuevas, que ahora funcionan y "
 "eliminadas)"
 
-#: pfemame_ribbon_bar.py:638
+#: pfemame_ribbon_bar.py:640
 msgid "View MAME controls"
 msgstr "Ver controles MAME"
 
-#: pfemame_ribbon_bar.py:639
+#: pfemame_ribbon_bar.py:641
 msgid "View the pfeMAME manual"
 msgstr "Ver el manual de pfeMAME"
 
-#: pfemame_ribbon_bar.py:640
+#: pfemame_ribbon_bar.py:642
 msgid "Check for pfeMAME updates"
 msgstr "Busque actualizaciones de pfeMAME"
 
-#: pfemame_ribbon_bar.py:641
+#: pfemame_ribbon_bar.py:643
 msgid "Open the pfeMAME web page"
 msgstr "Abra la página web de pfeMAME"
 
-#: pfemame_ribbon_bar.py:642
+#: pfemame_ribbon_bar.py:644
 msgid "View the pfeMAME changelog"
 msgstr "Ver el registro de cambios de pfeMAME"
 
-#: pfemame_ribbon_bar.py:643
+#: pfemame_ribbon_bar.py:645
 msgid "About"
 msgstr "Acerca de"
+
+#: play_options.py:66
+msgid "Start with a saved state"
+msgstr "Empezar con un estado guardado"
+
+#: play_options.py:67
+msgid "Play back a recording"
+msgstr "Reproducir una grabación"
+
+#: play_options.py:74
+msgid "File in MAME's snapshot folder"
+msgstr "Archivo en la carpeta de capturas de MAME"
+
+#: play_options.py:87 software_browser.py:127
+msgid "Play"
+msgstr "Jugar"
+
+#: play_options.py:118
+msgid "Choose either to record or to play back, not both."
+msgstr "Elija grabar o reproducir, no ambas cosas."
+
+#: play_options.py:57 play_options.py:151
+msgid "Play with options"
+msgstr "Jugar con opciones"
+
+#: play_options.py:68
+msgid "Record what I play"
+msgstr "Grabar mi partida"
+
+#: play_options.py:71
+msgid "Save a video"
+msgstr "Guardar un vídeo"
+
+#: play_options.py:77
+msgid "Picture and sound as an AVI file. Such files are large"
+msgstr "Imagen y sonido en un archivo AVI. Estos archivos son grandes"
+
+#: play_options.py:125
+msgid "'{}' is not a file name"
+msgstr "'{}' no es un nombre de archivo"
+
+#: play_options.py:127
+msgid "There is a recording called {} already. Choose another name"
+msgstr "Ya hay una grabación llamada {}. Elige otro nombre"
 
 #: play_stats.py:109
 msgid "Played once, {1} in total"
@@ -4403,23 +4844,23 @@ msgstr "Jugado {0} veces, {1} en total"
 msgid ", last played {}"
 msgstr ", última vez {}"
 
-#: preferences.py:286
+#: preferences.py:292
 msgid "Please set a valid value for the "
 msgstr "Por favor establezca un valor válido para el"
 
-#: preferences.py:429
+#: preferences.py:224
+msgid "Find an option"
+msgstr "Buscar una opción"
+
+#: preferences.py:448
 msgid "ROM INI file settings updated"
 msgstr "Configuración del archivo ROM INI actualizada"
 
-#: preferences.py:300
-msgid "Volume Attenuation Value Error"
-msgstr "Error de valor de atenuación de volumen"
+#: preferences.py:267
+msgid "No option fits"
+msgstr "Ninguna opción coincide"
 
-#: preferences.py:303
-msgid "Volume Latency Value Error"
-msgstr "Error de valor de latencia de volumen"
-
-#: preferences.py:156
+#: preferences.py:153
 msgid ""
 "You need to set a valid INI path.  This is where ROM specific INI files are "
 "stored and used by the MAME executable."
@@ -4427,64 +4868,37 @@ msgstr ""
 "Debe establecer una ruta INI válida.  Aquí es donde el ejecutable MAME "
 "almacena y utiliza los archivos INI específicos de la ROM."
 
-#: preferences.py:292
+#: preferences.py:298
 msgid "Cache Check Days Error"
 msgstr "Error de días de verificación de caché"
 
-#: preferences.py:295
+#: preferences.py:301
 msgid "Screensaver Time Value Error"
 msgstr "Error de valor de tiempo del salvapantallas"
 
-#: preferences.py:299
-msgid "volume attenuation (-30 to 0)"
-msgstr "atenuación de volumen (-30 a 0)"
-
-#: preferences.py:302
-msgid "volume latency (1 to 5)"
-msgstr "latencia de volumen (1 a 5)"
-
-#: preferences.py:374
-msgid "INI file settings updated"
-msgstr "Configuración del archivo INI actualizada"
-
-#: preferences.py:375
-msgid "pfeMAME and MAME INI file settings updated"
-msgstr "Configuración de archivos pfeMAME y MAME INI actualizada"
-
-#: preferences.py:377
-msgid "ERROR: Unable to write to the mame.ini file"
-msgstr "ERROR: No se puede escribir en el archivo mame.ini"
-
-#: preferences.py:378
-msgid ""
-"ERROR: pfeMAME settings updated but unable to write to the mame.ini file"
-msgstr ""
-"ERROR: configuración de pfeMAME actualizada pero no se puede escribir en el "
-"archivo mame.ini"
-
-#: preferences.py:390
+#: preferences.py:409
 msgid "The INI folder has not been set.  Check folder settings."
 msgstr ""
 "La carpeta INI no se ha configurado.  Verifique la configuración de la "
 "carpeta."
 
-#: preferences.py:391 preferences.py:368 preferences.py:415
+#: preferences.py:410 preferences.py:382 preferences.py:434
 msgid "Error in writing INI file"
 msgstr "Error al escribir el archivo INI"
 
-#: preferences.py:396
+#: preferences.py:415
 msgid "ERROR: Path to INI folder not set"
 msgstr "ERROR: Ruta a la carpeta INI no establecida"
 
-#: preferences.py:291
+#: preferences.py:297
 msgid "cache check days (1 to 365)"
 msgstr "Días de verificación de caché (1 a 365)"
 
-#: preferences.py:294
+#: preferences.py:300
 msgid "screensaver time in minutes (0 to 60)"
 msgstr "tiempo del protector de pantalla en minutos (0 a 60)"
 
-#: preferences.py:365
+#: preferences.py:379
 msgid ""
 "Unable to write to the mame.ini file.  Check that the MAME INI File path is "
 "set in File Paths and that the file is not read-only.  The pfeMAME settings "
@@ -4494,7 +4908,26 @@ msgstr ""
 "archivo MAME INI esté configurada en Rutas de archivo y que el archivo no "
 "sea de solo lectura.  Se han guardado los ajustes de pfeMAME."
 
-#: preferences.py:413
+#: preferences.py:391 preferences.py:396
+msgid "ERROR: Unable to write to the mame.ini file"
+msgstr "ERROR: No se puede escribir en el archivo mame.ini"
+
+#: preferences.py:393
+msgid "INI file settings updated"
+msgstr "Configuración del archivo INI actualizada"
+
+#: preferences.py:394
+msgid "pfeMAME and MAME INI file settings updated"
+msgstr "Configuración de archivos pfeMAME y MAME INI actualizada"
+
+#: preferences.py:397
+msgid ""
+"ERROR: pfeMAME settings updated but unable to write to the mame.ini file"
+msgstr ""
+"ERROR: configuración de pfeMAME actualizada pero no se puede escribir en el "
+"archivo mame.ini"
+
+#: preferences.py:432
 msgid ""
 "Unable to write to the ROM specific INI file.  Check that the INI folder is "
 "defined and that you have permission to write to it."
@@ -4502,7 +4935,7 @@ msgstr ""
 "No se puede escribir en el archivo INI específico de la ROM.  Compruebe que "
 "la carpeta INI esté definida y que tenga permiso para escribir en ella."
 
-#: preferences.py:421
+#: preferences.py:440
 msgid ""
 "ERROR: Unable to write to ROM INI file.  Check the folder permissions and "
 "file / folder path settings."
@@ -4510,7 +4943,7 @@ msgstr ""
 "ERROR: No se puede escribir en el archivo ROM INI.  Verifique los permisos "
 "de la carpeta y la configuración de la ruta del archivo/carpeta."
 
-#: preferences.py:137
+#: preferences.py:134
 msgid "Error reading from ROM INI file"
 msgstr "Error al leer desde el archivo ROM INI"
 
@@ -4550,7 +4983,7 @@ msgstr "MAL VOLCADO"
 msgid "NO GOOD DUMP KNOWN"
 msgstr "NO SE CONOCE UN BUEN VOLCADO"
 
-#: rominfo.py:227 xmlinfo.py:321
+#: rominfo.py:227 xmlinfo.py:326
 msgid "Unable to find the MAME executable path."
 msgstr "No se puede encontrar la ruta ejecutable de MAME."
 
@@ -4558,7 +4991,7 @@ msgstr "No se puede encontrar la ruta ejecutable de MAME."
 msgid "Check the ROM files in your ROM folders against what MAME expects"
 msgstr "Verifique los archivos ROM en sus carpetas ROM con lo que espera MAME"
 
-#: rominfo.py:276 xmlinfo.py:367
+#: rominfo.py:276 xmlinfo.py:372
 msgid "COPY TO CLIPBOARD"
 msgstr "COPIAR AL PORTAPAPELES"
 
@@ -4574,83 +5007,79 @@ msgstr "MAME no devolvió ninguna información de ROM para {}."
 msgid "disk (CHD)"
 msgstr "disco (CHD)"
 
-#: rom_database.py:251
+#: rom_database.py:285
 msgid "Reading the MAME machine list"
 msgstr "Leyendo la lista de máquinas de MAME"
 
-#: rom_database.py:461
+#: rom_database.py:432
 msgid "Scanning system folders"
 msgstr "Examinando las carpetas de sistemas"
 
-#: rom_database.py:523
+#: rom_database.py:451
 msgid "Checking which ROMs exist"
 msgstr "Comprobando qué ROM existen"
 
-#: rom_database.py:408
-msgid "Checking merged ROM sets for clones"
-msgstr "Buscando clones en los juegos de ROM fusionados"
-
-#: rom_database.py:487
-msgid "Reading the software lists"
-msgstr "Leyendo las listas de software"
-
-#: rom_database.py:501
-msgid "Building the ROM list"
-msgstr "Creando la lista de ROM"
-
-#: rom_database.py:109
+#: rom_database.py:118
 msgid "Reading the MAME machine list ({:,} machines)"
 msgstr "Leyendo la lista de máquinas de MAME ({:,} máquinas)"
 
-#: rom_grid.py:121
+#: rom_database.py:445
+msgid "Reading the software lists"
+msgstr "Leyendo las listas de software"
+
+#: rom_database.py:468
+msgid "Building the ROM list"
+msgstr "Creando la lista de ROM"
+
+#: rom_grid.py:124
 msgid "File Name"
 msgstr "Nombre del archivo"
 
-#: rom_grid.py:121
+#: rom_grid.py:124
 msgid "System File"
 msgstr "Archivo de sistema"
 
-#: rom_grid.py:121 views.py:40
+#: rom_grid.py:124 views.py:40
 msgid "Exists"
 msgstr "existe"
 
-#: rom_grid.py:122
+#: rom_grid.py:125
 msgid "Rating"
 msgstr "Clasificación"
 
-#: rom_grid.py:122
+#: rom_grid.py:125
 msgid "Runs"
 msgstr "Corre"
 
-#: rom_grid.py:122
+#: rom_grid.py:125
 msgid "Fav"
 msgstr "favorito"
 
-#: rom_grid.py:122
+#: rom_grid.py:125
 msgid "Category"
 msgstr "Categoría"
 
-#: rom_grid.py:122
+#: rom_grid.py:125
 msgid "Short Name"
 msgstr "Nombre corto"
 
-#: rom_grid.py:123
+#: rom_grid.py:126
 msgid "Path Media Name"
 msgstr "Nombre del medio de ruta"
 
-#: rom_grid.py:123 software_browser.py:26
+#: rom_grid.py:126 software_browser.py:27
 msgid "Year"
 msgstr "Año"
 
-#: rom_grid.py:123
+#: rom_grid.py:126
 msgid "Manufacturer"
 msgstr "Fabricante"
 
-#: rom_grid.py:404
+#: rom_grid.py:407
 msgid "Started building ROM grid."
 msgstr "Comenzó a construir la red ROM."
 
-#: rom_grid.py:453
+#: rom_grid.py:456
 msgid "Completed building ROM grid."
 msgstr "Red ROM de construcción completada."
 
@@ -4788,11 +5217,11 @@ msgstr "Credenciales para {}"
 msgid "Credentials..."
 msgstr "Cartas credenciales..."
 
-#: rungame.py:415
+#: rungame.py:423
 msgid "MAME failed its validity checks."
 msgstr "MAME no superó sus comprobaciones de validez."
 
-#: rungame.py:416
+#: rungame.py:424
 msgid ""
 "Required files are missing - check that the ROM set (and any CHD or BIOS it "
 "needs) is complete for this version of MAME."
@@ -4800,17 +5229,17 @@ msgstr ""
 "Faltan archivos necesarios - compruebe que el conjunto de ROM (y cualquier "
 "CHD o BIOS que necesite) está completo para esta versión de MAME."
 
-#: rungame.py:418
+#: rungame.py:426
 msgid "MAME stopped with a fatal error - see the messages above."
 msgstr "MAME se detuvo con un error grave - vea los mensajes anteriores."
 
-#: rungame.py:419
+#: rungame.py:427
 msgid "A device (such as a slot device or media image) could not be started."
 msgstr ""
 "No se pudo iniciar un dispositivo (como un dispositivo de ranura o una "
 "imagen de medio)."
 
-#: rungame.py:420
+#: rungame.py:428
 msgid ""
 "This version of MAME does not have this machine - it may have been renamed "
 "or removed."
@@ -4818,7 +5247,7 @@ msgstr ""
 "Esta versión de MAME no tiene esta máquina - puede que se haya renombrado o "
 "eliminado."
 
-#: rungame.py:421
+#: rungame.py:429
 msgid ""
 "The configuration is not valid - check the ROM's INI file and the options "
 "set for it."
@@ -4826,30 +5255,30 @@ msgstr ""
 "La configuración no es válida - compruebe el archivo INI de la ROM y las "
 "opciones establecidas para ella."
 
-#: rungame.py:423
+#: rungame.py:431
 msgid "MAME ended unexpectedly."
 msgstr "MAME terminó de forma inesperada."
 
-#: rungame.py:903
+#: rungame.py:955
 msgid "Re-Running system using full path name (not XML short name)"
 msgstr ""
 "Volver a ejecutar el sistema utilizando el nombre de ruta completo (no el "
 "nombre corto XML)"
 
-#: rungame.py:424
+#: rungame.py:432
 msgid "ROM {0} did not run correctly (MAME exit code {1}).  {2}"
 msgstr ""
 "La ROM {0} no se ejecutó correctamente (código de salida de MAME {1}).  {2}"
 
-#: rungame.py:870
+#: rungame.py:922
 msgid "Using ROM specific INI file for preferences"
 msgstr "Uso del archivo INI específico de ROM para preferencias"
 
-#: rungame.py:872
+#: rungame.py:924
 msgid "Using default preferences"
 msgstr "Usando preferencias predeterminadas"
 
-#: rungame.py:166
+#: rungame.py:174
 msgid ""
 "Found inputs mapping file for the ROM.  Copied across and overwriting "
 "default.cfg file."
@@ -4857,7 +5286,7 @@ msgstr ""
 "Archivo de mapeo de entradas encontrado para la ROM.  Copiado y "
 "sobrescribiendo el archivo default.cfg."
 
-#: rungame.py:169
+#: rungame.py:177
 msgid ""
 "I am unable to overwrite the default.cfg file in the Config folder.  Check "
 "the folder permissions and that the folder and files within are not Read "
@@ -4870,7 +5299,7 @@ msgstr ""
 "Linux, verifique que todos tengan permisos para escribir en el "
 "archivo/carpeta."
 
-#: rungame.py:358
+#: rungame.py:366
 msgid ""
 "ERROR:  There was a problem processing the non_mame_emulators.xml file.  "
 "There is likely an error in this file.  Please check it out."
@@ -4878,23 +5307,23 @@ msgstr ""
 "ERROR: Hubo un problema al procesar el archivo non_mame_emulators.xml.  "
 "Probablemente haya un error en este archivo.  Por favor compruébalo."
 
-#: rungame.py:404
+#: rungame.py:412
 msgid "signal {}"
 msgstr "señal {}"
 
-#: rungame.py:411
+#: rungame.py:419
 msgid "The {0} emulator ended with an error running ROM {1} (exit code {2})."
 msgstr ""
 "El emulador {0} terminó con un error al ejecutar la ROM {1} (código de "
 "salida {2})."
 
-#: rungame.py:601
+#: rungame.py:622
 msgid "Running system using full path name (not XML short name)"
 msgstr ""
 "Sistema en ejecución utilizando el nombre de ruta completo (no el nombre "
 "corto XML)"
 
-#: rungame.py:892
+#: rungame.py:944
 msgid ""
 "ERROR Detected.  You have tried running a system program with an XML file "
 "short name but MAME was unable to locate it where it was expected; "
@@ -4906,20 +5335,20 @@ msgstr ""
 "{0}{1}{2}{3}{4}{5}{6} La aplicación ahora intentará ejecutar el programa del"
 " sistema utilizando la ruta completa del archivo."
 
-#: rungame.py:173
+#: rungame.py:181
 msgid "Permission error: Unable to overwrite the default.cfg file."
 msgstr "Error de permiso: no se puede sobrescribir el archivo default.cfg."
 
-#: rungame.py:362
+#: rungame.py:370
 msgid "XML File Error : non_mame_emulators.xml file may be corrupted"
 msgstr ""
 "Error de archivo XML: el archivo non_mame_emulators.xml puede estar dañado"
 
-#: rungame.py:605
+#: rungame.py:593 rungame.py:626
 msgid "Running system using XML short name: {}"
 msgstr "Sistema en ejecución utilizando un nombre corto XML: {}"
 
-#: rungame.py:579
+#: rungame.py:600
 msgid ""
 "The file extension '{}' for the program you have tried to run does not exist"
 " in the list of acceptable media types for this system."
@@ -4927,11 +5356,11 @@ msgstr ""
 "La extensión de archivo '{}' para el programa que intentó ejecutar no existe"
 " en la lista de tipos de medios aceptables para este sistema."
 
-#: rungame.py:583
+#: rungame.py:604
 msgid "Unknown File Extension Type '{}'\n"
 msgstr "Tipo de extensión de archivo desconocido '{}'\n"
 
-#: rungame.py:585
+#: rungame.py:606
 msgid ""
 "Unable to run the program - no file extension match for '{}' in the system "
 "media types"
@@ -4939,7 +5368,7 @@ msgstr ""
 "No se puede ejecutar el programa: no hay coincidencia de extensión de "
 "archivo para '{}' en los tipos de medios del sistema"
 
-#: rungame.py:777
+#: rungame.py:829
 msgid ""
 "Unable to run the program {0}: it has no file extension, so pfeMAME cannot "
 "tell which media type of the {1} system it is."
@@ -4947,15 +5376,15 @@ msgstr ""
 "No se puede ejecutar el programa {0}: no tiene extensión de archivo, por lo "
 "que pfeMAME no puede saber qué tipo de medio del sistema {1} es."
 
-#: rungame.py:916
+#: rungame.py:968
 msgid "Starting ROM {1} in {0}, Options: {2}, Using engine: {3}"
 msgstr "Iniciando ROM {1} en {0}, Opciones: {2}, Usando motor: {3}"
 
-#: rungame.py:641
+#: rungame.py:662
 msgid "ERROR:  The emulator cannot be found: {}"
 msgstr "ERROR:  No se encuentra el emulador: {}"
 
-#: rungame.py:644
+#: rungame.py:665
 msgid ""
 "ERROR:  The emulator could not be started - permission denied: {}.  Check "
 "that it is a program and not a folder, and under Linux / macOS that it is "
@@ -4965,15 +5394,15 @@ msgstr ""
 "que es un programa y no una carpeta y, en Linux / macOS, que está marcado "
 "como ejecutable (chmod +x)."
 
-#: rungame.py:648
+#: rungame.py:669
 msgid "ERROR:  The emulator could not be started: {0} ({1})"
 msgstr "ERROR:  No se pudo iniciar el emulador: {0} ({1})"
 
-#: rungame.py:751
+#: rungame.py:800
 msgid "ERROR:  Unable to run ROM {0}: {1}"
 msgstr "ERROR:  No se puede ejecutar la ROM {0}: {1}"
 
-#: rungame.py:764
+#: rungame.py:816
 msgid ""
 "ERROR:  The extra commands for the {0} emulator could not be read ({1}).  "
 "Check that every \" has a matching \"."
@@ -4989,7 +5418,7 @@ msgstr "ERROR: no hay nada que mostrar"
 msgid "Unable to find or open the specified file."
 msgstr "No se puede encontrar o abrir el archivo especificado."
 
-#: search.py:63
+#: search.py:65
 msgid ""
 "Search:  words match the name, ROM, category, year or manufacturer.\n"
 "Fields:  name:  rom:  file:  cat:  mfr:  year:1984  year:1980-1985  year:>1990  rating:>=4  runs:>10\n"
@@ -5001,105 +5430,239 @@ msgstr ""
 "Indicadores:   is:fav  is:watch  is:missing  is:exists  is:program  is:system\n"
 "Ponga - delante de un término para excluirlo y \"comillas\" alrededor de los valores con espacios."
 
-#: software_browser.py:28 tileview.py:705
+#: search.py:72
+msgid "Search (try cat:shooter year:1985)"
+msgstr "Buscar (pruebe cat:shooter year:1985)"
+
+#: search.py:75
+msgid "Words"
+msgstr "Palabras"
+
+#: search.py:78
+msgid "Fields"
+msgstr "Campos"
+
+#: search.py:91
+msgid "Flags"
+msgstr "Indicadores"
+
+#: search.py:104
+msgid "Leaving things out"
+msgstr "Excluir resultados"
+
+#: search.py:76
+msgid "every word is in the name, ROM, category, year or manufacturer"
+msgstr "cada palabra está en el nombre, ROM, categoría, año o fabricante"
+
+#: search.py:79
+msgid "the name contains pac"
+msgstr "el nombre contiene pac"
+
+#: search.py:80
+msgid "the ROM (set) name contains pacm"
+msgstr "el nombre de la ROM (set) contiene pacm"
+
+#: search.py:81
+msgid "a system program file name contains .tzx"
+msgstr "un nombre de archivo de programa de sistema contiene .tzx"
+
+#: search.py:82
+msgid "the category contains shooter"
+msgstr "la categoría contiene shooter"
+
+#: search.py:83
+msgid "the manufacturer contains namco"
+msgstr "el fabricante contiene namco"
+
+#: search.py:84
+msgid "made in 1984"
+msgstr "de 1984"
+
+#: search.py:85
+msgid "made in the 1980s"
+msgstr "de los años 80"
+
+#: search.py:86
+msgid "made from 1980 to 1985"
+msgstr "de 1980 a 1985"
+
+#: search.py:87
+msgid "made after 1990  (also <, >= and <=)"
+msgstr "posterior a 1990  (también <, >= y <=)"
+
+#: search.py:88
+msgid "rated 4 stars or more"
+msgstr "valorado con 4 estrellas o más"
+
+#: search.py:89
+msgid "played more than 10 times"
+msgstr "jugado más de 10 veces"
+
+#: search.py:92
+msgid "favorites"
+msgstr "favoritos"
+
+#: search.py:93
+msgid "on the watchlist"
+msgstr "en la lista de seguimiento"
+
+#: search.py:94
+msgid "ROMs you don't have"
+msgstr "ROMs que no tiene"
+
+#: search.py:95
+msgid "ROMs you have"
+msgstr "ROMs que tiene"
+
+#: search.py:96
+msgid "system program files"
+msgstr "archivos de programa de sistemas"
+
+#: search.py:97
+msgid "systems (computers and consoles)"
+msgstr "sistemas (ordenadores y consolas)"
+
+#: search.py:98
+msgid "parent sets (not clones)"
+msgstr "sets padre (no clones)"
+
+#: search.py:99
+msgid "clones (other versions of a game)"
+msgstr "clones (otras versiones de un juego)"
+
+#: search.py:100
+msgid "working in MAME (including imperfect)"
+msgstr "funciona en MAME (incluidos los imperfectos)"
+
+#: search.py:101
+msgid "working, with some problems"
+msgstr "funciona, con algunos problemas"
+
+#: search.py:102
+msgid "not working in MAME"
+msgstr "no funciona en MAME"
+
+#: search.py:105
+msgid "put - in front of any term to leave those ROMs out"
+msgstr "ponga - delante de cualquier término para excluir esas ROMs"
+
+#: search.py:106
+msgid "use quotes round a value with spaces"
+msgstr "use comillas para un valor con espacios"
+
+#: search_help.py:47
+msgid "Search terms"
+msgstr "Términos de búsqueda"
+
+#: search_help.py:62
+msgid "Click an example to add it to the search.  Terms can be combined."
+msgstr ""
+"Haga clic en un ejemplo para añadirlo a la búsqueda.  Los términos se pueden"
+" combinar."
+
+#: search_help.py:56
+msgid "Click to add this to the search"
+msgstr "Haga clic para añadirlo a la búsqueda"
+
+#: software_browser.py:29 tileview.py:717
 msgid "Yes"
 msgstr "Sí"
 
-#: software_browser.py:28
+#: software_browser.py:29
 msgid "Partially"
 msgstr "Parcialmente"
 
-#: software_browser.py:28 tileview.py:705
+#: software_browser.py:29 tileview.py:717
 msgid "No"
 msgstr "No"
 
-#: software_browser.py:26
+#: software_browser.py:27
 msgid "Have"
 msgstr "Tengo"
 
-#: software_browser.py:26
+#: software_browser.py:27
 msgid "Title"
 msgstr "Título"
 
-#: software_browser.py:26
+#: software_browser.py:27
 msgid "Publisher"
 msgstr "Editor"
 
-#: software_browser.py:26
+#: software_browser.py:27
 msgid "Supported"
 msgstr "Compatible"
 
-#: software_browser.py:27
+#: software_browser.py:28
 msgid "Short name"
 msgstr "Nombre corto"
 
-#: software_browser.py:27
+#: software_browser.py:28
 msgid "List"
 msgstr "Lista"
 
-#: software_browser.py:91
+#: software_browser.py:114
 msgid "Search title, publisher, year"
 msgstr "Buscar título, editor, año"
 
-#: software_browser.py:92
+#: software_browser.py:115
 msgid "Only software I have"
 msgstr "Solo el software que tengo"
 
-#: software_browser.py:93
+#: software_browser.py:116
 msgid "Reading the software lists from MAME..."
 msgstr "Leyendo las listas de software de MAME..."
 
-#: software_browser.py:103
+#: software_browser.py:126
 msgid "Show in ROM list"
 msgstr "Mostrar en la lista de ROM"
 
-#: software_browser.py:104
-msgid "Play"
-msgstr "Jugar"
-
-#: software_browser.py:105
+#: software_browser.py:128
 msgid "Close"
 msgstr "Cerrar"
 
-#: software_browser.py:150
+#: software_browser.py:174
 msgid ""
 "MAME has no software lists for this system (or its HASH files are missing)."
 msgstr ""
 "MAME no tiene listas de software para este sistema (o faltan sus archivos "
 "HASH)."
 
-#: software_browser.py:219
+#: software_browser.py:246
 msgid ""
 "This program is not in the ROM list with the current category selection."
 msgstr ""
 "Este programa no está en la lista de ROM con la selección de categorías "
 "actual."
 
-#: software_browser.py:229
+#: software_browser.py:256
 msgid "You don't have this software in your system programs folder."
 msgstr "No tiene este software en su carpeta de programas de sistemas."
 
-#: software_browser.py:96
+#: software_browser.py:119
 msgid "List:"
 msgstr "Lista:"
 
-#: software_browser.py:148
+#: software_browser.py:172
 msgid "No software lists"
 msgstr "Sin listas de software"
 
-#: software_browser.py:186
+#: software_browser.py:181
+msgid "Not in MAME's lists"
+msgstr "No está en las listas de MAME"
+
+#: software_browser.py:213
 msgid "{:,} shown, {:,} of them you have"
 msgstr "{:,} mostrados, {:,} de ellos los tiene"
 
-#: software_browser.py:75
+#: software_browser.py:96
 msgid "Software Lists - {}"
 msgstr "Listas de software - {}"
 
-#: software_browser.py:153
+#: software_browser.py:177
 msgid "All lists ({:,})"
 msgstr "Todas las listas ({:,})"
 
-#: tileview.py:1917
+#: tileview.py:1888
 msgid ""
 "NAVIGATION:\n"
 "  LEFT = Move left\n"
@@ -5137,171 +5700,171 @@ msgstr ""
 "  5 = Ajustar el brillo del mosaico\n"
 "  6 = abrir el buscador"
 
-#: tileview.py:677 tileview.py:804
-msgid "Recently played"
-msgstr "Jugado recientemente"
-
-#: tileview.py:678 tileview.py:805
-msgid "Most played"
-msgstr "Más jugado"
-
-#: tileview.py:679 tileview.py:805
+#: tileview.py:826 tileview.py:693
 msgid "Most runs"
 msgstr "La mayoría de las carreras"
 
-#: tileview.py:1409
+#: tileview.py:1439
 msgid "Switched back to standard view"
 msgstr "Volvió a la vista estándar"
 
-#: tileview.py:1939
-msgid "Selected ROM:"
-msgstr "ROM seleccionada:"
-
-#: tileview.py:1940
-msgid "Number of runs:"
-msgstr "Número de carreras:"
-
-#: tileview.py:1941
-msgid "Favorite:"
-msgstr "Favorito:"
-
-#: tileview.py:1942
+#: tileview.py:1921 tileview.py:2002
 msgid "Available in this view:"
 msgstr "Disponible en esta vista:"
 
-#: tileview.py:1943
+#: tileview.py:1921 tileview.py:2000
+msgid "Number of runs:"
+msgstr "Número de carreras:"
+
+#: tileview.py:1999
+msgid "Selected ROM:"
+msgstr "ROM seleccionada:"
+
+#: tileview.py:2001
+msgid "Favorite:"
+msgstr "Favorito:"
+
+#: tileview.py:2003
 msgid "View mode:"
 msgstr "Modo de visualización:"
 
-#: tileview.py:376
+#: tileview.py:389
 msgid "Choose a category"
 msgstr "Elige una categoría"
 
-#: tileview.py:383
+#: tileview.py:396
 msgid "Menu"
 msgstr "Menú"
 
-#: tileview.py:642
+#: tileview.py:655
 msgid "Video playback disable selected in preferences"
 msgstr "Desactivación de reproducción de vídeo seleccionada en preferencias"
 
-#: tileview.py:645
+#: tileview.py:658
 msgid "Video autoload is off - no tile preview videos"
 msgstr ""
 "La carga automática de vídeo está desactivada: no hay vídeos de vista previa"
 " en mosaico"
 
-#: tileview.py:650
+#: tileview.py:663
 msgid "Trying to set up the video playback device"
 msgstr "Intentando configurar el dispositivo de reproducción de vídeo"
 
-#: tileview.py:676
+#: tileview.py:780
+msgid "Existing ROMs"
+msgstr "ROM existentes"
+
+#: tileview.py:781
 msgid "Favorite ROMs"
 msgstr "ROM favoritas"
 
-#: tileview.py:676
-msgid "All available ROMs"
-msgstr "Todas las ROM disponibles"
+#: tileview.py:782
+msgid "Watchlist ROMs"
+msgstr "ROM de la lista de vigilancia"
 
-#: tileview.py:814
+#: tileview.py:783
+msgid "Recently played"
+msgstr "Jugado recientemente"
+
+#: tileview.py:784
+msgid "Most played"
+msgstr "Más jugado"
+
+#: tileview.py:836
 msgid "Find a ROM"
 msgstr "Encuentra una ROM"
 
-#: tileview.py:817
+#: tileview.py:839
 msgid "Exit Tile View"
 msgstr "Salir de la vista en mosaico"
 
-#: tileview.py:1741
+#: tileview.py:1767
 msgid "ROM Finder"
 msgstr "Buscador de ROM"
 
-#: tileview.py:1972
+#: tileview.py:2032
 msgid "ROM Information not available"
 msgstr "Información ROM no disponible"
 
-#: tileview.py:674
+#: tileview.py:687
 msgid "Search: \"{}\""
 msgstr "Búsqueda: \"{}\""
 
-#: tileview.py:811
-msgid "Show all ROMs"
-msgstr "Mostrar todas las ROM"
+#: tileview.py:832
+msgid "View: {}"
+msgstr "Vista: {}"
 
-#: tileview.py:811
-msgid "Show favorites"
-msgstr "Mostrar favoritos"
-
-#: tileview.py:812
-msgid "Sort order: {}"
-msgstr "Orden de clasificación: {}"
-
-#: tileview.py:813
+#: tileview.py:835
 msgid "Category: {}"
 msgstr "Categoría: {}"
 
-#: tileview.py:813 tileview.py:931
+#: tileview.py:835 tileview.py:955
 msgid "All categories"
 msgstr "Todas las categorias"
 
-#: tileview.py:965
+#: tileview.py:989
 msgid "ROM set {} removed from favorites"
 msgstr "Conjunto de ROM {} eliminado de favoritos"
 
-#: tileview.py:1009
+#: tileview.py:1033
 msgid "No ROMs match \"{}\""
 msgstr "Ninguna ROM coincide con \"{}\""
 
-#: tileview.py:665
+#: tileview.py:678
 msgid "No media content player available on this system: {}"
 msgstr ""
 "No hay ningún reproductor de contenido multimedia disponible en este "
 "sistema: {}"
 
-#: tileview.py:816
+#: tileview.py:834
+msgid "Sort order: {}"
+msgstr "Orden de clasificación: {}"
+
+#: tileview.py:838
 msgid "Tile brightness: {}%"
 msgstr "Brillo del azulejo: {}%"
 
-#: tileview.py:932
+#: tileview.py:956
 msgid "No category"
 msgstr "Sin categoría"
 
-#: video_class.py:1058
+#: video_class.py:1089
 msgid "Loading video..."
 msgstr "Cargando vídeo..."
 
-#: video_class.py:1131
+#: video_class.py:1162
 msgid "Failed to load video"
 msgstr "No se pudo cargar el video"
 
-#: video_class.py:1146
+#: video_class.py:1177
 msgid "Playing Video - Click To Stop"
 msgstr "Reproducción de vídeo: haga clic para detener"
 
-#: video_class.py:927
+#: video_class.py:954
 msgid "OpenCV video player with audio support initialized"
 msgstr "Reproductor de vídeo OpenCV con soporte de audio inicializado"
 
-#: video_class.py:1311
+#: video_class.py:1343
 msgid "Video Stopped"
 msgstr "Vídeo detenido"
 
-#: video_class.py:1113
+#: video_class.py:1144
 msgid "Audio extracted from video"
 msgstr "Audio extraído del vídeo."
 
-#: video_class.py:1115
+#: video_class.py:1146
 msgid "No audio found in video or extraction failed"
 msgstr "No se encontró audio en el video o la extracción falló"
 
-#: video_class.py:1129
+#: video_class.py:1160
 msgid "Failed to load video: {}"
 msgstr "No se pudo cargar el video: {}"
 
-#: video_class.py:930
+#: video_class.py:957
 msgid "Failed to initialize OpenCV video player: {}"
 msgstr "No se pudo inicializar el reproductor de video OpenCV: {}"
 
-#: video_class.py:1094
+#: video_class.py:1125
 msgid "Error loading media: {}"
 msgstr "Error al cargar medios: {}"
 
@@ -5357,6 +5920,14 @@ msgstr "Archivo de programa:"
 msgid "Short name:"
 msgstr "Nombre corto:"
 
+#: xmlinfo.py:264
+msgid ""
+"The files inside an archive cannot be compared here. MAME checks them when "
+"it starts the software"
+msgstr ""
+"Los archivos dentro de un archivo comprimido no se pueden comparar aquí. "
+"MAME los comprueba al iniciar el software"
+
 #: xmlinfo.py:159
 msgid "(no good dump known)"
 msgstr "(no se conoce ningún buen vertedero)"
@@ -5393,15 +5964,15 @@ msgstr "SHA1:"
 msgid "Files in this software:"
 msgstr "Archivos en este software:"
 
-#: xmlinfo.py:325
+#: xmlinfo.py:330
 msgid "This program does not exist in an XML HASH file."
 msgstr "Este programa no existe en un archivo XML HASH."
 
-#: xmlinfo.py:326
+#: xmlinfo.py:331
 msgid "Information"
 msgstr "Información"
 
-#: xmlinfo.py:355
+#: xmlinfo.py:360
 msgid "Analysing..."
 msgstr "Analizando..."
 
@@ -5425,19 +5996,19 @@ msgstr "real"
 msgid "Result:"
 msgstr "Resultado:"
 
-#: xmlinfo.py:265
+#: xmlinfo.py:268
 msgid ""
 "There is no software called {software} in the software lists of {system}."
 msgstr ""
 "No hay ningún software llamado {software} en las listas de software de "
 "{system}."
 
-#: xmlinfo.py:277
+#: xmlinfo.py:282
 msgid "Unable to find {file_name} in any of these folders: {folders}"
 msgstr ""
 "No se puede encontrar {file_name} en ninguna de estas carpetas: {folders}"
 
-#: xmlinfo.py:284
+#: xmlinfo.py:289
 msgid "{} has no files that can be compared (it may be a disk image)."
 msgstr ""
 "{} no tiene archivos que se puedan comparar (puede ser una imagen de disco)."
@@ -5450,226 +6021,14 @@ msgstr "esperado"
 msgid "Actual"
 msgstr "real"
 
-#: xmlinfo.py:297
+#: xmlinfo.py:302
 msgid "XML Information - {}"
 msgstr "Información XML: {}"
 
-#: xmlinfo.py:394
+#: xmlinfo.py:400
 msgid "Error: {}"
 msgstr "Error: {}"
 
 #: xmlinfo.py:227 xmlinfo.py:255
 msgid "(selected)"
 msgstr "(seleccionado)"
-
-#: custom_drop_down.py:41
-msgid "Select an option..."
-msgstr "Seleccione una opción..."
-
-#: tileview.py:770
-msgid "Existing ROMs"
-msgstr "ROM existentes"
-
-#: tileview.py:772
-msgid "Watchlist ROMs"
-msgstr "ROM de la lista de vigilancia"
-
-#: tileview.py:815
-msgid "View: {}"
-msgstr "Vista: {}"
-
-#: pfemame.py
-msgid "No saved ROMs database was found, so a new one will be built"
-msgstr ""
-"No se encontró ninguna base de datos de ROM guardada, así que se creará una "
-"nueva"
-
-#: pfemame.py
-msgid "The saved ROMs database could not be read, so a new one will be built"
-msgstr ""
-"No se pudo leer la base de datos de ROM guardada, así que se creará una "
-"nueva"
-
-#: pfemame.py
-msgid ""
-"{emulator} games are run by {emulator}, not MAME, so this option is not "
-"available for them"
-msgstr ""
-"Los juegos de {emulator} los ejecuta {emulator}, no MAME, así que esta "
-"opción no está disponible para ellos"
-
-#: pfemame.py
-msgid "A game is already running - close it before starting another one"
-msgstr "Ya hay un juego en ejecución: ciérrelo antes de iniciar otro"
-
-#: pfemame.py
-msgid "Click to show or hide the messages"
-msgstr "Haga clic para mostrar u ocultar los mensajes"
-
-#: pfemame.py
-msgid "Click to show the messages"
-msgstr "Haga clic para mostrar los mensajes"
-
-#: search.py
-msgid "Search (try cat:shooter year:1985)"
-msgstr "Buscar (pruebe cat:shooter year:1985)"
-
-#: search.py
-msgid "Search help: every kind of search term, with examples"
-msgstr "Ayuda de búsqueda: todos los tipos de términos de búsqueda, con ejemplos"
-
-#: search.py
-msgid "Search terms"
-msgstr "Términos de búsqueda"
-
-#: search.py
-msgid "Click to add this to the search"
-msgstr "Haga clic para añadirlo a la búsqueda"
-
-#: search.py
-msgid "Click an example to add it to the search.  Terms can be combined."
-msgstr "Haga clic en un ejemplo para añadirlo a la búsqueda.  Los términos se pueden combinar."
-
-#: search.py
-msgid "Words"
-msgstr "Palabras"
-
-#: search.py
-msgid "Fields"
-msgstr "Campos"
-
-#: search.py
-msgid "Flags"
-msgstr "Indicadores"
-
-#: search.py
-msgid "Leaving things out"
-msgstr "Excluir resultados"
-
-#: search.py
-msgid "every word is in the name, ROM, category, year or manufacturer"
-msgstr "cada palabra está en el nombre, ROM, categoría, año o fabricante"
-
-#: search.py
-msgid "the name contains pac"
-msgstr "el nombre contiene pac"
-
-#: search.py
-msgid "the ROM (set) name contains pacm"
-msgstr "el nombre de la ROM (set) contiene pacm"
-
-#: search.py
-msgid "a system program file name contains .tzx"
-msgstr "un nombre de archivo de programa de sistema contiene .tzx"
-
-#: search.py
-msgid "the category contains shooter"
-msgstr "la categoría contiene shooter"
-
-#: search.py
-msgid "the manufacturer contains namco"
-msgstr "el fabricante contiene namco"
-
-#: search.py
-msgid "made in 1984"
-msgstr "de 1984"
-
-#: search.py
-msgid "made in the 1980s"
-msgstr "de los años 80"
-
-#: search.py
-msgid "made from 1980 to 1985"
-msgstr "de 1980 a 1985"
-
-#: search.py
-msgid "made after 1990  (also <, >= and <=)"
-msgstr "posterior a 1990  (también <, >= y <=)"
-
-#: search.py
-msgid "rated 4 stars or more"
-msgstr "valorado con 4 estrellas o más"
-
-#: search.py
-msgid "played more than 10 times"
-msgstr "jugado más de 10 veces"
-
-#: search.py
-msgid "favorites"
-msgstr "favoritos"
-
-#: search.py
-msgid "on the watchlist"
-msgstr "en la lista de seguimiento"
-
-#: search.py
-msgid "ROMs you don't have"
-msgstr "ROMs que no tiene"
-
-#: search.py
-msgid "ROMs you have"
-msgstr "ROMs que tiene"
-
-#: search.py
-msgid "system program files"
-msgstr "archivos de programa de sistemas"
-
-#: search.py
-msgid "systems (computers and consoles)"
-msgstr "sistemas (ordenadores y consolas)"
-
-#: search.py
-msgid "put - in front of any term to leave those ROMs out"
-msgstr "ponga - delante de cualquier término para excluir esas ROMs"
-
-#: search.py
-msgid "use quotes round a value with spaces"
-msgstr "use comillas para un valor con espacios"
-
-#: search.py
-msgid "Hide clones"
-msgstr "Ocultar clones"
-
-#: search.py
-msgid "Working only"
-msgstr "Solo funcionales"
-
-#: search.py
-msgid "Leave out clones (other versions of a game - regional versions, bootlegs...) and show only the parent sets"
-msgstr "Omitir los clones (otras versiones de un juego: versiones regionales, piratas...) y mostrar solo los sets padre"
-
-#: search.py
-msgid "Leave out the machines MAME marks as not working (those that work with some problems are still shown)"
-msgstr "Omitir las máquinas que MAME marca como no funcionales (las que funcionan con algunos problemas se siguen mostrando)"
-
-#: search.py
-msgid "parent sets (not clones)"
-msgstr "sets padre (no clones)"
-
-#: search.py
-msgid "clones (other versions of a game)"
-msgstr "clones (otras versiones de un juego)"
-
-#: search.py
-msgid "working in MAME (including imperfect)"
-msgstr "funciona en MAME (incluidos los imperfectos)"
-
-#: search.py
-msgid "working, with some problems"
-msgstr "funciona, con algunos problemas"
-
-#: search.py
-msgid "not working in MAME"
-msgstr "no funciona en MAME"
-
-#: pfemame.py
-msgid "Go to: {}"
-msgstr "Ir a: {}"
-
-#: pfemame.py
-msgid "No ROM name starts with \"{}\""
-msgstr "Ningún nombre de ROM empieza por “{}”"
-
-#: pfemame.py
-msgid "SourceForge did not give a checksum for this download, so pfeMAME cannot check that it arrives complete and unchanged before installing it.  If you would rather not install it unchecked, choose No and download it yourself from the pfeMAME SourceForge page."
-msgstr "SourceForge no proporcionó una suma de comprobación para esta descarga, así que pfeMAME no puede comprobar que llega completa y sin cambios antes de instalarla.  Si prefiere no instalarla sin comprobar, elija No y descárguela usted mismo desde la página de pfeMAME en SourceForge."

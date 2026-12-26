@@ -13,7 +13,7 @@ loops and an optional multiprocessing pool.
 Now:
   * `mame -listxml` is streamed straight into xml.etree.iterparse, so it is never held in memory as a whole, and only
     the fields pfeMAME uses are kept (name, description, year, manufacturer, clone-of, software lists, whether it
-    has loadable media, and the ROM file names of clones for the merged-set check).
+    has loadable media, and the files each machine needs).
   * That compact list is cached in machines.cache (a few MB) keyed on the MAME version.
   * The build is a plain function with no GUI code, so pfemame.py runs it in a background thread and the window
     stays responsive.  Progress is reported through a callback.
@@ -26,14 +26,12 @@ import pickle
 import subprocess
 import time
 import xml.etree.ElementTree as ET
-import zipfile
-from collections import defaultdict, namedtuple
+from collections import namedtuple
 from dataclasses import dataclass, field
 
-import py7zr
-
 import database_build
-from mame_paths import NO_CONSOLE, find_in_folders, find_rom_sets, mame_working_dir
+from mame_paths import NO_CONSOLE, mame_working_dir
+from rom_sets import RomFile, RomFolders, SoftwareItem, is_needed, rom_file
 
 # mylist row layout (see pfemame.py)
 INDEX_ROM_NAME = 0
@@ -41,15 +39,20 @@ INDEX_ROM_FILE_NAME = 1
 INDEX_SYSTEM_PROGRAM_FILE_NAME = 2
 INDEX_EXISTS = 3
 INDEX_CATEGORY = 7
-DISPLAY_COLUMNS = 12
+INDEX_SYSTEM_SHORT_NAME = 8
+INDEX_SYSTEM_FOLDER_NAME = 9
+INDEX_SOFTWARE_LIST = 12
+INDEX_CONTAINER = 13
+ROW_LENGTH = 14                             # Of these, the ROM list shows the first 12 (see rom_grid.py)
 
 MACHINE_CACHE_NAME = 'machines.cache'
-MACHINE_CACHE_FORMAT = 2                    # 2 = also stores the driver status (for 'now working' reports)
+# 2 = also stores the driver status (for 'now working' reports), 3 = also devices and the files of every machine
+MACHINE_CACHE_FORMAT = 3
 SOFTWARE_CACHE_NAME = 'software.cache'
-SOFTWARE_CACHE_FORMAT = 1
+SOFTWARE_CACHE_FORMAT = 2                   # 2 = also stores the files of each title
 LEGACY_XML_CACHE_NAME = 'xmlcache.dat'      # The old raw -listxml cache (no longer used)
 DATABASE_NAME = 'mylist.db'
-DATABASE_FORMAT = 2                         # 2 = also stores system_rom_names
+DATABASE_FORMAT = 3                         # 2 = also stores system_rom_names, 3 = software list and container
 
 # status = MAME's driver status: 'good', 'imperfect' or 'preliminary' ('' if unknown - older caches)
 # N_() marks a string for translation without translating it here (gettext's 'noop' convention) - the text is
@@ -58,8 +61,11 @@ def N_(text: str) -> str:
     return text
 
 
-Machine = namedtuple('Machine', 'name description year manufacturer cloneof softwarelists has_media roms status',
-                     defaults=('',))
+# roms = the files it needs (rom_sets.RomFile), disks = its CHDs (names without extension), extensions = those of the
+# files it can load, without the dot.  Devices are only kept for their files - they are not in the ROM list.
+Machine = namedtuple('Machine', 'name description year manufacturer cloneof softwarelists has_media roms status '
+                                'romof is_device devices disks extensions',
+                     defaults=('', '', False, (), (), ()))
 
 
 class BuildCancelled(Exception):
@@ -70,27 +76,31 @@ class BuildCancelled(Exception):
 # Reading MAME's machine list
 
 def _machine_from_element(element) -> Machine:
-    cloneof = element.get('cloneof', '')
-    roms = ()
-    if cloneof:
-        # Files this clone needs of its own (merged files live in the parent; undumped ones don't exist anywhere)
-        roms = tuple(rom.get('name', '') for rom in element.iter('rom')
-                     if rom.get('merge') is None and rom.get('status') != 'nodump')
+    # MAME uses the first BIOS if none is marked as the default.  The files of the others are not needed.
+    bios_names = [bios.get('name') for bios in element.findall('biosset')]
+    bios = next((b.get('name') for b in element.findall('biosset') if b.get('default') == 'yes'),
+                bios_names[0] if bios_names else None)
+    driver = element.find('driver')
     return Machine(name=element.get('name', ''),
                    description=element.findtext('description', ''),
                    year=element.findtext('year', ''),
                    manufacturer=element.findtext('manufacturer', ''),
-                   cloneof=cloneof,
+                   cloneof=element.get('cloneof', ''),
                    softwarelists=tuple(sl.get('name', '').lower() for sl in element.findall('softwarelist')),
                    has_media=element.find('.//instance') is not None,
-                   roms=roms,
-                   status=(element.find('driver').get('status', '') if element.find('driver') is not None else ''))
+                   roms=tuple(rom_file(rom, rom.get('bios') in (None, bios)) for rom in element.findall('rom')),
+                   status=driver.get('status', '') if driver is not None else '',
+                   romof=element.get('romof', ''),
+                   is_device=element.get('isdevice') == 'yes',
+                   devices=tuple(device.get('name', '') for device in element.findall('device_ref')),
+                   disks=tuple(disk.get('name', '') for disk in element.findall('disk') if is_needed(disk)),
+                   extensions=tuple(dict.fromkeys(e.get('name', '').lower() for e in element.iter('extension'))))
 
 
 def parse_machines(stream, progress=None, cancel=None) -> tuple[list[Machine], str]:
     """
     Parse a -listxml stream (file object opened in binary mode) incrementally.
-    Device-only entries are skipped.  Returns (machines, mame_version).
+    Returns (machines, mame_version).  Devices are included (see Machine.is_device).
     """
     machines: list[Machine] = []
     version = ''
@@ -103,12 +113,11 @@ def parse_machines(stream, progress=None, cancel=None) -> tuple[list[Machine], s
                 version = (element.get('build') or '').split(' ')[0]
             continue
         if element.tag == 'machine':
-            if element.get('isdevice') != 'yes':
-                machines.append(_machine_from_element(element))
-                if progress and len(machines) % 500 == 0:
-                    progress(N_('Reading the MAME machine list ({:,} machines)'), len(machines), 0)
-                if cancel is not None and cancel.is_set():
-                    raise BuildCancelled()
+            machines.append(_machine_from_element(element))
+            if progress and len(machines) % 500 == 0:
+                progress(N_('Reading the MAME machine list ({:,} machines)'), len(machines), 0)
+            if cancel is not None and cancel.is_set():
+                raise BuildCancelled()
             root.clear()                    # Free each machine once it has been read
         elif element is root:
             complete = True
@@ -140,35 +149,53 @@ def _same_version(a: str, b: str) -> bool:
         return a == b
 
 
-def load_machine_cache(path: str, mame_version: str) -> list[Machine] | None:
-    """The cached machine list, or None if missing, unreadable, an old format, or for another MAME version."""
+def load_machine_cache(path: str, mame_version: str | None = None) -> list[Machine] | None:
+    """
+    The cached machine list with the devices, or None if missing, unreadable, an old format, or for another MAME
+    version (None = whatever version it is for).
+    """
     try:
         with open(path, 'rb') as handle:
             data = pickle.load(handle)
-        if data.get('format') != MACHINE_CACHE_FORMAT or not _same_version(data.get('mame_version', ''), mame_version):
+        if data.get('format') != MACHINE_CACHE_FORMAT:
             return None
-        return [Machine(*row) for row in data['machines']]
+        if mame_version is not None and not _same_version(data.get('mame_version', ''), mame_version):
+            return None
+        return [_machine_from_row(row) for row in data['machines']]
     except (OSError, pickle.UnpicklingError, EOFError, KeyError, TypeError, AttributeError, ValueError):
         return None
+
+
+def _machine_from_row(row: tuple) -> Machine:
+    machine = Machine(*row)
+    return machine._replace(roms=tuple(RomFile(*rom) for rom in machine.roms)) if machine.roms else machine
+
+
+def _machine_to_row(machine: Machine) -> tuple:
+    """Plain tuples: much smaller and faster to pickle than named ones."""
+    return tuple(machine._replace(roms=tuple(tuple(rom) for rom in machine.roms)))
 
 
 def save_machine_cache(path: str, mame_version: str, machines: list[Machine]) -> None:
     temp = path + '.tmp'
     with open(temp, 'wb') as handle:
         pickle.dump({'format': MACHINE_CACHE_FORMAT, 'mame_version': mame_version,
-                     'machines': [tuple(m) for m in machines]}, handle, protocol=pickle.HIGHEST_PROTOCOL)
+                     'machines': [_machine_to_row(m) for m in machines]}, handle, protocol=pickle.HIGHEST_PROTOCOL)
     os.replace(temp, path)
 
 
 def load_software_cache(path: str, mame_version: str) -> dict | None:
-    """Cached {software list: {file name: short name}} for this MAME version, or None."""
+    """Cached {software list: database_build.SoftwareFiles} for this MAME version, or None."""
     try:
         with open(path, 'rb') as handle:
             data = pickle.load(handle)
         if data.get('format') != SOFTWARE_CACHE_FORMAT or not _same_version(data.get('mame_version', ''),
                                                                            mame_version):
             return None
-        return data['lists']
+        return {name: database_build.SoftwareFiles(
+                    files, [SoftwareItem(item, parent, tuple(RomFile(*rom) for rom in roms), disks)
+                            for item, parent, roms, disks in items])
+                for name, (files, items) in data['lists'].items()}
     except (OSError, pickle.UnpicklingError, EOFError, KeyError, TypeError, AttributeError, ValueError):
         return None
 
@@ -176,7 +203,10 @@ def load_software_cache(path: str, mame_version: str) -> dict | None:
 def save_software_cache(path: str, mame_version: str, lookup: dict) -> None:
     temp = path + '.tmp'
     with open(temp, 'wb') as handle:
-        pickle.dump({'format': SOFTWARE_CACHE_FORMAT, 'mame_version': mame_version, 'lists': lookup}, handle,
+        lists = {name: (details.files, [(item.name, item.parent, tuple(tuple(rom) for rom in item.roms), item.disks)
+                                        for item in details.items])
+                 for name, details in lookup.items()}
+        pickle.dump({'format': SOFTWARE_CACHE_FORMAT, 'mame_version': mame_version, 'lists': lists}, handle,
                     protocol=pickle.HIGHEST_PROTOCOL)
     os.replace(temp, path)
 
@@ -200,11 +230,15 @@ class MameChanges:
 
 
 def load_any_machine_cache(path: str) -> tuple[str, list[Machine]] | None:
-    """The cached machine list whatever MAME version (or cache format) it is for: (mame_version, machines)."""
+    """
+    The cached machine list, without devices, whatever MAME version (or cache format) it is for:
+    (mame_version, machines).  An older format has no files that can be used (see Machine).
+    """
     try:
         with open(path, 'rb') as handle:
             data = pickle.load(handle)
-        return data.get('mame_version', ''), [Machine(*row) for row in data['machines']]
+        machines = (Machine(*row) for row in data['machines'])
+        return data.get('mame_version', ''), [machine for machine in machines if not machine.is_device]
     except (OSError, pickle.UnpicklingError, EOFError, KeyError, TypeError, AttributeError, ValueError):
         return None
 
@@ -253,7 +287,7 @@ def get_machines(mame_exe: str, mame_version: str, data_dir: str, progress=None,
     version = version or mame_version
     changes = None
     if previous and previous[1] and previous[0] and not _same_version(previous[0], version):
-        changes = compare_machines(previous[1], machines, previous[0], version)
+        changes = compare_machines(previous[1], [m for m in machines if not m.is_device], previous[0], version)
     save_machine_cache(cache_path, version, machines)
     # The old 330 MB raw XML cache is not used any more
     legacy = os.path.join(data_dir, LEGACY_XML_CACHE_NAME)
@@ -274,7 +308,7 @@ class BuildSettings:
     mame_version: str
     data_dir: str
     rom_folders: list[str]
-    systems_folders: list[str]
+    systems_folders: list[str]                       # The ROM folders, and MAME's folders for loose software
     systems_support: bool
     category_dict: dict
     alternate_engines: list = field(default_factory=list)
@@ -288,7 +322,7 @@ class BuildResult:
     system_rom_names: set
     errors: list = field(default_factory=list)       # Per-ROM build errors (written to build_errors.txt)
     messages: list = field(default_factory=list)     # Things to tell the user
-    clones_added: int = 0
+    clones_added: int = 0                            # Clones that are only there in their parent's set
     machines_from_cache: bool = False
     timings: dict = field(default_factory=dict)
     mame_changes: MameChanges | None = None           # Set when MAME was upgraded since the last build
@@ -301,23 +335,27 @@ def machine_info(machines: list[Machine]) -> dict:
     Hide clones / Working only filters and is:clone / is:working need.  Every other machine is a parent that works,
     so leaving them out keeps this small.
     """
-    return {m.name: (m.cloneof, m.status) for m in machines if m.cloneof or m.status not in ('good', '')}
+    return {m.name: (m.cloneof, m.status) for m in machines
+            if not m.is_device and (m.cloneof or m.status not in ('good', ''))}
 
 
-def _scan_system_folders(systems_folders: list[str]) -> dict[str, list[str]]:
-    """{sub-folder path: [file names]} for every sub-folder below the systems (rompath) folders."""
-    file_dictionary = {}
+def _scan_system_folders(systems_folders: list[str]) -> dict[str, list[database_build.MediaFolder]]:
+    """
+    Every folder below the systems (rompath) folders, by its own name and by the name of the folder it is in (both in
+    lower case): a software list's programs can be in roms/<list> or in roms/<list>/<short name>.
+    """
+    found: dict[str, list[database_build.MediaFolder]] = {}
+    scanned = set()
     for base_path in systems_folders:
-        if not os.path.isdir(base_path):
-            continue
-        for root, _dirs, _files in os.walk(base_path):
-            if root == base_path or root in file_dictionary:
+        for root, _dirs, files in os.walk(base_path):
+            if root == base_path or root in scanned:
                 continue
-            try:
-                file_dictionary[root] = os.listdir(root)
-            except OSError:
-                continue
-    return file_dictionary
+            scanned.add(root)
+            parts = os.path.relpath(root, base_path).split(os.sep)
+            folder = database_build.MediaFolder(root, files, parts[0], '/'.join(parts))
+            for key in {name.lower() for name in parts[-2:]}:
+                found.setdefault(key, []).append(folder)
+    return found
 
 
 def _alternate_engine_rows(engines: list) -> tuple[list, list]:
@@ -336,7 +374,7 @@ def _alternate_engine_rows(engines: list) -> tuple[list, list]:
             for file_name in os.listdir(rom_folder):
                 if os.path.splitext(file_name)[1].lower()[1:] in extensions:
                     rows.append([engine, engine, os.path.splitext(file_name)[0], '1', '0', '0', '0',
-                                 description, '', '', '', ''])
+                                 description, '', '', '', '', '', ''])
                     added += 1
             messages.append(('log', f'Added {added} {engine} files to ROMs list'))
     except IndexError:
@@ -345,103 +383,22 @@ def _alternate_engine_rows(engines: list) -> tuple[list, list]:
     return rows, messages
 
 
-def set_exists_flags(mylist: list, rom_folders: list[str]) -> int:
-    """Flag every row whose ROM set is present in a rompath folder.  Returns how many rows exist."""
-    present = find_rom_sets(rom_folders)
+def available_machines(rom_folders: list[str], data_dir: str) -> set[str]:
+    """
+    The machines whose files are in the rompath folders now (see rom_sets), using the machine list saved by the last
+    build.  Without one: those with an archive or folder of their own.
+    """
+    folders = RomFolders(rom_folders)
+    machines = load_machine_cache(os.path.join(data_dir, MACHINE_CACHE_NAME))
+    return folders.available(machines) if machines else set(folders.sets)
+
+
+def set_exists_flags(mylist: list, available: set[str]) -> int:
+    """Flag every row whose ROM set is available.  Returns how many rows exist."""
     for row in mylist:
-        if row[INDEX_ROM_FILE_NAME] in present:
+        if row[INDEX_ROM_FILE_NAME] in available:
             row[INDEX_EXISTS] = '1'
     return sum(1 for row in mylist if row[INDEX_EXISTS] == '1')
-
-
-def _archive_file_names(rom_folders: list[str], rom_name: str) -> set[str]:
-    """Lower-case names of the files inside rom_name's .zip / .7z / folder (plus base names of nested files)."""
-    names: set[str] = set()
-
-    def add(entries):
-        for name in entries:
-            names.add(name.lower())
-            base = name.replace('\\', '/').split('/')[-1]
-            if base:
-                names.add(base.lower())
-
-    zip_path = find_in_folders(rom_folders, rom_name + '.zip')
-    if zip_path and os.path.isfile(zip_path):
-        try:
-            with zipfile.ZipFile(zip_path) as archive:
-                add(archive.namelist())
-        except (OSError, zipfile.BadZipFile):
-            pass
-    z7_path = find_in_folders(rom_folders, rom_name + '.7z')
-    if z7_path and os.path.isfile(z7_path):
-        try:
-            with py7zr.SevenZipFile(z7_path, 'r') as archive:
-                add(archive.getnames())
-        except Exception:
-            pass
-    folder = find_in_folders(rom_folders, rom_name)
-    if folder and os.path.isdir(folder):
-        # The folder itself and one level of sub-folders (as before)
-        try:
-            with os.scandir(folder) as entries:
-                for entry in entries:
-                    if entry.is_file():
-                        add([entry.name])
-                    elif entry.is_dir():
-                        try:
-                            add([sub.name for sub in os.scandir(entry.path) if sub.is_file()])
-                        except OSError:
-                            continue
-        except OSError:
-            pass
-    return names
-
-
-def find_merged_clones(mylist: list, machines: list[Machine], rom_folders: list[str], category_dict: dict,
-                       progress=None, cancel=None) -> list[list]:
-    """
-    Merged ROM sets keep a parent's clones inside the parent's archive.  For each existing parent, add a row for
-    every clone whose own files are all present in the parent's archive / folder.
-    """
-    clones_by_parent = defaultdict(list)
-    for machine in machines:
-        if machine.cloneof and machine.roms:
-            clones_by_parent[machine.cloneof].append(machine)
-
-    existing_parents = [row for row in mylist if row[INDEX_EXISTS] == '1' and not row[INDEX_SYSTEM_PROGRAM_FILE_NAME]
-                        and row[INDEX_ROM_FILE_NAME] in clones_by_parent]
-    new_rows = []
-    for count, parent in enumerate(existing_parents):
-        if cancel is not None and cancel.is_set():
-            raise BuildCancelled()
-        if progress and count % 25 == 0:
-            progress(N_('Checking merged ROM sets for clones'), count, len(existing_parents))
-        contents = _archive_file_names(rom_folders, parent[INDEX_ROM_FILE_NAME])
-        for clone in clones_by_parent[parent[INDEX_ROM_FILE_NAME]]:
-            if {name.lower() for name in clone.roms} <= contents:
-                new_rows.append([clone.description, clone.name, '', '1', '0', '0', '0',
-                                 category_dict.get(clone.name, parent[INDEX_CATEGORY]), '', '',
-                                 clone.year, clone.manufacturer])
-    return new_rows
-
-
-def remove_duplicates_by_first_two_fields(data: list) -> list:
-    """
-    Remove duplicate rows (same description and ROM name) created when a merged-set clone was also listed as not
-    existing.  For duplicates, rows flagged as not existing are dropped; if they all are, one is kept.
-    """
-    groups: dict = {}
-    for line in data:
-        if len(line) >= 5:
-            groups.setdefault((line[0], line[1]), []).append(line)
-    result = []
-    for lines in groups.values():
-        if len(lines) == 1:
-            result.append(lines[0])
-        else:
-            existing = [line for line in lines if line[INDEX_EXISTS] != '0']
-            result.extend(existing if existing else lines[:1])
-    return result
 
 
 def build(settings: BuildSettings, progress=None, cancel=None) -> BuildResult:
@@ -464,25 +421,16 @@ def build(settings: BuildSettings, progress=None, cancel=None) -> BuildResult:
                                         cancel, settings.use_machine_cache)
     lap('machine list')
 
-    system_rom_names = {m.name for m in machines if m.softwarelists or m.has_media}
+    system_rom_names = {m.name for m in machines if not m.is_device and (m.softwarelists or m.has_media)}
 
-    # Index the systems-folder sub-directories by software-list name so each system maps straight to its media
+    def check_cancel() -> None:
+        if cancel is not None and cancel.is_set():
+            raise BuildCancelled()
+
+    # Find each system's programs by the names of the folders they are in
     if progress:
         progress(N_('Scanning system folders'), 0, 0)
-    file_dictionary = _scan_system_folders(settings.systems_folders)
-
-    def media_name_for(folder_path: str) -> str:
-        for base in settings.systems_folders:
-            relative = os.path.relpath(folder_path, base)
-            if relative != '.' and not relative.startswith('..'):
-                return relative.split(os.sep)[0]
-        return os.path.basename(folder_path)
-
-    folders_by_list = defaultdict(list)
-    for folder_path, files in file_dictionary.items():
-        media_name = media_name_for(folder_path)
-        for key in {os.path.basename(folder_path).lower(), os.path.basename(os.path.dirname(folder_path)).lower()}:
-            folders_by_list[key].append((folder_path, files, media_name))
+    folders_by_name = _scan_system_folders(settings.systems_folders) if settings.systems_support else {}
     lap('system folders')
 
     # Software short names (for HASH-based launching) from ONE -listsoftware call, cached per MAME version
@@ -499,52 +447,49 @@ def build(settings: BuildSettings, progress=None, cancel=None) -> BuildResult:
             save_software_cache(software_cache, settings.mame_version, software_lookup)
     lap('software lists')
 
+    if progress:
+        progress(N_('Checking which ROMs exist'), 0, 0)
+    rom_folders = RomFolders(settings.rom_folders)
+    available = rom_folders.available(machines, check_cancel)
+    clones_added = sum(1 for m in machines if m.cloneof and m.name in available and m.name not in rom_folders.sets)
+    lap('exists flags')
+    finder = database_build.ProgramFinder(folders_by_name, software_lookup,
+                                          rom_folders.hidden_programs(software_lookup, check_cancel))
+    lap('programs in archives')
+
     mylist: list = []
     errors: list = []
-    systems_support = 'True' if settings.systems_support else 'False'
+    categories = settings.category_dict
     total = len(machines)
     for count, machine in enumerate(machines):
         if count % 2000 == 0:
-            if cancel is not None and cancel.is_set():
-                raise BuildCancelled()
+            check_cancel()
             if progress:
                 progress(N_('Building the ROM list'), count, total)
-        media = []
-        if machine.softwarelists:
-            seen = set()
-            for list_name in machine.softwarelists:
-                for folder_path, files, media_name in folders_by_list.get(list_name, []):
-                    if folder_path not in seen:
-                        seen.add(folder_path)
-                        media.append((folder_path, files, media_name, software_lookup.get(list_name, {})))
-        rows, error = database_build.get_info(systems_support,
-                                              settings.category_dict.get(machine.name, 'Not Classified'),
-                                              machine.description, machine.name, settings.rom_folders, media,
-                                              machine.year, machine.manufacturer)
-        mylist.extend(rows)
-        if error is not None:
-            errors.append(str(error))
+        if machine.is_device:
+            continue
+        exists = machine.name in available
+        category = categories.get(machine.name)
+        if category is None and exists:         # A clone in its parent's set is the same kind of game
+            category = categories.get(machine.cloneof)
+        entry = database_build.RomEntry(rom_name=machine.description, rom_file_name=machine.name,
+                                        rom_category=category or 'Not Classified', year=machine.year,
+                                        manufacturer=machine.manufacturer)
+        mylist.append(entry.to_list())
+        # Only add software if the system's own ROM set is there
+        if settings.systems_support and exists and (machine.softwarelists or machine.has_media):
+            mylist.extend(finder.rows(entry, machine))
     lap('rom rows')
 
     alternate_rows, messages = _alternate_engine_rows(settings.alternate_engines or [])
     mylist.extend(alternate_rows)
 
-    if progress:
-        progress(N_('Checking which ROMs exist'), 0, 0)
-    set_exists_flags(mylist, settings.rom_folders)
-    lap('exists flags')
-
-    clones = find_merged_clones(mylist, machines, settings.rom_folders, settings.category_dict, progress, cancel)
-    mylist.extend(clones)
-    lap('merged sets')
-
+    available_roms = set_exists_flags(mylist, available)
     mylist.sort(key=lambda x: (x[INDEX_ROM_NAME].lower(), x[INDEX_ROM_NAME]))
-    mylist = remove_duplicates_by_first_two_fields(mylist)
     lap('sort')
 
-    available = sum(1 for row in mylist if row[INDEX_EXISTS] == '1')
-    return BuildResult(mylist=mylist, available_roms=available, system_rom_names=system_rom_names, errors=errors,
-                       messages=messages, clones_added=len(clones), machines_from_cache=from_cache, timings=timings,
+    return BuildResult(mylist=mylist, available_roms=available_roms, system_rom_names=system_rom_names, errors=errors,
+                       messages=messages, clones_added=clones_added, machines_from_cache=from_cache, timings=timings,
                        mame_changes=mame_changes, machine_info=machine_info(machines))
 
 
@@ -596,6 +541,6 @@ def load_database(path: str) -> tuple[list, set]:
             raise ValueError('The ROMs database was written by an older version of pfeMAME')
         mylist = db.get('mylist', [])
         system_rom_names = set(db.get('system_rom_names', []))
-    if mylist and len(mylist[0]) != DISPLAY_COLUMNS:
+    if mylist and len(mylist[0]) != ROW_LENGTH:
         raise ValueError('ROMs database columns count mismatch')
     return mylist, system_rom_names

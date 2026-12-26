@@ -33,7 +33,8 @@ from tile_grid_model import (TileGridModel, LruCache, HoldRepeater, shift_page, 
                              SORT_NAME, SORT_MOST_RUNS, SORT_ORDERS, tile_view_key,
                              VIEW_EXISTS, VIEW_FAVORITES, VIEW_WATCHLIST, VIEW_RECENT, VIEW_MOST_PLAYED,
                              index_rom_name, index_rom_file_name, index_system_program_file_name, index_exists,
-                             index_number_runs, index_favorite, index_system_short_name, index_system_folder_name)
+                             index_number_runs, index_favorite, index_system_short_name, index_system_folder_name,
+                             index_software_list, index_container)
 
 # Define Constants
 image_size_x = 224
@@ -1221,7 +1222,9 @@ class TileView(wx.Frame):
                         row[index_system_folder_name],
                         folder_mame_ini,
                         self.folder_mapping,
-                        self.suppress_short_name)
+                        self.suppress_short_name,
+                        software_list=row[index_software_list],
+                        container=row[index_container])
 
         # Update the number of runs for the game
         if self.parent is not None:

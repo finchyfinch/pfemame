@@ -413,7 +413,7 @@ def get_from_mameini(variable: str, path_to_ini_file: str) -> str:
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-def set_to_mameini_bulk(variables: list[tuple], path_to_ini_file: str) -> int:
+def set_to_mameini_bulk(variables: list[tuple], path_to_ini_file: str, remove: tuple[str, ...] = ()) -> int:
     """
     Write settings to a MAME INI file (mame.ini or ui.ini), changing the lines that are there and adding the others
     at the end.  The rest of the file is kept as it is.  A file that doesn't exist is created; one that exists but
@@ -422,6 +422,7 @@ def set_to_mameini_bulk(variables: list[tuple], path_to_ini_file: str) -> int:
     :param variables:         (value, name, convert) for each setting.  convert=True stores the value as MAME's
                               1 / 0 ('True' or 1 -> 1, anything else -> 0).
     :param path_to_ini_file:  The path to the INI file
+    :param remove:            Names of settings whose lines are taken out
 
     :return: 0 if the write was ok, -1 if the file couldn't be read or written
     """
@@ -443,6 +444,8 @@ def set_to_mameini_bulk(variables: list[tuple], path_to_ini_file: str) -> int:
         # The file is there but can't be read (locked, no permission, not UTF-8 ...).  Writing a new one would
         # replace the user's mame.ini with just these settings, so leave it alone and report the error.
         return -1
+
+    output = [line for line in output if not line.split() or line.split()[0] not in remove]
 
     # Now substitute the variable match for the new value.
     # If the variable doesn't currently exist in the file, then just add it at the end of the file.

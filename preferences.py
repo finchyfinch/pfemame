@@ -22,16 +22,12 @@ import wx.lib.agw.flatnotebook as flatnotebook
 # Import my own modules
 import iniFile
 import functions
+import mame_options
 import preferences_model
-from preferences_model import MAME_OPTIONS, PFEMAME_OPTIONS, COLOR_OPTIONS
+from mame_options import MAME_OPTIONS
+from preferences_model import PFEMAME_OPTIONS, COLOR_OPTIONS
 import PanelPfeMame
-import PanelSound
-import PanelVideo
-import PanelInput
-import PanelPerformance
-import PanelOSD
-import PanelDebug
-import PanelMisc
+import PanelMameOptions
 import PanelSlots
 
 _ = functions.set_up_language()  # Set of the application language
@@ -115,11 +111,11 @@ class Preferences(wx.Panel):
         self.path_to_mame_ini_file = iniFile.read_ini_file('path', 'mame_ini')
 
         # Get variables from the mame.ini file
-        values = {option.attr: preferences_model.mame_ini_value(
-                      iniFile.get_from_mameini(option.ini_key, self.path_to_mame_ini_file), option.is_bool)
-                  for option in MAME_OPTIONS}
         # What a ROM gets if its INI file doesn't set an option (ROM INI files only store the differences)
-        self.global_mame_values = preferences_model.apply_mame_defaults(values, self.system)
+        self.global_mame_values = {option.attr: preferences_model.mame_value(
+                                       option, iniFile.get_from_mameini(option.ini_key, self.path_to_mame_ini_file))
+                                   for option in MAME_OPTIONS}
+        values = dict(self.global_mame_values)
 
         # --------------------------------------------------------------------------------------------------------------
         # If we are in the ROM specific preferences mode, then override default preferences
@@ -136,12 +132,12 @@ class Preferences(wx.Panel):
                 # The following will only be called if this window is running as a child
                 if self.GetParent() is not None:
                     self.update_log_file(_('Error reading from ROM INI file'))
+            rom_values = preferences_model.rom_ini_values(self.content)
             for option in MAME_OPTIONS:
-                values[option.attr] = functions.find_mame_ini_line(self.content, option.ini_key,
-                                                                   values[option.attr], option.is_bool)
+                if option.ini_key in rom_values:
+                    values[option.attr] = preferences_model.mame_value(option, rom_values[option.ini_key])
 
-        # Check if some mame.ini values are valid. If not, then set them to valid default values.
-        for attr, value in preferences_model.apply_mame_defaults(values, self.system).items():
+        for attr, value in values.items():
             setattr(self, attr, value)
 
         # The values as they are saved - only preferences that change are written (see save_default_preferences)
@@ -188,65 +184,23 @@ class Preferences(wx.Panel):
             notebook.AddPage(PanelSlots.PanelSlots(notebook,
                                                    mode,
                                                    self.content,
+                                                   self.pref_ramsize,
                                                    self.rom_file_name,
                                                    self.path_executable), "Slots & Bios")
-        notebook.AddPage(PanelSound.PanelSound(notebook,
-                                               self.application_colors,
-                                               mode,
-                                               self.system,
-                                               self.pref_sound_samplerate,
-                                               self.pref_sound_samples,
-                                               self.pref_sound_volume,
-                                               self.pref_sound_subsystem,
-                                               self.pref_sound_latency,
-                                               self.path_to_mame_ini_file), "Sound")
-        notebook.AddPage(PanelVideo.PanelVideo(notebook,
-                                               self.application_colors,
-                                               mode,
-                                               self.system,
-                                               self.pref_window,
-                                               self.pref_video,
-                                               self.pref_bgfx_backend,
-                                               self.pref_bgfx_screenchains,
-                                               self.pref_bgfx_shadowmask,
-                                               self.pref_artwork_crop,
-                                               self.path_to_mame_ini_file), "Video")
-        notebook.AddPage(PanelInput.PanelInput(notebook,
-                                               self.application_colors,
-                                               mode,
-                                               self.pref_use_mouse,
-                                               self.pref_use_joystick,
-                                               self.pref_use_lightgun,
-                                               self.pref_offscreen_reload,
-                                               self.path_to_mame_ini_file), "Inputs")
-        notebook.AddPage(PanelPerformance.PanelPerformance(notebook,
-                                                           self.application_colors,
-                                                           mode,
-                                                           self.pref_auto_frame_skip,
-                                                           self.path_to_mame_ini_file), "Performance")
-        notebook.AddPage(PanelOSD.PanelOSD(notebook,
-                                           self.application_colors,
-                                           mode,
-                                           self.pref_osd_key,
-                                           self.path_to_mame_ini_file), "OSD")
-        notebook.AddPage(PanelDebug.PanelDebug(notebook,
-                                               self.application_colors,
-                                               mode,
-                                               self.pref_logfile,
-                                               self.pref_verbose,
-                                               self.path_to_mame_ini_file), "Debug")
-        notebook.AddPage(PanelMisc.PanelMisc(notebook,
-                                             self.application_colors,
-                                             mode,
-                                             self.pref_cheat,
-                                             self.pref_skip_game_info,
-                                             self.path_to_mame_ini_file), "Misc")
-        text = wx.StaticText(self, -1, title)
-        text.SetFont(self.global_font_bold)
-        text.SetForegroundColour(self.application_colors['text'])
-        text.SetBackgroundColour(self.application_colors['text_background'])
-
-        self.sizer_main_vertical.Add(text, 0, wx.ALIGN_CENTRE)
+        self.option_pages = []
+        for page_title, groups in mame_options.PAGES:
+            page = PanelMameOptions.PanelMameOptions(notebook,
+                                                     self.application_colors,
+                                                     mode,
+                                                     self.system,
+                                                     groups,
+                                                     values,
+                                                     self.path_to_mame_ini_file,
+                                                     self.path_executable)
+            self.option_pages.append(page)
+            notebook.AddPage(page, _(page_title))
+        self.notebook = notebook
+        self.sizer_main_vertical.Add(self._create_heading(title), 0, wx.EXPAND | wx.ALL, self.FromDIP(4))
         self.sizer_main_vertical.Add(notebook, 1, wx.EXPAND)
         self.sizer_main_horizontal.Add(self.sizer_main_vertical, 1, wx.EXPAND)
 
@@ -260,6 +214,58 @@ class Preferences(wx.Panel):
 
     def reset_block(self):
         self.block_changes = False
+
+    # ------------------------------------------------------------------------------------------------------------------
+    def _create_heading(self, title: str) -> wx.Sizer:
+        """The title, and the box to find a MAME option with."""
+        text = wx.StaticText(self, -1, title)
+        text.SetFont(self.global_font_bold)
+        self.option_search = wx.SearchCtrl(self, size=self.FromDIP(wx.Size(230, -1)), style=wx.TE_PROCESS_ENTER)
+        self.option_search.SetHint(_('Find an option'))
+        self.option_search.ShowCancelButton(True)
+        self.option_count = wx.StaticText(self, -1, '')
+        self.options_found: list[mame_options.MameOption] = []
+        self.option_shown = 0
+        self.option_search.Bind(wx.EVT_TEXT, self.on_find_option)
+        self.option_search.Bind(wx.EVT_TEXT_ENTER, self.on_next_option)
+        self.option_search.Bind(wx.EVT_SEARCH, self.on_next_option)
+        for control in (text, self.option_count):
+            control.SetForegroundColour(self.application_colors['text'])
+            control.SetBackgroundColour(self.application_colors['text_background'])
+
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.option_search, 0, wx.ALIGN_CENTRE_VERTICAL)
+        sizer.Add(self.option_count, 1, wx.ALIGN_CENTRE_VERTICAL | wx.LEFT, self.FromDIP(8))
+        sizer.Add(text, 0, wx.ALIGN_CENTRE_VERTICAL)
+        sizer.AddStretchSpacer()
+        return sizer
+
+    def on_find_option(self, _event) -> None:
+        """Mark every option that has the words in its name or description, and show the first."""
+        self.options_found = mame_options.options_with(self.option_search.GetValue(), _)
+        self.option_shown = 0
+        self._show_found_option()
+
+    def on_next_option(self, _event) -> None:
+        """ENTER, or the magnifying glass: the next one."""
+        if self.options_found:
+            self.option_shown = (self.option_shown + 1) % len(self.options_found)
+            self._show_found_option()
+
+    def _show_found_option(self) -> None:
+        keys = {option.ini_key for option in self.options_found}
+        current = self.options_found[self.option_shown].ini_key if self.options_found else ''
+        for page in self.option_pages:
+            if current in page.controls and self.notebook.GetCurrentPage() is not page:
+                self.notebook.SetSelection(self.notebook.GetPageIndex(page))
+                self.option_search.SetFocus()           # The notebook gives it to the page
+                self.option_search.SetInsertionPointEnd()
+            page.mark(keys, current)
+        if current:
+            count = f'{self.option_shown + 1} / {len(self.options_found)}'
+        else:
+            count = _('No option fits') if self.option_search.GetValue().strip() else ''
+        self.option_count.SetLabel(count)
 
     # ------------------------------------------------------------------------------------------------------------------
     def _show_unavailable(self, title: str, message: str) -> None:
@@ -294,17 +300,14 @@ class Preferences(wx.Panel):
                  prompt_text + _('screensaver time in minutes (0 to 60)'),
                  _('Screensaver Time Value Error')),
             ]
-        numeric_entries_to_check += [
-            (self.pref_sound_volume, -30, 0,
-             prompt_text + _('volume attenuation (-30 to 0)'),
-             _('Volume Attenuation Value Error')),
-            (self.pref_sound_latency, 1, 5,
-             prompt_text + _('volume latency (1 to 5)'),
-             _('Volume Latency Value Error')),
-        ]
         for value, low, high, message, title in numeric_entries_to_check:
             if not preferences_model.int_in_range(value, low, high):
                 return message, title
+        for option in MAME_OPTIONS:
+            value = getattr(self, option.attr)
+            # One that was in the INI file already is not in the way of saving the others
+            if value != self._saved_values.get(option.attr) and mame_options.value_problem(option, value):
+                return prompt_text + _(option.label), _(option.label)
         return None
 
     # ------------------------------------------------------------------------------------------------------------------
@@ -365,7 +368,8 @@ class Preferences(wx.Panel):
         # Update the mame.ini file (set_to_mameini_bulk returns -1 rather than raising if the write fails)
         mame_ini_saved = True
         if mame_updates:
-            mame_ini_saved = iniFile.set_to_mameini_bulk(mame_updates, self.path_to_mame_ini_file) != -1
+            mame_ini_saved = iniFile.set_to_mameini_bulk(mame_updates, self.path_to_mame_ini_file,
+                                                         mame_options.OBSOLETE_OPTIONS) != -1
             if mame_ini_saved:
                 for attr in changed & mame_attrs:
                     self._saved_values[attr] = current[attr]
@@ -453,8 +457,8 @@ class Preferences(wx.Panel):
         goes in the usual INI folder (see functions.find_rom_ini).  '' if none of the INI folders exist.
         :return: file path
         """
-        suffix = f"_system_{self.system_file_name}" if self.system_file_name else ""
-        return functions.find_rom_ini(f"{self.rom_file_name}{suffix}.ini", self.folder_ini, self.path_executable,
+        return functions.find_rom_ini(functions.program_ini_name(self.rom_file_name, self.system_file_name),
+                                      self.folder_ini, self.path_executable,
                                       self.path_to_mame_ini_file)
 
     # ------------------------------------------------------------------------------------------------------------------

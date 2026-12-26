@@ -257,9 +257,12 @@ def render_text(rows: list, report: XmlReport | None, message: str) -> str:
 
 
 def analyse(path_executable: str, system: str, short_name: str, program_file: str, rom_folders: list,
-            system_folder_name: str = '') -> tuple:
+            system_folder_name: str = '', container: str = '') -> tuple:
     """Look the program up in the system's software lists and check it.  Returns (report, message): report is None
     and message says why if it couldn't be checked."""
+    if container or program_file.lower().endswith(functions.ARCHIVE_EXTENSIONS):
+        return None, _('The files inside an archive cannot be compared here. MAME checks them when it starts the '
+                       'software')
     entries = software_lists.load_software(path_executable, system, short_name)
     if not entries:
         return None, _('There is no software called {software} in the software lists of {system}.').format(
@@ -271,7 +274,9 @@ def analyse(path_executable: str, system: str, short_name: str, program_file: st
     if system_folder_name and system_folder_name not in list_names:
         list_names.append(system_folder_name)
 
-    folders = program_folders(rom_folders, list_names, short_name)
+    folders = program_folders(rom_folders, [*list_names, system], short_name)
+    if '/' in program_file:             # Its folder is in front of the file name - see database_build.RomEntry
+        folders = [*rom_folders, *folders]
     path = find_file(folders, program_file)
     if not path:
         return None, _('Unable to find {file_name} in any of these folders: {folders}').format(
@@ -292,7 +297,7 @@ def rgb_to_hex(rgb) -> str:
 # ----------------------------------------------------------------------------------------------------------------------
 class XMLInfo(wx.Frame):
     def __init__(self, rom_file_name, rom_name, system_file_name, short_name, path_executable, folder_systems,
-                 system_folder_name=''):
+                 system_folder_name='', container=''):
         style = wx.SYSTEM_MENU | wx.CAPTION | wx.CLOSE_BOX | wx.CLIP_CHILDREN | wx.STAY_ON_TOP
         super().__init__(wx.GetApp().TopWindow, title=_('XML Information - {}').format(rom_name),
                          style=style)
@@ -303,8 +308,8 @@ class XMLInfo(wx.Frame):
         self.short_name = short_name
         self.path_executable = path_executable
         self.system_folder_name = system_folder_name
-        # The ROM folders setting can hold several ';' separated (and relative) folders
-        self.rom_folders = functions.split_mame_paths(folder_systems, path_executable)
+        self.container = container
+        self.rom_folders = folder_systems
         self.text = ''
 
         # Check the inputs before taking control from the main window
@@ -389,7 +394,8 @@ class XMLInfo(wx.Frame):
         """Background thread function - no GUI operations here!"""
         try:
             report, message = analyse(self.path_executable, self.rom_file_name, self.short_name,
-                                      self.system_file_name, self.rom_folders, self.system_folder_name)
+                                      self.system_file_name, self.rom_folders, self.system_folder_name,
+                                      self.container)
         except Exception as e:  # e.g. MAME couldn't be run, or the file couldn't be read
             report, message = None, _('Error: {}').format(e)
         wx.CallAfter(self.on_processing_complete, report, message)

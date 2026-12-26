@@ -17,7 +17,7 @@ Minimum requirements are;
  python-docx
  cx_Freeze 6.0 or later if freezing the application for distribution for Windows or Linux
  py2app for freezing the application for distribution for macOS
- MAME 0.206 or later
+ MAME 0.289 or later
 
 For first time users or people wanting to build from this source, please read the manual from front to back as it
 answers a lot of questions.
@@ -159,6 +159,7 @@ import backup
 import updater_client
 import search
 import search_help
+import play_options
 import play_stats
 import software_browser
 import xmlinfo
@@ -181,7 +182,7 @@ from custom_scrolled_panel import CustomScrolledPanel
 from custom_drop_down import ModernDropdown, EVT_DROPDOWN_SELECTION
 
 # Define Constants here
-__version__ = '3.11.1'
+__version__ = '3.12.0'
 __author__ = 'Gareth Finch'
 __copyright__ = u'(c)Gareth Finch 2014 - 2026'
 __credits__ = ['']
@@ -194,7 +195,8 @@ __developer__ = False
 # The ROMs list row layout (mylist index locations / grid columns) lives in rom_grid.py with the grid itself
 from rom_grid import (RomGrid, StarCellRenderer, TickCrossRenderer, index_rom_name, index_rom_file_name,
                       index_system_program_file_name, index_exists, index_rating, index_number_runs, index_favorite,
-                      index_category, index_system_short_name, index_system_folder_name, index_path_media_name)
+                      index_category, index_system_short_name, index_system_folder_name, index_path_media_name,
+                      index_software_list, index_container)
 import rom_grid
 
 # Define the image / video size
@@ -213,6 +215,8 @@ class RomInfo:
     short_name: str = ''
     favorites_flag: int = 0
     system_folder_name: str = ''
+    software_list: str = ''
+    container: str = ''
 
 MESSAGE_DELIMITER = '-' * 100 + '\n'
 MESSAGES_SHOWN_ARROW, MESSAGES_HIDDEN_ARROW = '\u25bc', '\u25b6'        # The Messages heading's show / hide arrow
@@ -407,7 +411,7 @@ class MainFrame(wx.Frame):
         self.global_font_normal = wx.SystemSettings.GetFont(wx.SYS_DEFAULT_GUI_FONT)
         self.global_font_normal_8 = wx.SystemSettings.GetFont(wx.SYS_DEFAULT_GUI_FONT)
         self.folders_roms = ''
-        self.folders_systems = ''
+        self.folders_systems = []
         self.rom_folders: list[str] = []    # Resolved rompath folders (see functions.split_mame_paths)
         self.folders_samples = ''
         self.foldersSnap = ''
@@ -2123,7 +2127,7 @@ class MainFrame(wx.Frame):
 
         # Read variables from the mame.ini file
         self.folders_roms = iniFile.get_from_mameini('rompath', self.path_to_mame_ini_file)
-        self.folders_systems = self.folders_roms
+        self.folders_systems = functions.system_folders(self.path_to_mame_ini_file, self.path_mame_exe)
         # rompath can hold several ';' separated (and relative) folders - these are the resolved folder paths
         self.rom_folders = functions.split_mame_paths(self.folders_roms, self.path_mame_exe)
         self.folders_samples = iniFile.get_from_mameini('samplepath', self.path_to_mame_ini_file)
@@ -2854,7 +2858,7 @@ class MainFrame(wx.Frame):
             mame_version=self.mame_version,
             data_dir=self.data_dir,
             rom_folders=list(self.rom_folders),
-            systems_folders=functions.split_mame_paths(self.folders_systems, self.path_mame_exe),
+            systems_folders=list(self.folders_systems),
             systems_support=(self.prefSystemsSupport == 'True'),
             category_dict=dict(self.category_dict),
             alternate_engines=(list(self.alternate_emulation_engines)
@@ -3227,7 +3231,8 @@ class MainFrame(wx.Frame):
     # Re-check which ROMs exist (e.g. after a ROM has been downloaded).  The full ROMs database build is in
     # rom_database.py.
     def get_exists(self) -> int:
-        self.availableRoms = rom_database.set_exists_flags(self.mylist, self.rom_folders)
+        available = rom_database.available_machines(self.rom_folders, self.data_dir)
+        self.availableRoms = rom_database.set_exists_flags(self.mylist, available)
         return self.availableRoms
 
     # ------------------------------------------------------------------------------------------------------------------
@@ -3496,7 +3501,9 @@ class MainFrame(wx.Frame):
                 game_rating=int(row_data[index_rating]),
                 short_name=row_data[index_system_short_name],
                 favorites_flag=int(row_data[index_favorite]),
-                system_folder_name=row_data[index_system_folder_name]
+                system_folder_name=row_data[index_system_folder_name],
+                software_list=row_data[index_software_list],
+                container=row_data[index_container]
             )
         return RomInfo()
 
@@ -3682,7 +3689,7 @@ class MainFrame(wx.Frame):
             system = online_image_search.SystemContext(
                 machine_name=results.rom_file_name,      # System ROM name, e.g. 'nes'
                 machine_desc=results.rom_name,           # System description, e.g. 'Nintendo Entertainment System'
-                software_list=results.system_folder_name,
+                software_list=results.software_list or results.system_folder_name,
                 software_short=results.short_name        # Software list short name, e.g. 'smb'
             )
             # Best names available without shelling out to MAME.  The worker below upgrades them to the software
@@ -4221,7 +4228,8 @@ class MainFrame(wx.Frame):
                         input_playback_or_record: str = '',
                         pb_r_filename: str = '',
                         rom_file_name: str = '',
-                        system_file_name: str = '') -> None:
+                        system_file_name: str = '',
+                        extra_options: tuple[str, ...] = ()) -> None:
         """
         Function to process the double click event to run a ROM
         :param _event:
@@ -4238,6 +4246,7 @@ class MainFrame(wx.Frame):
         :param pb_r_filename: This is the file name for the above
         :param rom_file_name: ROM file name to run
         :param system_file_name: System file name it applicable
+        :param extra_options: More MAME command line options (see play_options.py)
         :return:
         """
 
@@ -4295,7 +4304,8 @@ class MainFrame(wx.Frame):
         # Get the system folder name based upon what has already been stored in mylist (assuming one is needed).
         # The same program file name can be in more than one system's list, so match the system ROM as well.
         index = self._find_system_row(rom_file_name, system_file_name)
-        system_folder_name = self.mylist[index][index_system_folder_name] if index is not None else ''
+        row = self.mylist[index] if index is not None else None
+        system_folder_name = row[index_system_folder_name] if row else ''
 
         #  Check if we are suppressing the softwarelist HASH file short name version for system files
         suppress_short_name = False if suppress and self.pref_short_name_global_suppress != 'True' else True
@@ -4334,7 +4344,10 @@ class MainFrame(wx.Frame):
                         suppress_short_name,
                         input_playback_or_record,
                         pb_r_filename,
-                        force_mame
+                        force_mame,
+                        software_list=row[index_software_list] if row else '',
+                        container=row[index_container] if row else '',
+                        extra_options=extra_options
                         )
 
     # ------------------------------------------------------------------------------------------------------------------
@@ -5445,6 +5458,24 @@ class MainFrame(wx.Frame):
 
         dlg.Destroy()
 
+    def on_play_options(self, _event) -> None:
+        """Choose a saved state, a recording or a video, and play the selected ROM with them."""
+        results = self.get_virtual_list_row_info()
+        if not results.rom_file_name or self.not_for_own_folder_engine():
+            return
+        title = program_label(results.rom_name, results.system_file_name)
+        with play_options.PlayOptions(self, title, results.rom_file_name, self._mame_folder('state_directory', 'sta'),
+                                      self._mame_folder('input_directory', 'inp'),
+                                      self._mame_folder('snapshot_directory', 'snap')) as dialog:
+            if dialog.ShowModal() != wx.ID_OK:
+                return
+            options = dialog.options()
+        self.on_double_click(force_mame=bool(options), extra_options=options)
+
+    def _mame_folder(self, option: str, default: str) -> str:
+        value = iniFile.get_from_mameini(option, self.path_to_mame_ini_file) or default
+        return functions.resolve_mame_folder(value, self.path_mame_exe)
+
     def on_input_record(self, _event) -> None:
         self.handle_input_record_or_playback('record')
 
@@ -5685,7 +5716,8 @@ class MainFrame(wx.Frame):
                             short_name=short_name,
                             path_executable=self.path_mame_exe,
                             folder_systems=self.folders_systems,
-                            system_folder_name=results.system_folder_name)
+                            system_folder_name=results.software_list or results.system_folder_name,
+                            container=results.container)
 
     # ------------------------------------------------------------------------------------------------------------------
     # Copy the default.cfg file to a rom.map file (Where rom is the ROM name selected).  The file is stored
@@ -5755,13 +5787,12 @@ class MainFrame(wx.Frame):
 
         # Check to see if it's a system program.  If it is, we need to delete the system program INI file.
         if system_file_name:
-            ini_file = f'{rom_file_name}_system_{system_file_name}.ini'
             display_name = system_file_name
             is_system = True
         else:
-            ini_file = f'{rom_file_name}.ini'
             display_name = rom_name
             is_system = False
+        ini_file = functions.program_ini_name(rom_file_name, system_file_name)
 
         # The copy MAME would use (there could be one in each INI folder)
         ini_file_path = functions.find_rom_ini(ini_file, self.folder_ini, self.path_mame_exe,
@@ -6055,6 +6086,8 @@ class MyPopupMenu(wx.Menu):
             ("on_suppress_short_version_id", _("Play ROM without softlist HASH support"),
              _("Play the system program directly without using the softwarelist HASH file"),
              parent.on_suppress_short_version),
+            ("on_play_options_id", _("Play with options..."),
+             _("Start with a saved state, record or play back inputs, or save a video"), parent.on_play_options),
             None,
             # Information
             ("on_rom_info_id", _("ROM information"), _("Information on the selected ROM"), parent.on_rom_info),
@@ -6136,7 +6169,8 @@ class MyPopupMenu(wx.Menu):
                 for control_id in (self.on_force_play_mame_id, self.on_rom_info_id, self.on_view_media_types_id,
                                    self.on_xml_info_id, self.on_preferences_rom_id,
                                    self.on_copy_controller_mappping_id, self.on_ini_file_reset_id,
-                                   self.on_verify_roms_id, self.on_search_rom_online_id):
+                                   self.on_verify_roms_id, self.on_search_rom_online_id,
+                                   self.on_play_options_id):
                     self.Enable(id=control_id, enable=False)
 
             parent.statusbar_panel.set_status(temp)

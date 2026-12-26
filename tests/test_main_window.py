@@ -562,13 +562,13 @@ def test_right_click_menu_greys_out_mame_only_options_for_a_table(pfemame):
                      'on_view_media_types', 'on_software_browser', 'on_xml_info', 'on_add_favorite',
                      'delete_favorite', 'on_add_watchlist', 'delete_watchlist', 'on_set_rating',
                      'preferences_rom_specific', 'on_controller_mapping', 'on_ini_file_reset', 'on_verify_roms',
-                     'on_search_rom_online'):
+                     'on_search_rom_online', 'on_play_options'):
             setattr(parent, name, lambda *args: None)
         return pfemame.MyPopupMenu(parent, 0, ENGINES)
 
     mame_only = ('on_force_play_mame_id', 'on_rom_info_id', 'on_view_media_types_id', 'on_xml_info_id',
                  'on_preferences_rom_id', 'on_copy_controller_mappping_id', 'on_ini_file_reset_id',
-                 'on_verify_roms_id', 'on_search_rom_online_id')
+                 'on_verify_roms_id', 'on_search_rom_online_id', 'on_play_options_id')
     menu = menu_for(rom_info('Visual Pinball X', 'Attack from Mars 4.1'))
     assert [name for name in mame_only if menu.IsEnabled(getattr(menu, name))] == []
     assert menu.IsEnabled(menu.on_double_click_id) and menu.IsEnabled(menu.on_add_favorite_id)

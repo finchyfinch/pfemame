@@ -32,10 +32,9 @@ def test_parse_machines_keeps_what_the_build_needs():
     machines, version = rom_database.parse_machines(io.BytesIO(LISTXML))
     assert version == '0.289'
     by_name = {m.name: m for m in machines}
-    assert set(by_name) == {'pacman', 'puckman', 'spectrum'}           # device entries skipped
+    assert [m.name for m in machines if not m.is_device] == ['pacman', 'puckman', 'spectrum']
     assert by_name['puckman'].description == 'Puck Man & Friends'        # entities decoded
-    assert by_name['puckman'].roms == ('puckman.6f',)                    # own, dumped files only
-    assert by_name['pacman'].roms == ()                                   # only clones need the list
+    assert [r.name for r in by_name['puckman'].roms if r.required] == ['pacman.6e', 'puckman.6f']   # dumped only
     assert by_name['spectrum'].softwarelists == ('spectrum_cass',)
     assert by_name['spectrum'].has_media and not by_name['pacman'].has_media
 
@@ -55,31 +54,13 @@ def test_machine_cache_round_trip_and_version_check(tmp_path):
 
 
 def row(name, file_name, exists='0', system=''):
-    return [name, file_name, system, exists, '0', '0', '0', 'Maze', '', '', '1980', 'Namco']
+    return [name, file_name, system, exists, '0', '0', '0', 'Maze', '', '', '1980', 'Namco', '', '']
 
 
-def test_set_exists_flags(tmp_path):
-    (tmp_path / 'pacman.zip').write_bytes(b'x')
+def test_set_exists_flags():
     mylist = [row('Pac-Man', 'pacman'), row('Galaga', 'galaga')]
-    assert rom_database.set_exists_flags(mylist, [str(tmp_path)]) == 1
+    assert rom_database.set_exists_flags(mylist, {'pacman'}) == 1
     assert [r[3] for r in mylist] == ['1', '0']
-
-
-def test_merged_set_clone_found_inside_parent_archive(tmp_path):
-    import zipfile
-    with zipfile.ZipFile(tmp_path / 'pacman.zip', 'w') as archive:
-        archive.writestr('pacman.6e', b'x')
-        archive.writestr('puckman.6f', b'x')
-    machines, _version = rom_database.parse_machines(io.BytesIO(LISTXML))
-    mylist = [row('Pac-Man', 'pacman', exists='1')]
-    clones = rom_database.find_merged_clones(mylist, machines, [str(tmp_path)], {})
-    assert [(c[1], c[3], c[7]) for c in clones] == [('puckman', '1', 'Maze')]   # category inherited
-
-
-def test_remove_duplicates_prefers_existing_rows():
-    rows = [row('Puck Man', 'puckman', '0'), row('Puck Man', 'puckman', '1'), row('Pac-Man', 'pacman', '0')]
-    result = rom_database.remove_duplicates_by_first_two_fields(rows)
-    assert sorted((r[1], r[3]) for r in result) == [('pacman', '0'), ('puckman', '1')]
 
 
 def test_database_round_trip_and_old_format_rejected(tmp_path):

@@ -9,6 +9,7 @@ with its title, year, publisher and how well MAME supports it - and whether you 
 shown in the ROM list or played straight from here.
 """
 
+import os
 import threading
 
 import wx
@@ -32,20 +33,40 @@ INDEX_ROM_FILE_NAME = 1
 INDEX_SYSTEM_PROGRAM_FILE_NAME = 2
 INDEX_SYSTEM_SHORT_NAME = 8
 INDEX_SYSTEM_FOLDER_NAME = 9
+INDEX_SOFTWARE_LIST = 12
 
 
 def owned_software(mylist: list, system: str) -> tuple[dict, dict]:
     """
-    The system's program rows you have, keyed two ways: {(list name, short name): row} using the media folder the
-    file was found in, and {short name: row} as a fallback.
+    The system's program rows you have, keyed two ways: {(list name, short name): row}, and {short name: row} as a
+    fallback.
     """
     by_list, by_name = {}, {}
     for row in mylist:
         if row[INDEX_ROM_FILE_NAME] == system and row[INDEX_SYSTEM_PROGRAM_FILE_NAME] and row[INDEX_SYSTEM_SHORT_NAME]:
             short = row[INDEX_SYSTEM_SHORT_NAME].lower()
-            by_list.setdefault((row[INDEX_SYSTEM_FOLDER_NAME].lower(), short), row)
+            by_list.setdefault(((row[INDEX_SOFTWARE_LIST] or row[INDEX_SYSTEM_FOLDER_NAME]).lower(), short), row)
             by_name.setdefault(short, row)
     return by_list, by_name
+
+
+def unlisted_software(mylist: list, system: str, lists: list) -> list[tuple]:
+    """
+    The system's programs that stand for no title in MAME's lists, as most copies that are not MAME's exact dumps do:
+    (row, Software, SoftwareList) for each, titled with its file name.
+    """
+    listed = {software.name.lower() for software_list in lists for software in software_list.software}
+    rows, folders = [], {}
+    for row in mylist:
+        program = row[INDEX_SYSTEM_PROGRAM_FILE_NAME]
+        if row[INDEX_ROM_FILE_NAME] != system or not program or row[INDEX_SYSTEM_SHORT_NAME].lower() in listed:
+            continue
+        folder = row[INDEX_SYSTEM_FOLDER_NAME]
+        title = os.path.splitext(program)[0]
+        rows.append((row, software_lists.Software(name=row[INDEX_SYSTEM_SHORT_NAME], description=title, year='',
+                                                  publisher='', supported=''),
+                     folders.setdefault(folder, software_lists.SoftwareList(folder, folder))))
+    return rows
 
 
 class SoftwareListCtrl(wx.ListCtrl):
@@ -77,6 +98,8 @@ class SoftwareBrowser(wx.Frame):
         self.main_frame = main_frame
         self.system = system
         self.lists: list[software_lists.SoftwareList] = []
+        self.unlisted: list[tuple] = []
+        self.mylist = mylist
         self.owned_by_list, self.owned_by_name = owned_software(mylist, system)
         self.sort_column, self.sort_ascending = 1, True
 
@@ -144,15 +167,18 @@ class SoftwareBrowser(wx.Frame):
         if not self:
             return
         self.lists = [software_list for software_list in lists if software_list.software]
-        if not self.lists:
+        self.unlisted = unlisted_software(self.mylist, self.system, self.lists)
+        if not self.lists and not self.unlisted:
             self.list_choice.SetItems([_('No software lists')])
             self.list_choice.SetSelection(0)
             self.count_text.SetLabel(_('MAME has no software lists for this system (or its HASH files are missing).'))
             return
-        total = sum(len(software_list.software) for software_list in self.lists)
+        total = sum(len(software_list.software) for software_list in self.lists) + len(self.unlisted)
         choices = [_('All lists ({:,})').format(total)] + [
             f'{software_list.description or software_list.name} ({len(software_list.software):,})'
             for software_list in self.lists]
+        if self.unlisted:
+            choices.append(_("Not in MAME's lists") + f' ({len(self.unlisted):,})')
         self.list_choice.SetItems(choices)
         self.list_choice.SetSelection(0)
         self.on_filter(None)
@@ -163,23 +189,24 @@ class SoftwareBrowser(wx.Frame):
 
     # ------------------------------------------------------------------------------------------------------------------
     def on_filter(self, _event) -> None:
-        if not self.lists:
+        if not self.lists and not self.unlisted:
             return
         choice = self.list_choice.GetSelection()
-        chosen = self.lists if choice <= 0 else [self.lists[choice - 1]]
+        chosen = self.lists if choice <= 0 else self.lists[choice - 1:choice]
+        unlisted = self.unlisted if choice <= 0 or choice > len(self.lists) else []
         words = self.search.GetValue().lower().split()
         only_owned = self.only_owned.GetValue()
+        found = [(self._owned_row(software_list, software), software, software_list)
+                 for software_list in chosen for software in software_list.software]
         rows = []
-        for software_list in chosen:
-            for software in software_list.software:
-                owned = self._owned_row(software_list, software)
-                if only_owned and owned is None:
+        for owned, software, software_list in found + unlisted:
+            if only_owned and owned is None:
+                continue
+            if words:
+                text = f'{software.description} {software.publisher} {software.year} {software.name}'.lower()
+                if not all(word in text for word in words):
                     continue
-                if words:
-                    text = f'{software.description} {software.publisher} {software.year} {software.name}'.lower()
-                    if not all(word in text for word in words):
-                        continue
-                rows.append((owned, software, software_list))
+            rows.append((owned, software, software_list))
         self._sort(rows)
         self.grid.set_rows(rows)
         have = sum(1 for owned, _software, _list in rows if owned is not None)

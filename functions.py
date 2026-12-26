@@ -338,8 +338,8 @@ def remove_dat_entry(path: str, entry: str) -> None:
 # processes and tests).  Re-exported here so existing callers can keep using functions.<name>.
 from mame_paths import (NO_CONSOLE, ARCHIVE_EXTENSIONS, mame_working_dir, split_mame_paths,  # noqa: F401
                         resolve_mame_folder,
-                        find_ui_ini, find_mame_ini, mame_ini_candidates, mame_version, find_rom_sets,
-                        ini_search_folders, rom_ini_folder, find_rom_ini, rom_set_present, find_in_folders)
+                        find_ui_ini, find_mame_ini, mame_ini_candidates, mame_version,
+                        ini_search_folders, rom_ini_folder, find_rom_ini, program_ini_name, find_in_folders)
 
 
 @lru_cache(maxsize=None)
@@ -374,52 +374,7 @@ def get_platform() -> str:
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-def find_mame_ini_line(ini_file_content: list, item: str, default_value: str, convert_to_true_false: bool):
-    """
-    This function looks for a matching item in the ROM specific MAME ini file
-    If it finds a match, it tries to retrieve the value
-    If it can't, or no value exists, it returns the default value passed to it
-
-    :param ini_file_content: A list of ini file fields
-    :param item: The item to get the value from the list
-    :param default_value: Default value to return if the item is not found
-    :param convert_to_true_false: If True, a 1 will return True and all others False
-    :return: The value for the field found (or the default value if not found)
-    """
-    for line in ini_file_content:
-        if not line.strip() or line.strip().startswith("#"):
-            continue  # Skip empty or commented lines
-        try:
-            line_split = line.split()
-            if line_split[0] == item and len(line_split) > 1:
-                if convert_to_true_false:
-                    return 'True' if line_split[1] == '1' else 'False'
-                else:
-                    return line_split[1]
-        except IndexError:
-            # This will happen if any lines in the INI file don't contain the correctly formatted info
-            pass
-    # No match so return the default value
-    return default_value
-
-
-
-
 # ----------------------------------------------------------------------------------------------------------------------
-def match_list_location(search_list: list, column: int, search_string: str):
-    """
-    This function allows you to search a 2-dimensional list for a match.
-    If no match is found, None is returned as a result
-
-    :param    search_list:      A 2D list to search
-    :param    column:           The column number in the list to look for a match
-    :param    search_string:    The string to find
-
-    :returns:    Returns the row in the 2D list that the match was found in, or None if not found
-    """
-    return next((i for i, x in enumerate(search_list) if x[column] == search_string), None)
-
-
 # ----------------------------------------------------------------------------------------------------------------------
 def convert_sting_to_color(colour_string: str) -> tuple:
     """
@@ -598,6 +553,15 @@ def get_font_info():
     )
 
 # ----------------------------------------------------------------------------------------------------------------------
+def system_folders(path_to_mame_ini_file: str, path_mame_exe: str) -> list[str]:
+    """Where MAME looks for the programs of a system: the ROM folders, then the folders for loose software."""
+    folders = []
+    for option in ('rompath', 'swpath'):
+        value = iniFile.get_from_mameini(option, path_to_mame_ini_file)
+        folders += [folder for folder in split_mame_paths(value, path_mame_exe) if folder not in folders]
+    return folders
+
+
 def get_system_media_types(path_mame_exe: str, rom_file_name: str, file_extension: str = ''):
     """
     Get the media list for the selected system type using -listmedia with the MAME command
@@ -828,6 +792,12 @@ def load_history_dat(parent,
         return ''
 
 # ----------------------------------------------------------------------------------------------------------------------
+# mylist columns (see rom_grid.py)
+INDEX_ROM_FILE_NAME = 1
+INDEX_SYSTEM_PROGRAM_FILE_NAME = 2
+INDEX_SOFTWARE_LIST = 12
+
+
 def get_rom_info(history_data: str,
                  mylist: list,
                  rom_file_name: str,
@@ -868,8 +838,11 @@ def get_rom_info(history_data: str,
         if not short_name:
             return output
         # Find matching system entry
-        temp = match_list_location(mylist, 2, system_file_name)
-        mt1_system = mylist[temp][index_system_folder_name]
+        row = next((row for row in mylist if row[INDEX_SYSTEM_PROGRAM_FILE_NAME] == system_file_name
+                    and row[INDEX_ROM_FILE_NAME] == rom_file_name), None)
+        if row is None:
+            return output
+        mt1_system = row[INDEX_SOFTWARE_LIST] or row[index_system_folder_name]
         match_string = f'<item list="{mt1_system}" name="{short_name}"'
     else:
         output = _('No information in the History file for {}').format(rom_file_name)
@@ -1407,53 +1380,6 @@ def load_other_emulators_detail(_path_to_me: str) -> tuple[list, bool]:
     return emulator_config.load_emulators(app_paths.data_path(emulator_config.EMULATORS_XML_FILE))
 
 # ----------------------------------------------------------------------------------------------------------------------
-def remove_duplicates_by_first_two_fields(data):
-    """
-    Remove duplicate lines based on first and second fields.
-    When duplicates are found, remove the line where position 3 == '0'.
-    This is used for filtering duplicates from self.mylist after a database build when one of the duplicate pair
-    exists and the other does not.  If both are flagged as exists then they are left alone as that would be the
-    situation for systems programs.
-
-    Args:
-        data: List of lists representing your nested data
-
-    Returns:
-        List of lists with duplicates removed
-    """
-    # Dictionary to group lines by first two fields
-    groups = {}
-
-    # Group lines by their first two fields
-    for line in data:
-        if len(line) >= 5:  # Ensure line has at least 5 elements
-            key = (line[0], line[1])  # First and second field as tuple key
-            if key not in groups:
-                groups[key] = []
-            groups[key].append(line)
-
-    result = []
-
-    # Process each group
-    for key, lines in groups.items():
-        if len(lines) == 1:
-            # No duplicates, keep the line
-            result.append(lines[0])
-        else:
-            # Multiple lines with same first two fields
-            # Remove lines where position 4 == '0', keep others
-            filtered_lines = [line for line in lines if line[3] != '0']
-
-            if filtered_lines:
-                # If we have lines after filtering, add them all
-                result.extend(filtered_lines)
-            else:
-                # If all lines had '0' in position 4, keep one of them
-                # (This handles edge case where all duplicates have '0')
-                result.append(lines[0])
-
-    return result
-
 # ----------------------------------------------------------------------------------------------------------------------
 def setup_logging(_path_to_me: str) -> logging.Logger:
     """

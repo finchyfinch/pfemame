@@ -30,6 +30,8 @@ index_favorite = 6
 index_category = 7
 index_system_short_name = 8
 index_system_folder_name = 9
+index_software_list = 12
+index_container = 13
 
 UP, DOWN, LEFT, RIGHT = 'up', 'down', 'left', 'right'
 

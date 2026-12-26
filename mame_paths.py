@@ -197,53 +197,10 @@ def find_ui_ini(inipath: str, path_mame_exe: str = '') -> str:
     return ''
 
 
-def _looks_like_rom_set_folder(path: str, max_entries: int = 500) -> bool:
-    """
-    MAME accepts a ROM set as a folder (roms/pacman/<rom files>) and CHD games as roms/<game>/<disk>.chd.  Software
-    list folders (roms/nes/*.zip) must not be mistaken for a machine's ROM set, so a folder only counts if it holds
-    a CHD or at least one file that isn't an archive.
-    """
-    try:
-        with os.scandir(path) as entries:
-            for count, entry in enumerate(entries):
-                if count >= max_entries:
-                    break
-                if entry.is_file() and not entry.name.lower().endswith(ARCHIVE_EXTENSIONS):
-                    return True
-    except OSError:
-        pass
-    return False
-
-
-def find_rom_sets(folders: list[str]) -> set[str]:
-    """
-    Lower-case names of every ROM set found in the rompath folders: 'pacman' for pacman.zip / pacman.7z, and for a
-    pacman/ folder of ROM files or CHDs.
-    """
-    names = set()
-    for folder in folders:
-        try:
-            with os.scandir(folder) as entries:
-                for entry in entries:
-                    lower = entry.name.lower()
-                    if entry.is_file():
-                        names.add(os.path.splitext(lower)[0])
-                    elif entry.is_dir() and lower not in names and _looks_like_rom_set_folder(entry.path):
-                        names.add(lower)
-        except OSError:
-            continue
-    return names
-
-
-def rom_set_present(folders: list[str], rom_name: str) -> bool:
-    """True if the ROM set exists in any rompath folder as a .zip, .7z or ROM folder."""
-    for folder in folders:
-        if any(os.path.isfile(os.path.join(folder, rom_name + ext)) for ext in ARCHIVE_EXTENSIONS):
-            return True
-        candidate = os.path.join(folder, rom_name)
-        if os.path.isdir(candidate) and _looks_like_rom_set_folder(candidate):
-            return True
-    return False
+def program_ini_name(rom_file_name: str, program: str) -> str:
+    """The INI file with a ROM's own settings, or those of one of a system's programs."""
+    # A program can have its folder in front of its name (see database_build.RomEntry)
+    return f"{rom_file_name}_system_{program.replace('/', '_')}.ini" if program else f'{rom_file_name}.ini'
 
 
 def find_in_folders(folders: list[str], *names: str) -> str | None:

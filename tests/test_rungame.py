@@ -90,9 +90,51 @@ def test_retry_runs_the_program_from_its_full_path(mame, executor):
     assert {cwd for _command, cwd, _encoding in executor.commands} == {str(mame)}
 
 
+def test_slots_from_the_ini_file(mame, executor):
+    (mame / 'spectrum.ini').write_text('# SLOT DEVICES\nisa1 ""\nisa2\nisa3 fdc_xt\nisa3:fdc_xt:fdc:0 35dd #(SUB)\n'
+                                       '# END OF SLOT DEVICES\nafter it\n', encoding='utf-8')
+    game = make_game(mame)
+    game.settings.folder_ini = '.'
+    command = ['mame']
+    rungame.CommandBuilder(game.config, game.settings, {}).add_slot_devices_from_ini(command)
+    assert command == ['mame', '-isa1', '', '-isa2', '', '-isa3', 'fdc_xt', '-isa3:fdc_xt:fdc:0', '35dd']
+
+
+def test_program_is_started_by_its_list_and_short_name(mame, executor):
+    game = make_game(mame)
+    game.config.software_list = 'spectrum_cass'         # The same short name can be in several lists
+    game._run_mame_engine()
+    assert executor.commands[0][0][-2:] == ['-cass', 'spectrum_cass:game']
+
+
+@pytest.mark.parametrize('program, container', [('game.zip', ''), ('game', 'spectrum_cass.zip'), ('game.xyz', '')])
+def test_software_in_an_archive_is_started_by_its_short_name(mame, executor, program, container):
+    executor.results = [('', 'Error: file not found', 1)]
+    game = make_game(mame, system_file_name=program)
+    game.config.software_list, game.config.container = 'spectrum_cass', container
+    game.config.suppress_short_name = True                 # There is no other way to start it
+    game._run_mame_engine()
+    command, = [command for command, _cwd, _encoding in executor.commands]
+    assert command[-2:] == ['spectrum', 'spectrum_cass:game']
+
+
+@pytest.mark.parametrize('path, program', [('spectrum/game2.tzx', 'game2.tzx'), ('spectrum_flop/x/g.tzx', 'g.tzx'),
+                                           ('spectrum_flop/game.tzx', 'spectrum_flop/game.tzx'),
+                                           ('Spectrum/spectrum_cass/deep.tzx', 'deep.tzx')])
+def test_program_file_is_found_wherever_the_list_found_it(mame, executor, path, program):
+    file = mame / 'roms' / path
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_bytes(b'')
+    game = make_game(mame, system_file_name=program, short_name='x')
+    game.config.system_folder_name, game.config.software_list = path.split('/')[0], 'spectrum_cass'
+    game.config.suppress_short_name = True
+    game._run_mame_engine()
+    assert Path(executor.commands[0][0][-1]) == file
+
+
 # --------------------------------------------------------------------- 2. a program MAME can't load isn't started
 def test_unknown_extension_does_not_start_mame(mame, executor):
-    make_game(mame, system_file_name='game.xyz')._run_mame_engine()
+    make_game(mame, system_file_name='game.xyz', short_name='')._run_mame_engine()
     assert executor.commands == []                                 # Used to boot the system on its own
 
 
@@ -473,3 +515,11 @@ def test_the_running_count_never_goes_below_zero(mame, monkeypatch, published):
     game.run()                                      # Run without being counted (e.g. called directly)
     rungame._count_running_game(+1)
     assert rungame.game_running()
+
+
+def test_more_options_go_before_the_rom(mame, executor):
+    game = make_game(mame, system_file_name='', short_name='')
+    game.config.extra_options = ('-state', 'auto', '-aviwrite', 'x.avi')
+    game._run_mame_engine()
+    command = executor.commands[0][0]
+    assert command[-1] == 'spectrum' and command[1:5] == ['-state', 'auto', '-aviwrite', 'x.avi']
