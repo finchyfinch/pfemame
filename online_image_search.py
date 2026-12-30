@@ -18,7 +18,7 @@ preferred (most accurate first) order:
                              Screens, and is keyed by the full game description rather than the short name.
     3. DuckDuckGo          - keyless image search used as a catch-all fallback.  Covers every category but the
                              results are noisier.  This uses DuckDuckGo's unofficial i.js endpoint and may break
-                             or rate-limit; failures degrade gracefully to an empty result list.
+                             or rate-limit; a failure is logged and the results of the other providers are shown.
 
 A ROM row in pfeMAME is either an arcade machine (Galaxian) or a *system program* - a piece of software loaded
 into a system / console ROM, e.g. 'Super Mario Bros.' running on 'nes'.  For a system program the MAME machine
@@ -45,7 +45,8 @@ from fast_download import open_url   # Certificate-verified, credential-safe url
 # ----------------------------------------------------------------------------------------------------------------------
 # Configuration
 
-USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
+# pfeMAME says who it is.  DuckDuckGo refuses a program that claims to be a web browser, and gave no results at all.
+USER_AGENT = 'pfeMAME/3.12'
 DEFAULT_TIMEOUT = 15
 MAX_RESULTS = 48
 
@@ -146,6 +147,7 @@ LIBRETRO_SYSTEMS = {
     'a800':       'Atari_-_8-bit',
     'a800xl':     'Atari_-_8-bit',
     'atarist':    'Atari_-_ST',
+    'st':         'Atari_-_ST',
     # Other consoles / handhelds
     'pce':        'NEC_-_PC_Engine_-_TurboGrafx_16',
     'tg16':       'NEC_-_PC_Engine_-_TurboGrafx_16',
@@ -175,23 +177,29 @@ LIBRETRO_SYSTEMS = {
     'c64p':       'Commodore_-_64',
     'c128':       'Commodore_-_128',
     'vic20':      'Commodore_-_VIC-20',
+    'vic1001':    'Commodore_-_VIC-20',
     'plus4':      'Commodore_-_Plus-4',
     'a500':       'Commodore_-_Amiga',
     'a1200':      'Commodore_-_Amiga',
+    'amiga':      'Commodore_-_Amiga',
     'spectrum':   'Sinclair_-_ZX_Spectrum',
     'spec128':    'Sinclair_-_ZX_Spectrum',
     'zx81':       'Sinclair_-_ZX_81',
     'apple2':     'Apple_-_II',
     'apple2e':    'Apple_-_II',
     'msx':        'Microsoft_-_MSX',
+    'msx1':       'Microsoft_-_MSX',
     'msx2':       'Microsoft_-_MSX2',
     'msx2p':      'Microsoft_-_MSX2',
     'cpc464':     'Amstrad_-_CPC',
     'cpc6128':    'Amstrad_-_CPC',
+    'cpc':        'Amstrad_-_CPC',
     'gx4000':     'Amstrad_-_GX4000',
     'bbcb':       'Acorn_-_BBC_Micro',
+    'bbc':        'Acorn_-_BBC_Micro',
     'electron':   'Acorn_-_Electron',
     'x68000':     'Sharp_-_X68000',
+    'x68k':       'Sharp_-_X68000',
     'fmtowns':    'Fujitsu_-_FM_Towns',
     'coco':       'Tandy_-_TRS-80_Color_Computer',
     'oric1':      'Tangerine_-_Oric',
@@ -249,12 +257,22 @@ class SystemContext:
         return bool(self.machine_name or self.software_list)
 
     def libretro_repo(self) -> Optional[str]:
-        """The libretro-thumbnails repository for this system, or None if libretro does not carry it."""
+        """
+        The libretro-thumbnails repository for this system, or None if libretro does not carry it.  Relatives of a
+        system (a500n, spec128) load from the same software lists (amiga_flop, spectrum_cass), whose first part
+        names the family.
+        """
         for key in (self.machine_name, self.software_list):
-            repo = LIBRETRO_SYSTEMS.get((key or '').lower())
+            key = (key or '').lower()
+            repo = LIBRETRO_SYSTEMS.get(key) or LIBRETRO_SYSTEMS.get(key.split('_')[0])
             if repo:
                 return repo
         return None
+
+    def search_name(self) -> str:
+        """What to call the system in a web search: the usual name finds more than that of a relative."""
+        repo = self.libretro_repo()
+        return repo.replace('_-_', ' ').replace('_', ' ') if repo else bare_title(self.machine_desc)
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -442,9 +460,22 @@ def _no_intro_variants(title: str) -> list[str]:
 
 def _index_candidates(index: dict[str, list[str]], full_name: str, repo: str, folder: str,
                       max_results: int) -> list[ImageCandidate]:
-    """Turn the entries of a libretro folder index that match full_name into candidates."""
+    """
+    Turn the entries of a libretro folder index that match full_name into candidates: those with the same title
+    first, then titles that start with it, then those that have all its words.
+    """
+    wanted = _normalise_title(full_name)
+    if not wanted:
+        return []
+    words = set(wanted.split())
+    similar = sorted((not title.startswith(wanted + ' '), len(title), title) for title in index
+                     if title != wanted and words <= set(title.split()))
+    file_names = list(index.get(wanted, []))
+    for _later, _length, title in similar:
+        file_names.extend(index[title])
+
     results: list[ImageCandidate] = []
-    for file_name in index.get(_normalise_title(full_name), [])[:max_results]:
+    for file_name in file_names[:max_results]:
         title = file_name.rsplit('.', 1)[0]     # LIBRETRO_SYSTEM_BASE appends the .png itself
         url = LIBRETRO_SYSTEM_BASE.format(repo=repo, folder=folder, name=urllib.parse.quote(title))
         results.append(ImageCandidate(source='libretro', full_url=url, thumb_url=url, title=title))
@@ -521,35 +552,27 @@ def _extract_vqd(html: str) -> Optional[str]:
 
 def duckduckgo_candidates(query: str, max_results: int = MAX_RESULTS) -> list[ImageCandidate]:
     """
-    Query DuckDuckGo's unofficial image endpoint.  Unofficial and best-effort: any failure (token missing,
-    rate-limited, JSON change) returns an empty list rather than raising.
+    Query DuckDuckGo's unofficial image endpoint.  Unofficial and best-effort: a refusal (token missing,
+    rate-limited, JSON change) raises, so that search() can log why there are no results.
     """
     if not query:
         return []
-    try:
-        token_url = 'https://duckduckgo.com/?' + urllib.parse.urlencode({'q': query, 'iax': 'images', 'ia': 'images'})
-        body, _ = _http(token_url)
-        vqd = _extract_vqd(body.decode('utf-8', 'replace'))
-        if not vqd:
-            return []
+    token_url = 'https://duckduckgo.com/?' + urllib.parse.urlencode({'q': query, 'iax': 'images', 'ia': 'images'})
+    body, _ = _http(token_url)
+    vqd = _extract_vqd(body.decode('utf-8', 'replace'))
+    if not vqd:
+        raise IOError('DuckDuckGo gave no search token')
 
-        api_url = 'https://duckduckgo.com/i.js?' + urllib.parse.urlencode({
-            'l': 'us-en', 'o': 'json', 'q': query, 'vqd': vqd, 'f': ',,,', 'p': '1',
-        })
-        # The i.js endpoint rejects plain requests with 403; it expects an XHR-style request.
-        body, _ = _http(api_url, referer='https://duckduckgo.com/', extra_headers={
-            'Accept': 'application/json, text/javascript, */*; q=0.01',
-            'X-Requested-With': 'XMLHttpRequest',
-            'Sec-Fetch-Dest': 'empty',
-            'Sec-Fetch-Mode': 'cors',
-            'Sec-Fetch-Site': 'same-origin',
-        })
-        data = json.loads(body.decode('utf-8', 'replace'))
-    except Exception:
-        return []
+    api_url = 'https://duckduckgo.com/i.js?' + urllib.parse.urlencode({
+        'l': 'us-en', 'o': 'json', 'q': query, 'vqd': vqd, 'f': ',,,', 'p': '1',
+    })
+    body, _ = _http(api_url, referer='https://duckduckgo.com/')
+    data = json.loads(body.decode('utf-8', 'replace'))
+    if 'results' not in data:
+        raise IOError('DuckDuckGo refused the search')
 
     results: list[ImageCandidate] = []
-    for item in data.get('results', [])[:max_results]:
+    for item in data['results'][:max_results]:
         image = item.get('image', '')
         if not image:
             continue
@@ -603,7 +626,7 @@ def search(short_name: str, full_name: str, category_label: str,
         # 3. Generic catch-all fallback, qualified with the console name so the results are about the game as it
         #    appeared on that system rather than any other release of it.  MAME's set annotations are dropped:
         #    'The Alchemist (set 2, gold inlay) ZX Spectrum' finds far less than 'The Alchemist ZX Spectrum'.
-        query = ' '.join(part for part in (bare_title(full_name), system.machine_desc,
+        query = ' '.join(part for part in (bare_title(full_name), system.search_name(),
                                            info.get('keyword_system') or info['keyword']) if part)
     else:
         # 1. Accurate, MAME-keyed source first
@@ -611,7 +634,7 @@ def search(short_name: str, full_name: str, category_label: str,
         # 2. libretro for the categories it actually carries
         run('libretro', lambda: libretro_candidates(full_name, info['libretro']))
         # 3. Generic catch-all fallback
-        query = ' '.join(part for part in (full_name, info['keyword']) if part)
+        query = ' '.join(part for part in (bare_title(full_name), info['keyword']) if part)
 
     run('duckduckgo', lambda: duckduckgo_candidates(query, max_results))
 

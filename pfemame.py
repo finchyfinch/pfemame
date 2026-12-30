@@ -182,7 +182,7 @@ from custom_scrolled_panel import CustomScrolledPanel
 from custom_drop_down import ModernDropdown, EVT_DROPDOWN_SELECTION
 
 # Define Constants here
-__version__ = '3.12.1'
+__version__ = '3.12.2'
 __author__ = 'Gareth Finch'
 __copyright__ = u'(c)Gareth Finch 2014 - 2027'
 __credits__ = ['']
@@ -3763,11 +3763,21 @@ class MainFrame(wx.Frame):
     def _apply_replacement_image(self, candidate, target_path) -> None:
         """Download the chosen candidate, confirm any overwrite, save it as a PNG, and refresh the display."""
         self.statusbar_panel.set_status(_('Downloading image...'))
-        try:
-            data = online_image_search.download_image(candidate.full_url)
-            image = wx.Image(io.BytesIO(data))
-            if not image.IsOk():
+        def download(url):
+            picture = wx.Image(io.BytesIO(online_image_search.download_image(url)))
+            if not picture.IsOk():
                 raise IOError('downloaded data is not a valid image')
+            return picture
+
+        try:
+            try:
+                image = download(candidate.full_url)
+            except Exception as exc:
+                # Some sites do not hand their pictures out to other programs: the preview is better than nothing
+                if candidate.preview_url() == candidate.full_url:
+                    raise
+                self.my_logger.warning(f'Using the preview, the full image could not be downloaded: {exc}')
+                image = download(candidate.preview_url())
         except Exception as exc:
             self.my_logger.error(f'Failed to download replacement image: {exc}')
             self.messages_append(_('Failed to download the selected image\n'), True)
